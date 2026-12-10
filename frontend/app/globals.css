@@ -14,11 +14,86 @@
   --accent-soft: #eff6ff;
   --signed-positive: #15803d;
   --signed-negative: #b91c1c;
+
+  /* Compatibility mapping for semantic UI components */
+  --background: #faf9f6;
+  --foreground: #18181b;
+  --surface: #ffffff;
+  --surface-canvas: #faf9f6;
+  --surface-card: #ffffff;
+  --surface-elevated: #f3f1ec;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #faf9f6;
+  --surface-container: #ffffff;
+  --surface-container-high: #f3f1ec;
+  --surface-container-highest: #e8e5dd;
+
+  --primary: #1d4ed8;
+  --primary-container: #eff6ff;
+  --primary-dim: #1e40af;
+  --secondary: #1d4ed8;
+  --secondary-container: #dbeafe;
+  --tertiary: #0f766e;
+
+  --on-surface: #18181b;
+  --on-surface-variant: #44444a;
+  --on-primary: #ffffff;
+
+  --outline: #c9c5bc;
+  --outline-variant: #e4e1da;
+
+  --error: #b91c1c;
+  --positive: #15803d;
+  --negative: #b91c1c;
+  --signal: #1d4ed8;
+  --ember: #b45309;
 }
 
 @theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-card: var(--surface-card);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-primary-dim: var(--primary-dim);
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-on-primary: var(--on-primary);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-error: var(--error);
+  --color-signal: var(--signal);
+  --color-ember: var(--ember);
+
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono-data: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-label-data: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --spacing-space-xs: 4px;
+  --spacing-space-sm: 8px;
+  --spacing-space-md: 16px;
+  --spacing-space-lg: 24px;
+  --spacing-space-xl: 32px;
+  --spacing-gutter: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-margin: 24px;
+  --spacing-margin-lg: 48px;
 }
 
 @layer base {
@@ -33,8 +108,7 @@
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
     overflow-x: clip;
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
@@ -44,11 +118,6 @@
   h2,
   h3 {
     text-wrap: balance;
-    color: var(--ink-primary);
-  }
-
-  p {
-    text-wrap: pretty;
   }
 
   .tabular-nums {
@@ -56,12 +125,24 @@
   }
 }
 
-/* Touch-first comfort on coarse pointers (phones & tablets) */
-@media (pointer: coarse) {
-  button,
-  a {
-    -webkit-tap-highlight-color: rgba(29, 78, 216, 0.12);
-  }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
