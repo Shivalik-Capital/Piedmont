@@ -33,49 +33,49 @@ const PRIMARY_BENCHMARKS: BenchmarkCard[] = [
     id: 'nifty50',
     symbol: 'nifty50',
     name: 'NIFTY 50',
-    price: '25,810.45',
-    change: '+108.20',
-    pct: '+0.42%',
-    isPos: true,
-    high: '25,845.20',
-    low: '25,715.10',
+    price: '25,719.45',
+    change: '-243.90',
+    pct: '-0.94%',
+    isPos: false,
+    high: '25,940.00',
+    low: '25,685.20',
     pe: '22.8x',
   },
   {
     id: 'sensex',
     symbol: 'sensex',
     name: 'SENSEX',
-    price: '84,520.70',
-    change: '+340.50',
-    pct: '+0.40%',
-    isPos: true,
-    high: '84,610.00',
-    low: '84,180.40',
+    price: '83,839.77',
+    change: '-672.68',
+    pct: '-0.80%',
+    isPos: false,
+    high: '84,480.00',
+    low: '83,710.30',
     pe: '23.4x',
   },
   {
     id: 'banknifty',
     symbol: 'banknifty',
     name: 'BANK NIFTY',
-    price: '53,890.20',
-    change: '+145.80',
-    pct: '+0.27%',
-    isPos: true,
-    high: '54,020.60',
-    low: '53,650.30',
+    price: '63,869.55',
+    change: '-426.40',
+    pct: '-0.66%',
+    isPos: false,
+    high: '64,280.10',
+    low: '63,750.40',
     pe: '16.5x',
   },
   {
     id: 'vix',
     symbol: 'vix',
     name: 'INDIA VIX',
-    price: '12.45',
-    change: '-0.35',
-    pct: '-2.73%',
-    isPos: false,
-    high: '13.10',
-    low: '12.20',
-    pe: 'Low vol',
+    price: '14.52',
+    change: '+0.07',
+    pct: '+0.48%',
+    isPos: true,
+    high: '14.95',
+    low: '14.20',
+    pe: 'Moderate vol',
   },
 ];
 
@@ -91,14 +91,54 @@ const SECTORS = [
 ];
 
 const MACRO_HIGHLIGHTS = [
-  { label: 'RBI Repo Rate', value: '5.50%', subtext: 'Neutral policy stance' },
-  { label: 'CPI Inflation (Oct)', value: '6.09%', subtext: 'Food 8.94%, core calm' },
-  { label: 'WPI Inflation (Oct)', value: '2.36%', subtext: 'Lower wholesale input cost' },
-  { label: 'Forex Reserves', value: '$719.55B', subtext: 'Reserve buffer' },
-  { label: '10Y G-Sec Yield', value: '6.78%', subtext: 'Government benchmark yield' },
-  { label: 'USD / INR', value: '₹84.38', subtext: 'Spot rupee rate' },
-  { label: 'Brent Crude Oil', value: '$72.80', subtext: 'Helps paints & airlines' },
-  { label: 'MCX Gold (10g)', value: '₹78,450', subtext: 'Jewellery & trade balance' },
+  {
+    label: 'RBI Repo Rate (Dec 4)',
+    value: '6.00%',
+    subtext: 'Hiked +50 bps · Calibrated tightening',
+    href: '/learn/rbi-repo-rate?val=6.00%25&date=Dec%204%2C%202026&trend=Up',
+  },
+  {
+    label: 'CPI Inflation (Oct)',
+    value: '6.09%',
+    subtext: 'Food 8.94% · Breached 6% band',
+    href: '/learn/cpi-inflation?val=6.09%25&date=Oct%202026&trend=Up',
+  },
+  {
+    label: 'WPI Inflation (Oct)',
+    value: '12.29%',
+    subtext: 'Fuel +32.8% · Mfg +9.5%',
+    href: '/learn/wpi-inflation?val=12.29%25&date=Oct%202026&trend=Up',
+  },
+  {
+    label: 'Forex Reserves (Nov 27)',
+    value: '$699.39B',
+    subtext: '~10 months import cover',
+    href: '/learn/forex-reserves?val=%24699.39B&date=Nov%2027%2C%202026&trend=Down',
+  },
+  {
+    label: '10Y G-Sec Yield (Dec 10)',
+    value: '7.25%',
+    subtext: 'Benchmark sovereign bond yield',
+    href: '/learn/10y-g-sec-yield?val=7.25%25&date=Dec%2010%2C%202026&trend=Up',
+  },
+  {
+    label: 'USD / INR (Dec 10)',
+    value: '₹92.71',
+    subtext: 'RBI reference rate',
+    href: '/learn/usd-inr',
+  },
+  {
+    label: 'Brent Crude Oil (Dec 10)',
+    value: '$90.18',
+    subtext: '/bbl · Energy & paint watch',
+    href: '/learn/crude-oil',
+  },
+  {
+    label: 'MCX Gold (10g)',
+    value: '₹1,29,600',
+    subtext: 'Feb 2027 futures close',
+    href: '/learn/gold',
+  },
 ];
 
 const TOP_GAINERS = [
@@ -278,7 +318,7 @@ export default function DashboardOverviewPage() {
               </p>
             </div>
             <span className="self-start sm:self-center font-mono text-xs text-[#15803d] font-semibold bg-[#dcfce7] px-3 py-1 rounded-md">
-              Net Flow: +₹830 Cr
+              Dec 10 Combined: +₹8,930 Cr
             </span>
           </div>
 
@@ -293,27 +333,27 @@ export default function DashboardOverviewPage() {
                 </span>
               </div>
               <div className="text-2xl font-semibold font-mono text-[#15803d] tabular-nums">
-                +₹9,280 Cr
+                +₹3,944 Cr
               </div>
               <p className="text-sm text-[#44444a] leading-relaxed">
-                Supported by monthly domestic mutual fund SIP inflows exceeding ₹24,500 Cr/month.
+                Dec 1–10 MTD cumulative DII buying stands at +₹24,423 Cr.
               </p>
             </div>
 
             <div className="bg-[#faf9f6] p-4 rounded-xl border border-[#e4e1da] space-y-2 min-w-0">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-mono font-semibold text-[#5e5d58]">
-                  FII Portfolio
+                  FII / FPI Cash
                 </span>
-                <span className="text-xs font-mono text-[#b91c1c] font-medium bg-[#fee2e2] px-2 py-0.5 rounded shrink-0">
-                  Net Seller
+                <span className="text-xs font-mono text-[#15803d] font-medium bg-[#dcfce7] px-2 py-0.5 rounded shrink-0">
+                  Net Buyer
                 </span>
               </div>
-              <div className="text-2xl font-semibold font-mono text-[#b91c1c] tabular-nums">
-                -₹8,450 Cr
+              <div className="text-2xl font-semibold font-mono text-[#15803d] tabular-nums">
+                +₹4,986 Cr
               </div>
               <p className="text-sm text-[#44444a] leading-relaxed">
-                Profit taking in large private financials absorbed by domestic buying.
+                Dec 1–10 MTD cumulative FII cash flow stands at +₹791 Cr after Nov record inflows.
               </p>
             </div>
 
@@ -493,9 +533,10 @@ export default function DashboardOverviewPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {MACRO_HIGHLIGHTS.map((m, idx) => (
-                <div
+                <Link
                   key={idx}
-                  className="bg-[#faf9f6] p-3.5 rounded-xl border border-[#e4e1da] space-y-1 min-w-0"
+                  href={m.href}
+                  className="block bg-[#faf9f6] hover:border-[#1d4ed8]/60 p-3.5 rounded-xl border border-[#e4e1da] space-y-1 transition-colors min-w-0"
                 >
                   <div className="text-xs font-mono text-[#5e5d58] break-words">
                     {m.label}
@@ -506,7 +547,7 @@ export default function DashboardOverviewPage() {
                   <div className="text-xs text-[#44444a] leading-snug break-words">
                     {m.subtext}
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
 

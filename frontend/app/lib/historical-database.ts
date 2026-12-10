@@ -1302,16 +1302,16 @@ export function getEpisodeById(id: string): HistoricalEpisode | undefined {
 
 // Modern Baseline for comparison
 export const MODERN_BASELINE = {
-  date: 'November 2026',
-  niftyLevel: 25800,
+  date: 'December 2026',
+  niftyLevel: 25719,
   niftyPE: 22.8,
-  repoRate: '5.50%',
+  repoRate: '6.00%',
   cpi: '6.09%',
-  wpi: '2.36%',
-  pmi: '54.7',
-  iip: '6.7%',
-  forex: '$719.55B',
-  tenYearYield: '6.78%',
-  usdInr: '84.38',
-  crudeOil: '$72.80'
+  wpi: '12.29%',
+  pmi: '55.7',
+  iip: '13.2%',
+  forex: '$699.39B',
+  tenYearYield: '7.25%',
+  usdInr: '92.71',
+  crudeOil: '$90.18'
 };

@@ -369,7 +369,7 @@ const MACRO: Record<string, { title: string; icon: React.ComponentType<{ size?: 
       good: 'India growing at 6-8% = strong economy, rising incomes, bullish for stocks. Growth acceleration (5% → 7%) = markets rally.',
       bad: 'Growth below 5% = slowdown, potential job losses. Negative growth = recession. India hasn\'t had a recession since 2020 COVID.'
     },
-    indianContext: 'India is the world\'s fastest-growing major economy (as of 2024-26), consistently outpacing China. The Modi government targets making India a $5 Trillion economy. GDP growth directly impacts corporate earnings — when the economy booms, companies sell more products, hire more people, and stock prices rise.'
+    indianContext: 'India remains the fastest-growing major economy, with Q2 FY27 real GDP expanding 7.9% YoY (MoSPI Nov 30, 2026) after 7.8% in Q1 FY27. Corporate earnings closely follow sustained nominal and real expansion.'
   },
   'cpi-inflation': {
     title: 'CPI Inflation',
@@ -431,7 +431,7 @@ const MACRO: Record<string, { title: string; icon: React.ComponentType<{ size?: 
     intro: 'Forex reserves are the foreign currencies, gold, and sovereign bonds held by the RBI. They serve as India\'s economic shield — protecting the rupee from collapse, ensuring India can always pay for imports (especially crude oil), and maintaining global investor confidence.',
     analogy: 'Think of forex reserves like your emergency fund. If you have 12 months of expenses saved, you can survive a job loss without panic. If you only have 1 month saved, any financial shock could bankrupt you. India\'s forex reserves are its national emergency fund against global economic shocks.',
     deepDive: [
-      'India\'s forex reserves have grown from ~$300 Billion (2015) to $650+ Billion (2025-26), making it one of the largest reserve holders globally (4th-5th largest).',
+      'India\'s forex reserves grew from ~$300 Billion (2015) to record levels above $700 Billion before settling around $699.4 Billion as of late November 2026, making India one of the largest reserve holders globally.',
       'Reserves are measured in "months of import cover" — how many months of imports India can pay for without earning a single dollar from exports. Currently ~10-11 months, which is very comfortable.',
       'The RBI uses reserves to defend the rupee. When the rupee weakens sharply (say ₹85 → ₹90 per USD), the RBI sells dollars from reserves to buy rupees, artificially creating demand for INR.',
       'Forex reserves include: Foreign Currency Assets (~90%), Gold (~7%), SDRs, and Reserve Position with IMF.',
@@ -441,7 +441,7 @@ const MACRO: Record<string, { title: string; icon: React.ComponentType<{ size?: 
       good: 'Reserves above $600 Billion with 10+ months import cover = fortress India. Rising reserves = RBI accumulating strength.',
       bad: 'Reserves dropping rapidly = RBI burning cash to defend rupee = crisis mode. Reserves below 6 months import cover = severe vulnerability.'
     },
-    indianContext: 'India\'s forex reserves hit an all-time high of $700+ Billion in 2024 before settling around $650 Billion. The reserves provide comfort to foreign investors, who know India won\'t face a balance of payments crisis like it did in 1991.'
+    indianContext: 'India\'s forex reserves sit near $699.39 Billion (week ended Nov 27, 2026), providing roughly 10 months of import cover and giving foreign investors confidence against external balance-of-payments shocks.'
   },
   'trade-balance': {
     title: 'Trade Balance',
@@ -467,7 +467,7 @@ const MACRO: Record<string, { title: string; icon: React.ComponentType<{ size?: 
     intro: 'Fiscal deficit occurs when the government spends more money than it earns from taxes. To cover the shortfall, the government borrows by issuing bonds. It\'s expressed as a percentage of GDP — the lower the better.',
     analogy: 'If you earn ₹12 Lakhs per year but spend ₹16 Lakhs (on housing, food, education, investments), you have a deficit of ₹4 Lakhs. You cover it by taking a loan. If you keep doing this every year, your total debt grows until the interest payments start eating into your actual income. That\'s fiscal deficit accumulation.',
     deepDive: [
-      'India\'s fiscal deficit target is around 5-5.5% of GDP, with a goal of reaching 4.5% by FY26.',
+      'India\'s Union Budget FY27 targets fiscal deficit consolidation down to 4.3% of GDP (₹16.97 Lakh Crore full-year estimate). Through April–October FY27, the fiscal deficit reached ₹9.54 Lakh Crore (56.3% of full-year BE).',
       'The deficit is funded by government borrowing (issuing G-Secs/bonds). High borrowing increases bond supply, pushing yields up and interest rates higher.',
       'Revenue Deficit (a subset) = Revenue Expenditure − Revenue Income. This measures borrowing to fund day-to-day expenses (bad) versus capital expenditure (less bad).',
       'A moderate fiscal deficit (3-4% of GDP) is perfectly healthy if the borrowed money is spent on infrastructure, education, and productive assets. A high deficit spent on populist subsidies and freebies is destructive.',
@@ -540,7 +540,7 @@ const MACRO: Record<string, { title: string; icon: React.ComponentType<{ size?: 
     analogy: 'Think of the old reverse repo as a pawn shop — banks gave the RBI cash and got government bonds as collateral in return. The SDF is more like a simple savings account — banks hand over cash to the RBI and earn interest, no collateral exchanged. This gives the RBI unlimited capacity to absorb cash from the system, since it doesn\'t need to hold enough bonds to collateralize every rupee it borrows.',
     deepDive: [
       'Before the SDF, the RBI could only absorb liquidity via the reverse repo window, which required it to hand over government securities. This limited how much liquidity it could drain. The SDF removed this constraint.',
-      'The SDF rate is set 25 basis points below the repo rate. So if repo = 6.50%, SDF = 6.25%. The Marginal Standing Facility (MSF) sits 25 bps above repo at 6.75%. Together: SDF → Repo → MSF forms the corridor.',
+      'The SDF rate is set 25 basis points below the repo rate. At the Dec 4, 2026 MPC policy with the Repo Rate at 6.00%, SDF sits at 5.75% and the Marginal Standing Facility (MSF) ceiling sits at 6.25%.',
       'Banks voluntarily park excess funds at the SDF rate. No minimum or maximum limits — they can deposit any amount for any duration (typically overnight).',
       'The SDF was recommended by the Urjit Patel Committee (2014) but only implemented 8 years later during the post-COVID liquidity normalization.',
       'For markets, the SDF rate is effectively the "risk-free rate" for overnight money. All other short-term rates in the economy are benchmarked to it.'
@@ -567,7 +567,7 @@ const MACRO: Record<string, { title: string; icon: React.ComponentType<{ size?: 
       good: 'WPI falling toward 0-3% = input cost pressures easing = good for corporate margins. WPI and CPI converging = stable pricing environment.',
       bad: 'WPI spiking above 10% = margin pressure bomb incoming for companies = eventually feeds into CPI = rate hike expectations rise.'
     },
-    indianContext: 'India experienced WPI inflation of 15-16% during the commodity spike of 2021-22. Companies like paint makers (Asian Paints), FMCG (HUL), and auto companies (Maruti) saw their margins crushed. When WPI cooled down in 2023, these same companies saw massive margin recovery and stock price rallies.'
+    indianContext: 'Following the commodity spike of 2021-22 and a softer stretch in 2023-24, October 2026 WPI surged to 12.29% YoY (led by fuel & power at +32.84% and manufactured products at +9.54%), compressing downstream input margins.'
   },
   'iip-growth': {
     title: 'IIP Growth (Index of Industrial Production)',
@@ -675,7 +675,7 @@ const MACRO: Record<string, { title: string; icon: React.ComponentType<{ size?: 
       good: 'Lower-than-expected net borrowing = bullish for bonds and stocks. Government reducing borrowing year-over-year = fiscal discipline = potential credit rating upgrade.',
       bad: 'Higher-than-expected borrowing = bond yields spike = interest rates rise = bearish for rate-sensitive stocks. Borrowing to fund consumption spending (subsidies) rather than capital investment = long-term drag.'
     },
-    indianContext: 'India\'s gross borrowing program is typically ₹15-17 Lakh Crore annually. The market closely watches whether borrowing is front-loaded (heavy in H1) or spread evenly. The RBI-Government coordination on borrowing is crucial — a botched auction (when banks don\'t buy enough bonds) signals stress in the system.'
+    indianContext: 'India\'s gross borrowing estimate for FY27 is ~₹16.00 Lakh Crore (H2 FY27 plan set at ₹7.86 Lakh Crore across 23 weekly auctions, including ₹15,000 Cr in Sovereign Green Bonds).'
   },
   'current-account': {
     title: 'Current Account Balance',
@@ -693,7 +693,7 @@ const MACRO: Record<string, { title: string; icon: React.ComponentType<{ size?: 
       good: 'CAD below 1.5% of GDP = very comfortable. CAD narrowing = positive for rupee and market sentiment. Trade surplus (rare for India) = exceptionally bullish.',
       bad: 'CAD above 3% of GDP = currency crisis risk (2013 repeat). CAD widening while FII flows are negative = perfect storm for rupee depreciation and market selloff.'
     },
-    indianContext: 'India\'s CAD management has improved dramatically since the 2013 crisis. Forex reserves have quadrupled, oil import bills have been partially offset by Russian crude discounts, and IT/services exports have boomed. However, the structural dependence on imported crude oil remains India\'s Achilles\' heel — any sustained spike in oil prices immediately threatens the current account.'
+    indianContext: 'For Q2 FY27, India\'s Current Account Deficit stood at $19.2 Billion (2.0% of GDP), bringing H1 FY27 CAD to $25.4 Billion (1.4% of GDP). Crude oil prices and IT/services exports remain the key swing factors.'
   },
   'next-rbi-mpc': {
     title: 'Next RBI MPC Meeting',
@@ -712,6 +712,85 @@ const MACRO: Record<string, { title: string; icon: React.ComponentType<{ size?: 
       bad: 'Surprise rate hike = 1-3% market selloff. Hawkish stance shift = markets price in future hikes = sector rotation out of rate-sensitive stocks.'
     },
     indianContext: 'The MPC was established in 2016 to bring transparency and accountability to monetary policy (previously, the RBI Governor decided rates alone). The MPC framework has largely succeeded — inflation expectations are better anchored, and rate decisions are more predictable. Key dates are published a year in advance on the RBI website.'
+  },
+  'fixed-reverse-repo': {
+    title: 'Fixed Reverse Repo Rate',
+    icon: Landmark,
+    intro: 'The Fixed Reverse Repo Rate is the rate at which the RBI absorbs excess overnight liquidity from commercial banks against government securities as collateral. Currently maintained at 3.35%, while the uncollateralized Standing Deposit Facility (SDF at 5.75%) serves as the active overnight policy corridor floor.',
+    analogy: 'Think of the fixed reverse repo as the older pawn-shop locker window, while the newer SDF window acts as an unlimited savings deposit floor. Both let banks park idle funds overnight with the RBI, though SDF carries the active corridor floor rate.',
+    deepDive: [
+      'After April 2022, the Standing Deposit Facility (SDF) took over as the operational floor of the Liquidity Adjustment Facility (LAF) corridor, moving flexibly 25 bps below the Policy Repo Rate.',
+      'The Fixed Reverse Repo Rate has remained unchanged at 3.35% to preserve optional liquidity operations while SDF absorbs surplus bank reserves.'
+    ],
+    goodBad: {
+      good: 'Ample liquidity keeping overnight call money well anchored inside the SDF-to-MSF corridor.',
+      bad: 'Deficit banking liquidity forcing call rates toward the upper MSF ceiling (6.25%).'
+    },
+    indianContext: 'Post-Dec 4, 2026 MPC, RBI maintains the Fixed Reverse Repo Rate at 3.35%, while the active LAF corridor runs from 5.75% (SDF floor) to 6.00% (Repo) to 6.25% (MSF ceiling).'
+  },
+  'msf-bank-rate': {
+    title: 'Marginal Standing Facility (MSF) & Bank Rate',
+    icon: Landmark,
+    intro: 'The Marginal Standing Facility (MSF) is the overnight emergency borrowing window where commercial banks can borrow from the RBI against their Statutory Liquidity Ratio (SLR) securities when interbank liquidity dries up. The Bank Rate moves in lockstep with MSF and currently stands at 6.25%.',
+    analogy: 'Think of Repo (6.00%) as a bank\'s regular borrowing counter and MSF (6.25%) as the emergency night counter when cash runs tight. Because MSF costs 25 bps above the repo rate, it sets the hard ceiling on short-term overnight call money rates.',
+    deepDive: [
+      'Following the RBI MPC\'s +50 bps hike on December 4, 2026, MSF and the Bank Rate automatically stepped up by 50 bps from 5.75% to 6.25%.',
+      'Unlike normal repo borrowing, banks can dip up to a prescribed portion of their Statutory Liquidity Ratio (SLR) gilt portfolio to raise emergency overnight cash under MSF.',
+      'Whenever systemic liquidity tightens sharply due to GST/advance tax outflows or forex intervention, call money rates gravitate toward the 6.25% MSF ceiling.'
+    ],
+    goodBad: {
+      good: 'Call money rates staying closer to Repo (6.00%) rather than hugging the 6.25% MSF ceiling signals healthy banking liquidity.',
+      bad: 'Sustained borrowing at the MSF window signals tight money market liquidity and upward pressure on short-term CD/CP yields.'
+    },
+    indianContext: 'Together with SDF (5.75%) and Repo (6.00%), the 6.25% MSF defines the 50 bps symmetrical policy corridor maintained by the RBI.'
+  },
+  'cash-reserve-ratio-crr': {
+    title: 'Cash Reserve Ratio (CRR)',
+    icon: Banknote,
+    intro: 'The Cash Reserve Ratio (CRR) is the mandatory share of Net Demand and Time Liabilities (NDTL — deposits) that commercial banks must hold in interest-free cash balances directly with the RBI. Currently fixed at 3.00%.',
+    analogy: 'Out of every ₹100 deposited in a savings or fixed deposit account, ₹3 stays locked in the RBI vault earning zero interest. Lowering CRR instantly releases durable lending cash into the banking system; raising CRR drains cash directly.',
+    deepDive: [
+      'The RBI retained CRR at 3.00% alongside its December 4, 2026 MPC policy review.',
+      'Unlike repo rate changes which adjust the price of money, CRR changes alter the raw quantity of durable liquidity inside commercial banks.',
+      'Banks earn zero interest on CRR balances, so every CRR cut improves Net Interest Margins (NIMs) on incremental loan deployment.'
+    ],
+    goodBad: {
+      good: 'Lower or steady CRR (3.00%) frees durable bank liquidity to support credit growth without squeezing NIMs.',
+      bad: 'Aggressive CRR hikes pull permanent lendable deposits out of banks and sharply tighten credit conditions.'
+    },
+    indianContext: 'CRR sits at 3.00% in December 2026, helping preserve durable systemic liquidity even as the RBI shifted the policy repo rate up to 6.00%.'
+  },
+  'statutory-liquidity-ratio-slr': {
+    title: 'Statutory Liquidity Ratio (SLR)',
+    icon: ShieldCheck,
+    intro: 'The Statutory Liquidity Ratio (SLR) is the minimum percentage of deposits (NDTL) that Indian commercial banks must maintain in liquid safe assets — cash, gold, or unencumbered Government Securities (G-Secs) — before extending loans. Retained at 18.00%.',
+    analogy: 'Think of SLR as a bank\'s liquid bond reserve cushion. Out of every ₹100 in public deposits, at least ₹18 must sit in liquid sovereign bonds or gold so depositors can withdraw anytime and banks stay resilient under stress.',
+    deepDive: [
+      'SLR stands at 18.00% in December 2026 under RBI prudential norms.',
+      'Because Indian banks hold large G-Sec books to satisfy SLR, banks are the single largest structural buyer of Indian government debt.',
+      'High SLR cushions banks against deposit flight while also capping the share of deposits available for private corporate/retail loans.'
+    ],
+    goodBad: {
+      good: 'Healthy SLR buffers protect depositor confidence and bank solvency across volatile rate cycles.',
+      bad: 'Sharp surges in G-Sec yields create mark-to-market treasury pressures across bank AFS/HFT bond portfolios.'
+    },
+    indianContext: 'Under RBI norms in December 2026, CRR (3.00%) + SLR (18.00%) together require 21% of bank NDTL in high-quality liquid/reserve balances.'
+  },
+  '10y-g-sec-yield': {
+    title: 'India 10-Year G-Sec Yield',
+    icon: Scale,
+    intro: 'The 10-Year Government Security (G-Sec) Yield is the benchmark risk-free interest rate of India. Every corporate bond spread, infrastructure project IRR, NBFC borrowing cost, and equity DCF discount rate is priced off this yield.',
+    analogy: 'If the RBI Repo Rate (6.00%) is India\'s overnight thermostat, the 10-Year G-Sec yield (around 7.25%) is the 10-year forecast built into bond prices by banks, insurers, and foreign funds.',
+    deepDive: [
+      'On December 10, 2026, the benchmark India 10-Year G-Sec yield traded around 7.25% following the RBI\'s +50 bps Dec 4 repo hike to 6.00% and H2 FY27 sovereign supply auctions.',
+      'Bond prices move inversely to yields: when 10Y yields rise, existing long-duration bond prices fall, creating treasury mark-to-market headwinds for PSU banks holding large gilt books.',
+      'Rising 10Y G-Sec yields also raise the equity risk-free discount rate (Ke), compressing valuation multiples for long-duration growth equities and real estate stocks.'
+    ],
+    goodBad: {
+      good: 'Softening or stable 10Y yields reduce corporate debt servicing costs and lift PSU bank treasury gains.',
+      bad: 'Sustained climbs above 7.25–7.50% raise government interest costs, pressure NBFC funding spreads, and cap P/E expansion.'
+    },
+    indianContext: 'With H2 FY27 gross government borrowing scheduled at ₹7.86 Lakh Crore and CPI printing at 6.09% in October, bond desks closely monitor weekly G-Sec auctions and RBI OMO liquidity signals.'
   },
   'next-event': {
     title: 'Next Economic Event',
@@ -1187,8 +1266,13 @@ function CommodityLearnView({ commodity }: { commodity: CommodityDefinition }) {
 const SLUG_TO_MACRO_KEY: Record<string, string> = {
   'rbi-repo-rate': 'rbi_repo',
   'interest-rate': 'rbi_repo',
+  'fixed-reverse-repo': 'reverse_repo',
   'reverse-repo': 'reverse_repo',
   'standing-deposit-facility': 'sdf',
+  'msf-bank-rate': 'msf',
+  'cash-reserve-ratio-crr': 'crr',
+  'statutory-liquidity-ratio-slr': 'slr',
+  '10y-g-sec-yield': 'gsec_10y',
   'gdp-growth': 'gdp',
   'cpi-inflation': 'inflation',
   'wpi-inflation': 'wpi',

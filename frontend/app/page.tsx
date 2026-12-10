@@ -135,10 +135,10 @@ export default function LandingPage() {
                     Reliance Ind.
                   </div>
                   <div className="text-2xl font-semibold text-[#18181b] font-mono tabular-nums break-words">
-                    ₹3,024.50
+                    ₹1,278.80
                   </div>
-                  <div className="text-sm font-medium text-[#15803d] font-mono tabular-nums mt-0.5">
-                    +1.24%
+                  <div className="text-sm font-medium text-[#b91c1c] font-mono tabular-nums mt-0.5">
+                    -3.48%
                   </div>
                 </Link>
 
@@ -150,10 +150,10 @@ export default function LandingPage() {
                     TCS
                   </div>
                   <div className="text-2xl font-semibold text-[#18181b] font-mono tabular-nums break-words">
-                    ₹4,102.15
+                    ₹2,670.10
                   </div>
-                  <div className="text-sm font-medium text-[#15803d] font-mono tabular-nums mt-0.5">
-                    +0.85%
+                  <div className="text-sm font-medium text-[#5e5d58] font-mono tabular-nums mt-0.5">
+                    NSE Close · Dec 10
                   </div>
                 </Link>
               </div>
@@ -166,10 +166,10 @@ export default function LandingPage() {
                       Nifty 50 Index
                     </div>
                     <div className="text-2xl sm:text-3xl font-semibold text-[#18181b] font-mono tabular-nums">
-                      25,810.45
+                      25,719.45
                     </div>
-                    <div className="text-sm font-medium text-[#15803d] font-mono tabular-nums mt-0.5">
-                      +110.20 (+0.43%)
+                    <div className="text-sm font-medium text-[#b91c1c] font-mono tabular-nums mt-0.5">
+                      -243.90 (-0.94%)
                     </div>
                   </div>
                   <div className="flex gap-1.5">
@@ -237,14 +237,14 @@ export default function LandingPage() {
                   <span className="font-semibold text-[#18181b]">
                     RBI &amp; MACRO
                   </span>
-                  <span>OCT 2026</span>
+                  <span>DEC 2026</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="bg-white p-2.5 rounded-lg border border-[#e4e1da] min-w-0">
                     <div className="text-xs text-[#5e5d58]">RBI Repo</div>
                     <div className="text-base font-semibold font-mono text-[#18181b] tabular-nums">
-                      5.50%
+                      6.00%
                     </div>
                   </div>
                   <div className="bg-white p-2.5 rounded-lg border border-[#e4e1da] min-w-0">
@@ -256,13 +256,13 @@ export default function LandingPage() {
                   <div className="bg-white p-2.5 rounded-lg border border-[#e4e1da] min-w-0">
                     <div className="text-xs text-[#5e5d58]">FX Reserves</div>
                     <div className="text-base font-semibold font-mono text-[#18181b] tabular-nums">
-                      $719.5B
+                      $699.4B
                     </div>
                   </div>
                   <div className="bg-white p-2.5 rounded-lg border border-[#e4e1da] min-w-0">
                     <div className="text-xs text-[#5e5d58]">Mfg PMI</div>
                     <div className="text-base font-semibold font-mono text-[#15803d] tabular-nums">
-                      54.7
+                      55.7
                     </div>
                   </div>
                 </div>
@@ -343,20 +343,20 @@ export default function LandingPage() {
                   <div className="p-2.5 rounded-lg bg-white border border-[#e4e1da]">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-0.5">
                       <span className="text-[#18181b] font-semibold">
-                        Brent Crude ($72.80)
+                        Brent Crude ($90.18)
                       </span>
-                      <span className="text-[#15803d] font-medium">-1.15%</span>
+                      <span className="text-[#b91c1c] font-medium">+0.54%</span>
                     </div>
                     <div className="font-sans text-xs text-[#5e5d58]">
-                      Input cost relief for paints and aviation
+                      Adds import inflation &amp; margin watch for paints and aviation
                     </div>
                   </div>
                   <div className="p-2.5 rounded-lg bg-white border border-[#e4e1da]">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-0.5">
                       <span className="text-[#18181b] font-semibold">
-                        MCX Gold (₹78,450)
+                        MCX Gold (₹1,29,600)
                       </span>
-                      <span className="text-[#15803d] font-medium">+0.54%</span>
+                      <span className="text-[#b91c1c] font-medium">-0.40%</span>
                     </div>
                     <div className="font-sans text-xs text-[#5e5d58]">
                       Affects jewellery demand and trade bill

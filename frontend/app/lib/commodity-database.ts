@@ -71,9 +71,9 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
     symbol: 'GOLD',
     exchange: 'MCX',
     benchmarkUnit: '₹ / 10 grams (MCX) | $ / troy oz (COMEX)',
-    livePriceDisplay: '₹78,450',
-    liveChangeDisplay: '+₹420 (+0.54%)',
-    isPositive: true,
+    livePriceDisplay: '₹1,29,600',
+    liveChangeDisplay: '-₹520 (-0.40%)',
+    isPositive: false,
     category: 'Precious Metals',
     title: 'Gold: Bullion Dynamics & CAD Transmission',
     intro: 'Gold is the world\'s premiere monetary hedge, store of value, and safe-haven asset. For the Indian macroeconomic framework, it is the single most critical import line-item after crude oil, directly dictating the Current Account Deficit (CAD), Rupee stability, and household wealth storage.',
@@ -87,13 +87,13 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
     ],
     formulaOrCalculation: 'MCX Landed Gold Price = [COMEX Spot ($/oz) ÷ 31.1035] × USD/INR × 10 × (1 + Customs Duty 6% + AIDC) + MCX Premium + GST (3%)',
     historicalRange: {
-      tenYearHigh: '₹81,500 / 10g (October 2024)',
+      tenYearHigh: '₹1,35,000+ / 10g (Late 2026)',
       tenYearLow: '₹24,800 / 10g (December 2015)',
-      historicalMedian: '₹48,000 / 10g'
+      historicalMedian: '₹62,000 / 10g'
     },
     goodBad: {
-      good: 'Gold consolidating in the ₹72,000 - ₹75,000 band: Keeps CAD within comfortable bounds (<1.5% of GDP), supports domestic jewellery retail volume elasticity, and stabilizes gold loan NBFC collateral books.',
-      bad: 'Gold hyper-rallying above ₹82,000+: Drives massive import bill spikes, triggers central bank dollar drainage, and suppresses volume demand across rural bridal purchases.'
+      good: 'Gold consolidating cleanly without import volume spikes: Keeps CAD anchored within target bounds and stabilizes jewellery demand and gold loan NBFC collateral books.',
+      bad: 'Vertical parabolic bullion rallies: Trigger import bill surges, weigh on INR liquidity, and compress rural jewellery affordability.'
     },
     indianContext: 'Indian households are estimated to privately hold over 25,000 metric tonnes of physical gold — exceeding the combined gold reserves of the world\'s top five central banks. Gold functions as an informal private social safety net across rural India and serves as prime collateral for NBFC credit disbursals.',
     transmissionChannels: [
@@ -123,28 +123,28 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
       }
     ],
     dailyUpdate: {
-      tradingDate: 'Friday, November 13, 2026',
-      sessionVerdict: 'Gold advances +0.54% to ₹78,450 on MCX amid Middle East safe-haven bids and Fed rate trajectory recalibration.',
-      marketImpactSummary: 'MCX Gold closed higher at ₹78,450 (+₹420) following modest softening in US Treasury yields. The marginal uptick keeps retail jewellery buying steady ahead of the peak wedding season while insulating gold-loan NBFC collateral buffers.',
+      tradingDate: 'Thursday, December 10, 2026',
+      sessionVerdict: 'MCX Gold Feb futures settled softer near ₹1,29,440–1,29,848/10g after US Fed policy signals.',
+      marketImpactSummary: 'Gold futures closed ~0.4% lower following the US Federal Reserve\'s 25 bps hike and firmer Treasury yields, cooling recent bullish momentum while keeping domestic NBFC gold collateral coverage comfortable.',
       sectorWinners: [
-        { name: 'Muthoot & Manappuram Finance', rationale: 'Higher collateral valuations maintain comfortable LTV headroom and drive steady loan book expansion.' },
-        { name: 'Sovereign Gold Bonds (SGBs)', rationale: 'Capital appreciation upside with zero storage or making-charge friction for retail holders.' }
+        { name: 'Muthoot & Manappuram Finance', rationale: 'Elevated structural gold price base keeps loan-to-value cushions comfortable.' },
+        { name: 'Organised Jewellery Retail (Titan, Kalyan)', rationale: 'Pullbacks from record highs bring sidelined bridal buyers back into showrooms.' }
       ],
       sectorLosers: [
-        { name: 'Consumer Discretionary Retail', rationale: 'Higher gold budget allocations divert household discretionary wallet share away from electronics and apparel.' }
+        { name: 'Bullion & Gold ETF Momentum Flows', rationale: 'Higher real US yields weigh on short-term non-yielding bullion inflows.' }
       ],
-      niftyTransmission: 'Neutral to modestly defensive: Gold\'s mild advance had negligible drag on broad market indices, with Nifty 50 holding firm above 25,800.'
+      niftyTransmission: 'Defensive offset: Softer bullion trims monthly import bill pressure while USD/INR holds near ₹92.71.'
     },
     weekendWrap: {
-      weekEnding: 'Sunday, November 15, 2026',
-      weeklyPerformance: '+1.15% weekly gain (COMEX $2,684/oz, MCX ₹78,450)',
-      weeklyNarrative: 'Bullion consolidated within a tight $2,650–$2,710 corridor throughout the week. Persistent physical demand from global central banks (including the Reserve Bank of India, whose gold reserves breached $104 Billion) absorbed profit-taking by Western macro hedge funds.',
+      weekEnding: 'Week of December 7–11, 2026',
+      weeklyPerformance: 'Feb MCX contracts hovering ~₹1,29,600/10g (retail 24K ~₹1,31,180/10g)',
+      weeklyNarrative: 'Precious metals consolidated lower after US central bank hawkishness lifted US bond yields, while RBI forex reserves moderated to $699.39B partly on gold valuation adjustments.',
       globalDrivers: [
-        'RBI foreign exchange reserves hit $719.55B, with active accumulation of physical gold in domestic vaults.',
-        'US Federal Reserve December rate-cut probabilities held steady at 62%, capping the US Dollar Index (DXY) at 104.2.',
-        'Physical premiums in Zaveri Bazaar held at a steady $1.50/oz discount to official landed cost, signaling balanced domestic physical liquidity.'
+        'RBI foreign exchange reserves stood at $699.39B (week ended Nov 27, 2026), moderating slightly on gold valuation.',
+        'US Federal Reserve delivered a 25 bps hike and signaled cautious policy through 2027, supporting the US dollar.',
+        'Jewellery buyers in domestic markets watched the ₹1.28L–₹1.30L MCX support zone closely.'
       ],
-      mondayOpeningWatchlist: 'Monitor MCX open at 9:00 AM IST for COMEX overnight gap reactions. Watch Titan Company (₹3,240 resistance) and Muthoot Finance (₹1,940 support).',
+      mondayOpeningWatchlist: 'Monitor MCX Gold Feb futures around ₹1,28,000 support alongside Titan Company and Muthoot Finance.',
       weeklyTakeaway: 'Neutral weighting on bullion. Organized retail jewellery franchisors (Titan, Kalyan) continue to gain formal market share over physical bullion.'
     }
   },
@@ -155,9 +155,9 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
     symbol: 'CRUDE_OIL',
     exchange: 'ICE',
     benchmarkUnit: '$ / barrel (Brent ICE) | ₹ / barrel (MCX)',
-    livePriceDisplay: '$72.80',
-    liveChangeDisplay: '-$0.85 (-1.15%)',
-    isPositive: false,
+    livePriceDisplay: '$90.18',
+    liveChangeDisplay: '+$0.48 (+0.54%)',
+    isPositive: true,
     category: 'Energy',
     title: 'Brent Crude Oil: India\'s Macro Master Variable',
     intro: 'Crude oil is the supreme macroeconomic variable for India. Because India imports approximately 85% to 88% of its petroleum needs, crude prices govern imported inflation, the sovereign trade deficit, corporate operating margins across five major industries, and RBI monetary policy.',
@@ -207,29 +207,28 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
       }
     ],
     dailyUpdate: {
-      tradingDate: 'Friday, November 13, 2026',
-      sessionVerdict: 'Brent Crude slips -1.15% to $72.80/bbl on higher US crude stockpiles and soft Chinese industrial demand.',
-      marketImpactSummary: 'Brent crude dipped to $72.80 as EIA data confirmed a 2.1 million barrel build in US crude inventories. The softening eases imported inflation fears for the Indian economy and provides immediate operating margin tailwinds for domestic paints, logistics, and airline stocks.',
+      tradingDate: 'Thursday, December 10, 2026',
+      sessionVerdict: 'Brent Crude settles near $90.18/bbl (+$0.48), while MCX Crude hovers near ₹7,642/bbl keeping imported inflation elevated.',
+      marketImpactSummary: 'Brent crude holding near $89–90/bbl reinforces upstream energy realizations while keeping OMCs, paints, and aviation sensitive to margin pressure after October WPI fuel & power rose +32.84% YoY.',
       sectorWinners: [
-        { name: 'Paints & Specialty Chemicals (Asian Paints, Berger)', rationale: 'Petrochemical input costs ease directly, supporting Q3 festival gross margins.' },
-        { name: 'Aviation (IndiGo)', rationale: 'Softening ATF fuel burn improves unit economics during peak holiday travel seasons.' }
+        { name: 'Upstream Oil & Gas (ONGC, Oil India)', rationale: 'Firm international crude realizations near $90/bbl boost upstream revenue and cash flow.' }
       ],
       sectorLosers: [
-        { name: 'Upstream Oil (ONGC, Oil India)', rationale: 'Lower net dollar realizations compress quarterly exploration EBITDA.' }
+        { name: 'Paints & Aviation (Asian Paints, IndiGo)', rationale: 'Elevated crude and ATF costs pressure input margins while rupee hovers near ₹92.71.' }
       ],
-      niftyTransmission: 'Strong positive tailwind: Lower crude is India\'s prime macro dividend, supporting the Nifty 50 rally toward 25,800 and anchoring USD/INR below 84.40.'
+      niftyTransmission: 'Policy watch: Crude near $90/bbl contributed to Oct WPI jumping 12.29% and RBI hiking repo +50 bps to 6.00% on Dec 4.'
     },
     weekendWrap: {
-      weekEnding: 'Sunday, November 15, 2026',
-      weeklyPerformance: '-2.41% weekly decline (Brent closed at $72.80 from $74.60 open)',
-      weeklyNarrative: 'Global oil benchmarks experienced steady selling pressure throughout the week. The International Energy Agency (IEA) projected a global crude supply surplus of over 1 million barrels per day in 2027, driven by non-OPEC production growth from the US, Guyana, and Brazil.',
+      weekEnding: 'Week of December 7–11, 2026',
+      weeklyPerformance: 'Brent around $89–$90.18/bbl (MCX near ₹7,642/bbl)',
+      weeklyNarrative: 'Oil stayed firm in the $89–90 corridor on evolving Middle East supply risks and mixed global inventories, testing India\'s Q2 FY27 current account deficit (2.0% of GDP) and keeping the RBI on calibrated tightening.',
       globalDrivers: [
-        'OPEC+ deferred its planned production hike rollback to Q1 2027, signaling persistent demand headwinds.',
-        'India\'s trade deficit contracted to $20.4 Billion in October, helped by lower average crude import prices ($73 vs $89 YoY).',
-        'Domestic retail fuel pump prices held steady, expanding marketing margins for IOCL, BPCL, and HPCL to over ₹7.50/litre.'
+        'RBI cited elevated inflation risks (Oct CPI 6.09%, Oct WPI 12.29%) when raising the policy repo rate to 6.00% on Dec 4.',
+        'Q2 FY27 Current Account Deficit widened to $19.2 Billion (2.0% of GDP), reflecting higher energy import values.',
+        'US Fed rate tightening and shifting crude inventory prints kept energy volatility elevated.'
       ],
-      mondayOpeningWatchlist: 'Watch Asian Paints (support at ₹2,880), IndiGo (resistance at ₹4,450), and HPCL for continuation of the crude-tailwinds thesis on Monday.',
-      weeklyTakeaway: 'Downstream consumers (Aviation, Paints, Tyres) and Oil Marketing Companies benefit most while crude remains soft; upstream explorers stay muted until global supply tightens.'
+      mondayOpeningWatchlist: 'Watch ONGC, Oil India, Asian Paints, and IndiGo as Brent tests the $90/bbl level.',
+      weeklyTakeaway: 'Above $90/bbl favors upstream producers (ONGC, Oil India) while squeezing downstream OMC marketing spreads, airlines, and paint makers.'
     }
   },
 
@@ -239,9 +238,9 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
     symbol: 'SILVER',
     exchange: 'MCX',
     benchmarkUnit: '₹ / kg (MCX) | $ / troy oz (COMEX)',
-    livePriceDisplay: '₹94,200',
-    liveChangeDisplay: '+₹650 (+0.69%)',
-    isPositive: true,
+    livePriceDisplay: '₹1,59,300',
+    liveChangeDisplay: '-₹1,680 (-1.04%)',
+    isPositive: false,
     category: 'Precious Metals',
     title: 'Silver: The Green Energy Industrial Supercycle',
     intro: 'Unlike gold, which is almost purely a monetary asset, silver is a dual-nature hybrid: 55% of global silver demand is strictly industrial (solar photovoltaic panels, electric vehicles, electronics, 5G), while 45% is jewelry and retail investment. In India, it is a key driver for Hindustan Zinc and green-energy manufacturing.',
@@ -255,9 +254,9 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
     ],
     formulaOrCalculation: 'MCX Landed Silver Price = [COMEX Spot ($/oz) ÷ 31.1035] × 1000 × USD/INR × (1 + Duty 6% + AIDC) + GST (3%)',
     historicalRange: {
-      tenYearHigh: '₹102,000 / kg (October 2024)',
+      tenYearHigh: '₹1,75,000+ / kg (Late 2026)',
       tenYearLow: '₹34,000 / kg (March 2020)',
-      historicalMedian: '₹62,000 / kg'
+      historicalMedian: '₹72,000 / kg'
     },
     goodBad: {
       good: 'Silver in the ₹88,000 - ₹96,000 / kg range: Provides massive dividend-yielding cash flow to Hindustan Zinc, encourages domestic solar panel fabrication, and supports industrial fabrication.',
@@ -283,28 +282,27 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
       }
     ],
     dailyUpdate: {
-      tradingDate: 'Friday, November 13, 2026',
-      sessionVerdict: 'Silver gains +0.69% to ₹94,200/kg on MCX supported by robust industrial electronics and solar off-take.',
-      marketImpactSummary: 'Silver outperformed gold on Friday, closing at ₹94,200/kg (+₹650) as industrial metal buyers stepped in. Physical solar panel demand in Gujarat and strong festive silverware off-take kept physical premiums firm.',
+      tradingDate: 'Thursday, December 10, 2026',
+      sessionVerdict: 'MCX Silver Mar futures eased to ₹1,58,679–1,59,947/kg (-1.04%) on global rate pressure.',
+      marketImpactSummary: 'Silver gave back part of its recent rally following firmer US Treasury yields and profit booking, though solar photovoltaic fabrication demand continues to anchor industrial consumption.',
       sectorWinners: [
-        { name: 'Hindustan Zinc', rationale: 'Direct beneficiary of higher silver realizations with near 80% operating EBITDA flow-through.' },
-        { name: 'Industrial Electronics Manufacturers', rationale: 'Steady volume orders for automotive wiring harnesses and 5G base stations.' }
+        { name: 'Solar Module Assemblers (Waaree, Tata Power)', rationale: 'Pullbacks from ₹1.75L/kg ease silver metallization paste cost per watt.' }
       ],
       sectorLosers: [
-        { name: 'Unorganized Silverware Artisans', rationale: 'High absolute price per kg forces rural customers to downsize purchase weights.' }
+        { name: 'Hindustan Zinc & Primary Silver Producers', rationale: 'Near-term byproduct realization moderates from cycle highs.' }
       ],
-      niftyTransmission: 'Mildly positive for metal index constituents: Hindustan Zinc and Vedanta gained +1.8% and +1.2% respectively.'
+      niftyTransmission: 'Mild headwind on metal names as Nifty closed down 0.94% at 25,719.45.'
     },
     weekendWrap: {
-      weekEnding: 'Sunday, November 15, 2026',
-      weeklyPerformance: '+2.06% weekly advance (COMEX silver $31.85/oz, MCX ₹94,200/kg)',
-      weeklyNarrative: 'Silver extended its structural outperformance relative to gold, bringing the Gold-to-Silver ratio down from 86 to 84. Strong quarterly shipments of solar wafers into India\'s National Solar Mission projects reinforced the physical deficit thesis.',
+      weekEnding: 'Week of December 7–11, 2026',
+      weeklyPerformance: 'Mar MCX Silver trading ~₹1,58,679–₹1,75,000/kg band',
+      weeklyNarrative: 'Silver saw heightened two-way volatility as Fed hawkishness pressured bullion while strong domestic solar cell production kept long-term industrial demand intact.',
       globalDrivers: [
-        'The Silver Institute reported a fourth consecutive year of global structural supply deficit (~180 million ounces in 2026).',
-        'Inventories in London Bullion Market Association (LBMA) vaults held near historic lows of 820 million ounces.',
-        'India\'s solar cell production capacity touched 18 GW under the PLI scheme, expanding domestic silver metallization paste consumption.'
+        'US Federal Reserve rate tightening weighed across global precious metals.',
+        'Domestic solar module production under PLI continues absorbing steady industrial silver paste volumes.',
+        'Retail physical rates in India hovered near ₹175/gram amid volatile futures sessions.'
       ],
-      mondayOpeningWatchlist: 'Watch Hindustan Zinc (₹510 level) and Vedanta (₹465 level) for positive opening momentum.',
+      mondayOpeningWatchlist: 'Watch Hindustan Zinc and Vedanta alongside MCX Mar Silver ₹1,58,000–₹1,62,000 band.',
       weeklyTakeaway: 'Silver acts as a high-beta expression of both green energy expansion and currency hedging.'
     }
   },
@@ -315,9 +313,9 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
     symbol: 'NATURAL_GAS',
     exchange: 'MCX',
     benchmarkUnit: '₹ / mmBtu (MCX) | $ / mmBtu (Henry Hub / JKM LNG)',
-    livePriceDisplay: '₹265.40',
-    liveChangeDisplay: '-₹3.80 (-1.41%)',
-    isPositive: false,
+    livePriceDisplay: '₹338.25',
+    liveChangeDisplay: '+₹4.10 (+1.23%)',
+    isPositive: true,
     category: 'Energy',
     title: 'Natural Gas: Fertilizers, City Gas & Power Transmission',
     intro: 'Natural Gas is the cleanest fossil fuel and an indispensable building block for the Indian economy. It is the primary feedstock for agricultural urea fertilizer production and the fuel powering City Gas Distribution (CGD) networks for Compressed Natural Gas (CNG) vehicles and Piped Natural Gas (PNG) kitchens.',
@@ -367,28 +365,27 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
       }
     ],
     dailyUpdate: {
-      tradingDate: 'Friday, November 13, 2026',
-      sessionVerdict: 'Natural Gas settles down -1.41% at ₹265.40 on MCX as mild North American winter forecasts cap heating demand.',
-      marketImpactSummary: 'Natural Gas eased to ₹265.40 on MCX amid abundant US domestic storage and unseasonably mild weather. Soft spot LNG prices continue to provide margin relief to Indian ceramic tile makers and reduce feedstock costs for urea manufacturers.',
+      tradingDate: 'Thursday, December 10, 2026',
+      sessionVerdict: 'MCX Natural Gas Dec contracts settled firmer around ₹337.50–339.00/mmBtu on seasonal demand.',
+      marketImpactSummary: 'Natural Gas traded steadily in the ₹325–₹348/mmBtu Dec range on winter heating demand and steady industrial off-take, keeping city gas input spreads and fertilizer subsidy outlays closely tracked.',
       sectorWinners: [
-        { name: 'Ceramics & Glass Makers (Kajaria, Cera)', rationale: 'Fuel and power costs drop, boosting operating EBITDA margins.' },
-        { name: 'Fertilizer PSUs (Chambal, Coromandel)', rationale: 'Lower working capital strain from government subsidy receivable delays.' }
+        { name: 'Upstream Gas Producers (ONGC, Oil India)', rationale: 'Firm realization band supports domestic HP-HT and offshore gas economics.' }
       ],
       sectorLosers: [
-        { name: 'Pure Upstream Gas Explorers', rationale: 'Mild headwind on spot gas realizations for unhedged volumes.' }
+        { name: 'CGD & Industrial Ceramic Clusters', rationale: 'Higher gas procurement costs compress unit margins if spot LNG stays elevated.' }
       ],
-      niftyTransmission: 'Neutral for headline Nifty 50; strong positive for mid-cap building materials and tile manufacturers.'
+      niftyTransmission: 'Modest energy bias: monitored alongside Oct WPI fuel & power jumping +32.84% YoY.'
     },
     weekendWrap: {
-      weekEnding: 'Sunday, November 15, 2026',
-      weeklyPerformance: '-3.18% weekly decline (MCX ₹265.40, Henry Hub $2.82/mmBtu)',
-      weeklyNarrative: 'Global gas prices remained subdued across both Henry Hub and Asian JKM benchmarks. European underground storage inventories entered the winter season at 94% capacity, mitigating any immediate winter supply spike risks.',
+      weekEnding: 'Week of December 7–11, 2026',
+      weeklyPerformance: 'Dec MCX Natural Gas trading in ₹325–₹348/mmBtu band',
+      weeklyNarrative: 'Winter heating forecasts kept gas elevated versus autumn lows, prompting close tracking of Gujarat Gas, IGL, and MGL volume/margin balances.',
       globalDrivers: [
-        'US Lower-48 gas storage levels sat 5.8% above the 5-year historical average.',
-        'India\'s Petronet LNG signed long-term regasified contracts with QatarEnergy at attractive crude-linked slopes.',
-        'Gujarat Gas reported steady volume recovery in Morbi industrial areas as natural gas regained cost-competitiveness against propane.'
+        'Seasonal winter storage draws across North America and Asia supported front-month contracts.',
+        'Domestically, city gas utilities continued balancing APM gas allocations with long-term LNG contracts.',
+        'Electricity & gas supply output surged +21.0% YoY in October 2026 IIP data.'
       ],
-      mondayOpeningWatchlist: 'Watch Gujarat Gas (₹540 level) and Kajaria Ceramics (₹1,320 level) for margin expansion tailwinds.',
+      mondayOpeningWatchlist: 'Watch Gujarat Gas, IGL, and GAIL alongside the ₹325–₹348/mmBtu MCX range.',
       weeklyTakeaway: 'City Gas Distribution names where APM gas allocation cuts are already reflected in prices remain closely watched alongside industrial volume recovery.'
     }
   },
@@ -399,9 +396,9 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
     symbol: 'COPPER',
     exchange: 'MCX',
     benchmarkUnit: '₹ / kg (MCX) | $ / tonne (LME)',
-    livePriceDisplay: '₹842.50',
-    liveChangeDisplay: '+₹4.20 (+0.50%)',
-    isPositive: true,
+    livePriceDisplay: '₹1,168.00',
+    liveChangeDisplay: '-₹6.40 (-0.54%)',
+    isPositive: false,
     category: 'Industrial Metals',
     title: 'Copper: "Doctor Copper" & Indian Grid Electrification',
     intro: 'Copper is famously nicknamed "Doctor Copper" because it is the only metal with a Ph.D. in economics — its price movements accurately diagnose the health of the entire global economy. In India, copper is the indispensable backbone of grid electrification, electric vehicles, and infrastructure build-outs.',
@@ -415,9 +412,9 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
     ],
     formulaOrCalculation: 'MCX Landed Copper = [LME Cash ($/MT) ÷ 1000] × USD/INR × (1 + Customs Duty 2.5% + AIDC) + Smelting Premium + GST (18%)',
     historicalRange: {
-      tenYearHigh: '₹915 / kg (May 2024)',
+      tenYearHigh: '₹1,220 / kg (Late 2026)',
       tenYearLow: '₹335 / kg (March 2020)',
-      historicalMedian: '₹680 / kg'
+      historicalMedian: '₹760 / kg'
     },
     goodBad: {
       good: 'Copper trading steadily in the ₹800 - ₹860 / kg range: Supports healthy operating margins for domestic smelters like Hindalco, maintains working capital predictability for Polycab and Havells, and incentivizes recycling.',
@@ -451,28 +448,27 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
       }
     ],
     dailyUpdate: {
-      tradingDate: 'Friday, November 13, 2026',
-      sessionVerdict: 'Copper adds +0.50% to ₹842.50/kg on MCX as global mine supply constraints offset muted near-term factory data.',
-      marketImpactSummary: 'Doctor Copper edged higher to ₹842.50 on MCX, supported by low visible inventories on the London Metal Exchange (LME) and continued grid investment tenders by Power Grid Corporation. The firmness reinforces the capital expenditure cycle narrative across Indian engineering and cable leaders.',
+      tradingDate: 'Thursday, December 10, 2026',
+      sessionVerdict: 'MCX Copper settled softer around ₹1,166–1,170.65/kg amid subdued domestic spot demand and a firm dollar.',
+      marketImpactSummary: 'Copper cooled to ~₹1,168/kg on Dec 10 following stronger USD and global rate signals, though strong domestic electricity & manufacturing output (+14.3% YoY Oct IIP) preserves long-term grid demand.',
       sectorWinners: [
-        { name: 'Primary Metals (Hindalco Industries)', rationale: 'Strong domestic cathode off-take and steady treatment and refining charges (TC/RCs).' },
-        { name: 'Wire & Cable Manufacturers (Polycab, KEI)', rationale: 'Healthy order books from renewable evacuation projects and metro rail networks.' }
+        { name: 'Consumer Durables & Appliances (Havells, Voltas)', rationale: 'Near-term copper pause eases compressor and motor coil input pressure.' }
       ],
       sectorLosers: [
-        { name: 'Small Unorganized Motor Winders', rationale: 'Working capital strain from high copper rod procurement costs.' }
+        { name: 'Primary Metal Counters (Hindalco, Vedanta)', rationale: 'Softer LME/MCX base metal realizations weighed modestly on metal stocks on Dec 10.' }
       ],
-      niftyTransmission: 'Positive for Nifty Metal index (+0.8%); provides fundamental validation for India\'s capital goods and infrastructure theme.'
+      niftyTransmission: 'Metal index dragged alongside broader Nifty decline to 25,719.45 (-0.94%).'
     },
     weekendWrap: {
-      weekEnding: 'Sunday, November 15, 2026',
-      weeklyPerformance: '+1.42% weekly advance (LME $9,380/MT, MCX ₹842.50/kg)',
-      weeklyNarrative: 'Copper prices consolidated near 5-month highs. Spot treatment and refining charges (TC/RCs) paid by miners to smelters hovered near historic lows, confirming severe tightness in global copper concentrate supplies.',
+      weekEnding: 'Week of December 7–11, 2026',
+      weeklyPerformance: 'Dec MCX Copper trading in ₹1,140–₹1,220/kg range',
+      weeklyNarrative: 'Industrial metals consolidated under US Fed tightening cues, while India\'s November Manufacturing PMI hitting a 9-month high of 55.7 highlights resilient domestic industrial capex.',
       globalDrivers: [
-        'LME registered warehouse stockpiles dipped to 210,000 tonnes, with cancelled warrants rising to 28%.',
-        'India\'s Ministry of Power reported that 24,000 circuit kilometres of transmission lines were commissioned in H1 FY27.',
-        'Global EV sales reached a record 1.6 million units in October, cementing long-term automotive copper consumption.'
+        'HSBC India Manufacturing PMI accelerated to 55.7 in November 2026, a 9-month high.',
+        'India\'s October IIP jumped +13.2% YoY, led by +14.3% manufacturing growth and +21.0% electricity output.',
+        'Global base metals tracked USD strength and mixed Chinese industrial demand signals.'
       ],
-      mondayOpeningWatchlist: 'Watch Polycab (₹6,800 resistance) and Hindalco (₹680 level) for sustained buying interest.',
+      mondayOpeningWatchlist: 'Watch Polycab India, KEI Industries, and Hindalco alongside the ₹1,140–₹1,220/kg MCX copper range.',
       weeklyTakeaway: 'Wire and cable makers continue to serve as a clean proxy for Indian power grid upgrades and industrial electrification.'
     }
   },
@@ -483,15 +479,15 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
     symbol: 'USDINR',
     exchange: 'FOREX',
     benchmarkUnit: 'Indian Rupees per US Dollar',
-    livePriceDisplay: '₹84.38',
-    liveChangeDisplay: '+₹0.04 (+0.05%)',
+    livePriceDisplay: '₹92.71',
+    liveChangeDisplay: '+₹0.08 (+0.09%)',
     isPositive: true,
     category: 'Currency',
     title: 'USD/INR: The Sovereign Foreign Exchange Anchor',
     intro: 'The US Dollar to Indian Rupee (USD/INR) exchange rate is the sovereign pricing benchmark for India\'s cross-border economy. Managed proactively by the Reserve Bank of India (RBI), it determines export realizations for IT and pharma against the domestic cost of imported oil and electronics.',
     analogy: 'Imagine a seesaw between an American dollar and an Indian rupee. When the dollar gets heavier (rises to ₹85), an Indian tech engineer in Bengaluru billing an American client in dollars gets more rupees in his bank account for the exact same code. But an Indian oil refiner buying Saudi crude has to pay far more rupees for the exact same barrel of diesel. The RBI acts like a referee standing in the middle, stopping the seesaw from swinging wildly.',
     deepDive: [
-      'The Indian Rupee operates under a "managed float" currency framework. The RBI actively intervenes in the spot and forward foreign exchange markets to suppress excess volatility, backed by $719.55 Billion in foreign exchange reserves.',
+      'The Indian Rupee operates under a "managed float" currency framework. The RBI actively intervenes in the spot and forward foreign exchange markets to suppress excess volatility, backed by $699.39 Billion in foreign exchange reserves.',
       'India\'s large-cap IT services companies (TCS, Infosys, HCL Tech, Wipro) bill between 60% to 75% of their total contracts in US Dollars, while over 65% of their operating cost structure (software engineer salaries, domestic facilities) is denominated in Indian Rupees. As a general rule, every 1% depreciation in the Rupee against the Dollar expands IT operating margins by 25 to 30 basis points.',
       'Conversely, dollar strength creates imported inflation for crude oil, natural gas, edible oils, and electronics components. Furthermore, Indian corporations with unhedged External Commercial Borrowings (ECBs) face higher rupee debt-servicing burdens when the rupee weakens.',
       'Historically, the Rupee depreciates against the US Dollar at a secular average rate of roughly 2.5% to 3.5% annually, reflecting the structural inflation differential between India (CPI ~4-6%) and the United States (CPI ~2-3%).',
@@ -499,15 +495,15 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
     ],
     formulaOrCalculation: 'USD/INR Exchange Rate = RBI Reference Rate determined by interbank market trading between Authorized Dealer Category-I banks',
     historicalRange: {
-      tenYearHigh: '₹84.45 / USD (November 2026)',
+      tenYearHigh: '₹92.80 / USD (December 2026)',
       tenYearLow: '₹62.15 / USD (January 2015)',
-      historicalMedian: '₹74.20 / USD'
+      historicalMedian: '₹78.50 / USD'
     },
     goodBad: {
       good: 'Orderly, low-volatility Rupee glide path (depreciating ~2% annually): Preserves export competitiveness for IT and pharmaceuticals without causing inflation spikes or capital flight.',
       bad: 'Disorderly Rupee plunge (>5% in a quarter): Triggers severe FII outflows from domestic equities, spikes imported fuel inflation, and forces RBI liquidity tightening.'
     },
-    indianContext: 'With RBI foreign exchange reserves at an all-time record $719.55 Billion (including $104.8 Billion in physical gold), the RBI possesses unparalleled firepower to defend the Rupee against speculative attacks, making USD/INR one of the least volatile emerging market currencies globally.',
+    indianContext: 'With RBI foreign exchange reserves at $699.39 Billion (week ended Nov 27, 2026, ~10 months of import cover) and policy repo hiked to 6.00% on Dec 4, the RBI continues actively managing exchange-rate volatility.',
     transmissionChannels: [
       {
         macroFactor: 'Controlled Rupee Depreciation (Toward ₹84.50)',
@@ -535,29 +531,29 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
       }
     ],
     dailyUpdate: {
-      tradingDate: 'Friday, November 13, 2026',
-      sessionVerdict: 'USD/INR trades steady at ₹84.38 (+₹0.04) as RBI dollar intervention anchors currency volatility.',
-      marketImpactSummary: 'The Rupee traded in an ultra-narrow band between 84.36 and 84.42 on Friday, closing at 84.38. Active dollar supply from state-run banks on behalf of the RBI counterbalanced foreign portfolio outflows, maintaining remarkable exchange rate stability.',
+      tradingDate: 'Thursday, December 10, 2026',
+      sessionVerdict: 'USD/INR RBI reference rate published at ₹92.7148 (+₹0.08) amid US Fed rate tightening and $90 oil.',
+      marketImpactSummary: 'The Rupee consolidated in the ₹92.66–₹92.77 band on December 10 following the US Federal Reserve\'s hawkish rate move, supported domestically by strong Dec 10 FII (+₹4,986 Cr) and DII (+₹3,944 Cr) equity inflows and $699.39B RBI forex reserves.',
       sectorWinners: [
-        { name: 'IT Services Majors (TCS, Infosys)', rationale: 'Stable dollar realizations protect Q3 constant-currency revenue forecasts.' },
-        { name: 'Export-Oriented Pharma', rationale: 'Predictable foreign exchange realization on US generic formulation shipments.' }
+        { name: 'IT Services Majors (TCS, Infosys, HCL Tech)', rationale: 'Stronger USD realizations support constant-currency export margins.' },
+        { name: 'Export-Oriented Pharma', rationale: 'Favorable dollar translation on US generic and specialty shipments.' }
       ],
       sectorLosers: [
-        { name: 'High Dollar-Debt Corporates', rationale: 'Mild hedging premium costs on external commercial borrowing maturities.' }
+        { name: 'Oil Importers & Import-Intensive Sectors', rationale: 'Higher USD/INR magnifies landed rupee cost of ~$90/bbl crude and electronic components.' }
       ],
-      niftyTransmission: 'Anchor of stability: Low currency volatility gives foreign portfolio investors (FPIs) confidence in macro stability, limiting currency-driven equity selloffs.'
+      niftyTransmission: 'Currency stability watch: RBI\'s Dec 4 +50 bps repo hike to 6.00% strengthens real rate differentials supporting the Rupee.'
     },
     weekendWrap: {
-      weekEnding: 'Sunday, November 15, 2026',
-      weeklyPerformance: '+0.08% weekly change (opened at 84.32, closed at 84.38)',
-      weeklyNarrative: 'USD/INR volatility dropped to a multi-month low of 1.4% annualized. Despite persistent US Dollar strength against the Euro and Yen following the US elections, the Indian Rupee remained completely decoupled from emerging market peer selloffs.',
+      weekEnding: 'Week of December 7–11, 2026',
+      weeklyPerformance: 'Consolidating in ₹92.66–₹92.77 / USD band (RBI Ref: ₹92.7148)',
+      weeklyNarrative: 'USD/INR held steady around ₹92.71 as record November FPI inflows (~₹1.56 Lakh Crore) and the RBI\'s December 4 rate hike (+50 bps to 6.00%) balanced Q2 FY27 Current Account Deficit ($19.2B, 2.0% of GDP) and Brent crude near $90/bbl.',
       globalDrivers: [
-        'India\'s foreign exchange reserves stood at $719.55 Billion, providing over 11 months of projected import cover.',
-        'Net Foreign Direct Investment (FDI) inflows remained positive, supported by global electronics supply chain relocation.',
-        'Crude oil prices hovering at $72.80/bbl kept commercial dollar bidding orderly.'
+        'RBI forex reserves stood at $699.39 Billion (week ended Nov 27, 2026), covering ~10 months of imports.',
+        'RBI hiked Policy Repo Rate by +50 bps to 6.00% on December 4 under calibrated tightening.',
+        'FPIs pumped a record ₹1.56 Lakh Crore in November 2026 and remained net buyers on Dec 10 (+₹4,986 Cr).'
       ],
-      mondayOpeningWatchlist: 'Expect USD/INR to open in the 84.35-84.40 range on Monday. Watch IT services stocks (Nifty IT index) for steady defensive outperformance.',
-      weeklyTakeaway: 'The RBI\'s managed float policy keeps the Rupee remarkably range-bound compared to peer currencies, reducing currency shock risk for Indian equities.'
+      mondayOpeningWatchlist: 'Watch USD/INR around ₹92.70 alongside Nifty IT (TCS, Infosys) and oil-sensitive importers.',
+      weeklyTakeaway: 'The RBI\'s $699B reserve buffer and Dec 4 hike to 6.00% help contain disorderly currency volatility even as Brent stays near $90.'
     }
   }
 };
