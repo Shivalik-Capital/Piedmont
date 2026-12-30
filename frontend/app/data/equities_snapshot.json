@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_iso": "2026-12-31T01:27:26.947464+05:30",
+    "updated_iso": "2026-12-31T05:20:45.585197+05:30",
     "display_date": "Dec 31, 2026",
     "source": "NSE Nifty Indices, Yahoo Finance, Screener.in",
     "count": 50
@@ -13421,9 +13421,9 @@
           "explanation": "Trades at 41.57x book value (₹129/share)."
         },
         "eps": {
-          "value": -106.29,
+          "value": -106.15,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹-106.29."
+          "explanation": "Trailing 12-month EPS of ₹-106.15."
         },
         "dividendYield": {
           "value": 0.0,
