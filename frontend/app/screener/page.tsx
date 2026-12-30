@@ -179,8 +179,8 @@ export default function ScreenerPage() {
       if (sector && comp.sector !== sector) return false;
       if (maxPe < MAX_PE_UNLIMITED && comp.pe_ratio != null && comp.pe_ratio > maxPe) return false;
       if (maxPb < MAX_PB_UNLIMITED && comp.pb_ratio != null && comp.pb_ratio > maxPb) return false;
-      if (comp.roe != null && comp.roe < minRoe) return false;
-      if (comp.dividend_yield != null && comp.dividend_yield < minDivYield) return false;
+      if (minRoe > 0 && comp.roe != null && comp.roe < minRoe) return false;
+      if (minDivYield > 0 && comp.dividend_yield != null && comp.dividend_yield < minDivYield) return false;
       if (maxDebtEquity < MAX_DE_UNLIMITED && comp.debt_to_equity != null && comp.debt_to_equity > maxDebtEquity) return false;
       return true;
     });

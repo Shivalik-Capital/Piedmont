@@ -34,9 +34,22 @@ function FinancialTable({ data }: { data: StatementRow[] }) {
     );
   }
 
-  const columns = Array.from(new Set(data.map((d) => d.period)))
-    .sort()
-    .reverse();
+  const periodScore = (p: string): number => {
+    const trimmed = p.trim();
+    if (/^\d{4}$/.test(trimmed)) return Number(trimmed) * 100 + 3;
+    const months: Record<string, number> = {
+      Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6,
+      Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12,
+    };
+    const m = trimmed.match(/^([A-Za-z]{3})\s+(\d{4})$/);
+    if (m) return Number(m[2]) * 100 + (months[m[1]] || 0);
+    return 0;
+  };
+
+  const columns = Array.from(new Set(data.map((d) => d.period))).sort(
+    (a, b) => periodScore(b) - periodScore(a)
+  );
+  const allPctRows = data.every((d) => d.line_item.includes('%'));
 
   const lineItemOrder: string[] = [];
   const rows: Record<string, Record<string, number>> = {};
@@ -55,14 +68,14 @@ function FinancialTable({ data }: { data: StatementRow[] }) {
         <thead>
           <tr className="border-b border-[#e4e1da] bg-[#faf9f6] text-xs font-medium text-[#5e5d58]">
             <th className="py-3.5 pl-4 sticky left-0 bg-[#faf9f6] z-10 w-1/2 min-w-[200px]">
-              Line Item (₹ Crores)
+              {allPctRows ? 'Ratio (%)' : 'Line Item (₹ Crores)'}
             </th>
             {columns.map((col) => (
               <th
                 key={col}
                 className="py-3.5 px-4 text-right whitespace-nowrap min-w-[100px]"
               >
-                FY {col}
+                {/^\d{4}$/.test(col) ? `FY ${col}` : col}
               </th>
             ))}
           </tr>
