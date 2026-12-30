@@ -1022,7 +1022,7 @@ def fetch_macro_and_commodities(prev_macro: dict[str, Any]) -> dict[str, Any]:
                     indicators[key]["value"] = new_s
                     if prev_v is not None:
                         indicators[key]["trend"] = "Up" if last_v > prev_v else ("Down" if last_v < prev_v else "Stable")
-                    if new_s != old_s and indicators[key]["date"] == "Oct 2026":
+                    if new_s != old_s:
                         indicators[key]["date"] = today_str
 
             apply_te("GDP Annual Growth Rate", "gdp", lambda v: f"{v:.1f}%", -25.0, 25.0)
