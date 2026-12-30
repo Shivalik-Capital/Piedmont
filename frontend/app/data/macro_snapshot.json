@@ -1,8 +1,8 @@
 {
   "meta": {
     "source": "RBI, MoSPI, DPIIT, CGA, NSE, TradingEconomics, Yahoo Finance",
-    "fetched_at": "Dec 30, 2026 · 2:02 AM IST",
-    "updated_iso": "2026-12-30T02:02:48.055304+05:30"
+    "fetched_at": "Dec 31, 2026 · 1:27 AM IST",
+    "updated_iso": "2026-12-31T01:27:26.952420+05:30"
   },
   "indicators": {
     "gdp": {
@@ -91,15 +91,15 @@
     },
     "fii_flows": {
       "name": "FII Flows (Cash)",
-      "value": "+₹4,731 Cr",
-      "trend": "Up",
-      "date": "29-Dec-2026"
+      "value": "-₹369 Cr",
+      "trend": "Down",
+      "date": "30-Dec-2026"
     },
     "dii_flows": {
       "name": "DII Flows (Cash)",
-      "value": "-₹2,094 Cr",
-      "trend": "Down",
-      "date": "29-Dec-2026"
+      "value": "+₹2,479 Cr",
+      "trend": "Up",
+      "date": "30-Dec-2026"
     },
     "borrowing_cal": {
       "name": "Govt Borrowing",
@@ -131,14 +131,14 @@
       "slug": "usd-inr",
       "name": "USD / INR",
       "category": "Currency",
-      "price": 93.57,
-      "change": 0.09,
-      "change_pct": "+0.10",
+      "price": 93.68,
+      "change": 0.11,
+      "change_pct": "+0.12",
       "exchange": "FOREX",
       "prefix": "₹",
       "unit": "1 USD",
-      "weekendHighlight": "Rupee closed near ₹93.57/USD backed by $700.87B RBI forex reserves.",
-      "dailyHighlight": "Session close (Dec 30, 2026): USD/INR settled around ₹93.57.",
+      "weekendHighlight": "Rupee closed near ₹93.68/USD backed by $700.87B RBI forex reserves.",
+      "dailyHighlight": "Session close (Dec 31, 2026): USD/INR settled around ₹93.68.",
       "watchEquity": "TCS, Infosys, Sun Pharma"
     },
     "crude_oil": {
