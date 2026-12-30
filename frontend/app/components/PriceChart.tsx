@@ -5,6 +5,8 @@
 
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import type { IChartApi, ISeriesApi, Time, MouseEventParams } from 'lightweight-charts';
+import { EQUITIES_BASE_PRICES } from '../lib/company-database';
+import { getApiBase } from '../lib/api-client';
 
 interface PricePoint {
   date: string;
@@ -25,59 +27,7 @@ type ChartType = 'Area' | 'Candlestick' | 'Line' | 'Bar';
 type PeriodType = '1mo' | '3mo' | '6mo' | '1y' | '5y';
 
 const BASE_PRICES: Record<string, number> = {
-  gold: 78500,
-  crude_oil: 78.4,
-  usd_inr: 84.1,
-  '10y_gsec': 7.08,
-  nifty50: 24500,
-  sensex: 80500,
-  banknifty: 52000,
-  RELIANCE: 2840,
-  TCS: 3950,
-  HDFCBANK: 1720,
-  INFY: 1880,
-  ICICIBANK: 1260,
-  BHARTIARTL: 1680,
-  SBIN: 810,
-  ITC: 490,
-  LT: 3680,
-  BAJFINANCE: 7120,
-  HINDUNILVR: 2480,
-  MARUTI: 12400,
-  HCLTECH: 1780,
-  SUNPHARMA: 1880,
-  AXISBANK: 1180,
-  TITAN: 3450,
-  ULTRACEMCO: 11100,
-  KOTAKBANK: 1780,
-  NTPC: 405,
-  ONGC: 285,
-  TATASTEEL: 152,
-  POWERGRID: 335,
-  'M&M': 2820,
-  ADANIENT: 2850,
-  'BAJAJ-AUTO': 9800,
-  COALINDIA: 475,
-  BAJAJFINSV: 1710,
-  ADANIPORTS: 1360,
-  JSWSTEEL: 960,
-  CIPLA: 1540,
-  EICHERMOT: 4820,
-  BPCL: 340,
-  DRREDDY: 6580,
-  GRASIM: 2540,
-  BRITANNIA: 5750,
-  TATACONSUM: 1120,
-  TECHM: 1620,
-  HEROMOTOCO: 5240,
-  APOLLOHOSP: 7100,
-  DIVISLAB: 5800,
-  HINDALCO: 710,
-  SHRIRAMFIN: 3420,
-  SBILIFE: 1720,
-  HDFCLIFE: 735,
-  WIPRO: 545,
-  NESTLEIND: 2410,
+  ...EQUITIES_BASE_PRICES,
 };
 
 function generateFallbackHistory(sym: string, period: PeriodType): PricePoint[] {
@@ -171,7 +121,7 @@ export default function PriceChart({ symbol, name, onClose }: PriceChartProps) {
     setData([]);
     setTooltip(null);
     try {
-      const API = process.env.NEXT_PUBLIC_API_URL || '';
+      const API = getApiBase();
       const res = await fetch(`${API}/api/company/${symbol}/history?period=${period}`);
       if (!res.ok) throw new Error('API returned error');
       const json = await res.json();

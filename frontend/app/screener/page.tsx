@@ -12,6 +12,7 @@ import {
   ArrowUpDown,
 } from 'lucide-react';
 import { INSTITUTIONAL_UNIVERSE, Company } from '../lib/institutional-universe';
+import { getApiBase } from '../lib/api-client';
 
 type FactorPreset =
   | 'all'
@@ -30,12 +31,16 @@ const PRESET_CONFIGS: Record<FactorPreset, { label: string; desc: string }> = {
   financials: { label: 'Banks & NBFCs', desc: 'Leading Indian lending businesses' },
 };
 
+const MAX_PE_UNLIMITED = 150;
+const MAX_PB_UNLIMITED = 60;
+const MAX_DE_UNLIMITED = 6;
+
 function formatMarketCap(mcap: number): string {
   if (mcap >= 1e12) {
-    return `₹${(mcap / 1e12).toFixed(1)}L Cr`;
+    return `₹${(mcap / 1e12).toFixed(2)}L Cr`;
   }
-  if (mcap >= 1e9) {
-    return `₹${(mcap / 1e9).toFixed(0)} Cr`;
+  if (mcap >= 1e7) {
+    return `₹${Math.round(mcap / 1e7).toLocaleString('en-IN')} Cr`;
   }
   return `₹${mcap.toLocaleString('en-IN')}`;
 }
@@ -48,11 +53,11 @@ export default function ScreenerPage() {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   const [sector, setSector] = useState('');
-  const [maxPe, setMaxPe] = useState<number>(100);
-  const [maxPb, setMaxPb] = useState<number>(20);
+  const [maxPe, setMaxPe] = useState<number>(MAX_PE_UNLIMITED);
+  const [maxPb, setMaxPb] = useState<number>(MAX_PB_UNLIMITED);
   const [minRoe, setMinRoe] = useState<number>(0);
   const [minDivYield, setMinDivYield] = useState<number>(0);
-  const [maxDebtEquity, setMaxDebtEquity] = useState<number>(4);
+  const [maxDebtEquity, setMaxDebtEquity] = useState<number>(MAX_DE_UNLIMITED);
   const [sortBy, setSortBy] = useState<
     'market_cap' | 'roe' | 'pe_ratio' | 'dividend_yield'
   >('market_cap');
@@ -61,7 +66,7 @@ export default function ScreenerPage() {
   useEffect(() => {
     async function syncMarketPrices() {
       try {
-        const API = process.env.NEXT_PUBLIC_API_URL || '';
+        const API = getApiBase();
         const res = await fetch(`${API}/api/company/list`);
         if (res.ok) {
           const liveList = await res.json();
@@ -101,42 +106,42 @@ export default function ScreenerPage() {
     setSector('');
 
     if (preset === 'all') {
-      setMaxPe(100);
-      setMaxPb(20);
+      setMaxPe(MAX_PE_UNLIMITED);
+      setMaxPb(MAX_PB_UNLIMITED);
       setMinRoe(0);
       setMinDivYield(0);
-      setMaxDebtEquity(4);
+      setMaxDebtEquity(MAX_DE_UNLIMITED);
     } else if (preset === 'high_roic') {
       setMaxPe(90);
-      setMaxPb(25);
+      setMaxPb(35);
       setMinRoe(18);
       setMinDivYield(0);
       setMaxDebtEquity(0.5);
     } else if (preset === 'cash_fortress') {
       setMaxPe(60);
-      setMaxPb(20);
+      setMaxPb(30);
       setMinRoe(10);
       setMinDivYield(1.0);
       setMaxDebtEquity(0.2);
     } else if (preset === 'capex_cycle') {
-      setMaxPe(50);
-      setMaxPb(10);
+      setMaxPe(60);
+      setMaxPb(20);
       setMinRoe(8);
       setMinDivYield(0);
-      setMaxDebtEquity(2.0);
+      setMaxDebtEquity(2.5);
     } else if (preset === 'garp') {
       setMaxPe(35);
-      setMaxPb(10);
+      setMaxPb(15);
       setMinRoe(15);
       setMinDivYield(0);
       setMaxDebtEquity(1.5);
     } else if (preset === 'financials') {
       setSector('Financials');
-      setMaxPe(40);
-      setMaxPb(5);
+      setMaxPe(MAX_PE_UNLIMITED);
+      setMaxPb(12);
       setMinRoe(12);
       setMinDivYield(0);
-      setMaxDebtEquity(5.0);
+      setMaxDebtEquity(MAX_DE_UNLIMITED);
     }
   };
 
@@ -147,11 +152,11 @@ export default function ScreenerPage() {
   const activeFilterCount = useMemo(() => {
     let count = 0;
     if (sector) count++;
-    if (maxPe < 100) count++;
-    if (maxPb < 20) count++;
+    if (maxPe < MAX_PE_UNLIMITED) count++;
+    if (maxPb < MAX_PB_UNLIMITED) count++;
     if (minRoe > 0) count++;
     if (minDivYield > 0) count++;
-    if (maxDebtEquity < 4) count++;
+    if (maxDebtEquity < MAX_DE_UNLIMITED) count++;
     return count;
   }, [sector, maxPe, maxPb, minRoe, minDivYield, maxDebtEquity]);
 
@@ -172,11 +177,11 @@ export default function ScreenerPage() {
         return false;
       }
       if (sector && comp.sector !== sector) return false;
-      if (comp.pe_ratio != null && comp.pe_ratio > maxPe) return false;
-      if (comp.pb_ratio != null && comp.pb_ratio > maxPb) return false;
+      if (maxPe < MAX_PE_UNLIMITED && comp.pe_ratio != null && comp.pe_ratio > maxPe) return false;
+      if (maxPb < MAX_PB_UNLIMITED && comp.pb_ratio != null && comp.pb_ratio > maxPb) return false;
       if (comp.roe != null && comp.roe < minRoe) return false;
       if (comp.dividend_yield != null && comp.dividend_yield < minDivYield) return false;
-      if (comp.debt_to_equity != null && comp.debt_to_equity > maxDebtEquity) return false;
+      if (maxDebtEquity < MAX_DE_UNLIMITED && comp.debt_to_equity != null && comp.debt_to_equity > maxDebtEquity) return false;
       return true;
     });
 
@@ -345,12 +350,14 @@ export default function ScreenerPage() {
               <div>
                 <div className="flex justify-between items-center text-xs mb-1.5">
                   <span className="text-[#5e5d58] font-medium">Max P/E</span>
-                  <span className="font-mono font-semibold text-[#18181b]">{maxPe}x</span>
+                  <span className="font-mono font-semibold text-[#18181b]">
+                    {maxPe >= MAX_PE_UNLIMITED ? 'All' : `${maxPe}x`}
+                  </span>
                 </div>
                 <input
                   type="range"
                   min="5"
-                  max="120"
+                  max={MAX_PE_UNLIMITED}
                   step="5"
                   value={maxPe}
                   onChange={(e) => setMaxPe(Number(e.target.value))}
@@ -378,13 +385,13 @@ export default function ScreenerPage() {
                 <div className="flex justify-between items-center text-xs mb-1.5">
                   <span className="text-[#5e5d58] font-medium">Max Debt / Equity</span>
                   <span className="font-mono font-semibold text-[#18181b]">
-                    {maxDebtEquity.toFixed(1)}x
+                    {maxDebtEquity >= MAX_DE_UNLIMITED ? 'All' : `${maxDebtEquity.toFixed(1)}x`}
                   </span>
                 </div>
                 <input
                   type="range"
                   min="0"
-                  max="4"
+                  max={MAX_DE_UNLIMITED}
                   step="0.2"
                   value={maxDebtEquity}
                   onChange={(e) => setMaxDebtEquity(Number(e.target.value))}
@@ -413,12 +420,14 @@ export default function ScreenerPage() {
               <div>
                 <div className="flex justify-between items-center text-xs mb-1.5">
                   <span className="text-[#5e5d58] font-medium">Max P/B</span>
-                  <span className="font-mono font-semibold text-[#18181b]">{maxPb}x</span>
+                  <span className="font-mono font-semibold text-[#18181b]">
+                    {maxPb >= MAX_PB_UNLIMITED ? 'All' : `${maxPb}x`}
+                  </span>
                 </div>
                 <input
                   type="range"
                   min="1"
-                  max="30"
+                  max={MAX_PB_UNLIMITED}
                   step="1"
                   value={maxPb}
                   onChange={(e) => setMaxPb(Number(e.target.value))}
@@ -568,27 +577,27 @@ export default function ScreenerPage() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#e4e1da] bg-[#faf9f6] text-[#5e5d58] text-xs font-medium">
-                    <th className="py-3.5 px-4">Symbol</th>
-                    <th className="py-3.5 px-4">Company</th>
-                    <th className="py-3.5 px-4">Sector</th>
-                    <th className="py-3.5 px-4 text-right">Price</th>
-                    <th className="py-3.5 px-4 text-right">Mkt Cap</th>
-                    <th className="py-3.5 px-4 text-right">
+                    <th className="py-3 px-3">Symbol</th>
+                    <th className="py-3 px-3">Company</th>
+                    <th className="py-3 px-3">Sector</th>
+                    <th className="py-3 px-3 text-right">Price</th>
+                    <th className="py-3 px-3 text-right">Mkt Cap</th>
+                    <th className="py-3 px-3 text-right">
                       <Link href="/learn/pe" className="hover:text-[#1d4ed8] underline decoration-dotted">
                         P/E
                       </Link>
                     </th>
-                    <th className="py-3.5 px-4 text-right">
+                    <th className="py-3 px-3 text-right">
                       <Link href="/learn/roe" className="hover:text-[#1d4ed8] underline decoration-dotted">
                         ROE
                       </Link>
                     </th>
-                    <th className="py-3.5 px-4 text-right">
+                    <th className="py-3 px-3 text-right">
                       <Link href="/learn/debtToEquity" className="hover:text-[#1d4ed8] underline decoration-dotted">
                         D/E
                       </Link>
                     </th>
-                    <th className="py-3.5 px-4 text-right">
+                    <th className="py-3 px-3 text-right">
                       <Link href="/learn/dividendYield" className="hover:text-[#1d4ed8] underline decoration-dotted">
                         Div Yld
                       </Link>
@@ -618,16 +627,16 @@ export default function ScreenerPage() {
                           onClick={() => router.push(`/equities/companies/${c.symbol}`)}
                           className="hover:bg-[#faf9f6] transition-colors cursor-pointer"
                         >
-                          <td className="py-3.5 px-4 font-mono font-semibold text-[#18181b]">
+                          <td className="py-3 px-3 font-mono font-semibold text-[#18181b] whitespace-nowrap">
                             <Link href={`/equities/companies/${c.symbol}`} className="hover:text-[#1d4ed8]">
                               {c.symbol}
                             </Link>
                           </td>
-                          <td className="py-3.5 px-4 text-[#18181b] font-medium">
+                          <td className="py-3 px-3 text-[#18181b] font-medium">
                             {c.name}
                           </td>
-                          <td className="py-3.5 px-4 text-[#5e5d58]">{c.sector}</td>
-                          <td className="py-3.5 px-4 text-right font-mono text-[#18181b] tabular-nums whitespace-nowrap">
+                          <td className="py-3 px-3 text-[#5e5d58] text-xs">{c.sector}</td>
+                          <td className="py-3 px-3 text-right font-mono text-[#18181b] tabular-nums whitespace-nowrap">
                             <div>₹{c.price.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
                             <div
                               className={`text-xs ${
@@ -638,13 +647,13 @@ export default function ScreenerPage() {
                               {c.change_pct.toFixed(2)}%
                             </div>
                           </td>
-                          <td className="py-3.5 px-4 text-right font-mono text-[#44444a] tabular-nums whitespace-nowrap">
+                          <td className="py-3 px-3 text-right font-mono text-[#44444a] tabular-nums whitespace-nowrap">
                             {formatMarketCap(c.market_cap)}
                           </td>
-                          <td className="py-3.5 px-4 text-right font-mono text-[#18181b] tabular-nums">
+                          <td className="py-3 px-3 text-right font-mono text-[#18181b] tabular-nums">
                             {c.pe_ratio != null ? `${c.pe_ratio.toFixed(1)}x` : '-'}
                           </td>
-                          <td className="py-3.5 px-4 text-right font-mono tabular-nums">
+                          <td className="py-3 px-3 text-right font-mono tabular-nums">
                             <span
                               className={`px-2 py-0.5 rounded font-medium ${
                                 c.roe && c.roe >= 25
@@ -657,10 +666,10 @@ export default function ScreenerPage() {
                               {c.roe != null ? `${c.roe.toFixed(1)}%` : '-'}
                             </span>
                           </td>
-                          <td className="py-3.5 px-4 text-right font-mono text-[#44444a] tabular-nums">
+                          <td className="py-3 px-3 text-right font-mono text-[#44444a] tabular-nums">
                             {c.debt_to_equity != null ? c.debt_to_equity.toFixed(2) : '-'}
                           </td>
-                          <td className="py-3.5 px-4 text-right font-mono text-[#44444a] tabular-nums">
+                          <td className="py-3 px-3 text-right font-mono text-[#44444a] tabular-nums">
                             {c.dividend_yield != null ? `${c.dividend_yield.toFixed(1)}%` : '-'}
                           </td>
                         </tr>

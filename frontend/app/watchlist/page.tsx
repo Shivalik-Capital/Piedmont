@@ -52,9 +52,9 @@ export default function WatchlistPage() {
           }
         } else {
           const initialPort: PortfolioPosition[] = [
-            { id: '1', symbol: 'RELIANCE', shares: 50, buyPrice: 2650.0, addedAt: '2026-08-15' },
-            { id: '2', symbol: 'TCS', shares: 35, buyPrice: 3820.0, addedAt: '2026-09-01' },
-            { id: '3', symbol: 'HDFCBANK', shares: 100, buyPrice: 1640.0, addedAt: '2026-09-15' },
+            { id: '1', symbol: 'RELIANCE', shares: 100, buyPrice: 1180.0, addedAt: '2026-08-15' },
+            { id: '2', symbol: 'TCS', shares: 50, buyPrice: 2420.0, addedAt: '2026-09-01' },
+            { id: '3', symbol: 'HDFCBANK', shares: 150, buyPrice: 825.0, addedAt: '2026-09-15' },
           ];
           setPortfolio(initialPort);
           localStorage.setItem('piedmont_portfolio', JSON.stringify(initialPort));

@@ -4,6 +4,33 @@ import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Icon from "./components/ui/Icon";
+import equitiesSnapshot from "./data/equities_snapshot.json";
+import macroSnapshot from "./data/macro_snapshot.json";
+import type { Company } from "./lib/institutional-universe";
+
+type LandingEqShape = {
+  meta?: { display_date?: string };
+  indices: Record<string, { price: number; change: number; changePct: number }>;
+  sectors: { name: string; changePct: number }[];
+  universe: Company[];
+};
+
+type LandingMcShape = {
+  indicators: Record<string, { value: string; date?: string }>;
+  commodities: Record<string, { price: number; change_pct: string }>;
+};
+
+const snapEq = equitiesSnapshot as unknown as LandingEqShape;
+const snapMc = macroSnapshot as unknown as LandingMcShape;
+
+const rel = snapEq.universe.find((c) => c.symbol === "RELIANCE");
+const tcs = snapEq.universe.find((c) => c.symbol === "TCS");
+const hdfc = snapEq.universe.find((c) => c.symbol === "HDFCBANK");
+const nifty = snapEq.indices?.nifty50;
+const niftyIt = snapEq.sectors.find((s) => s.name === "NIFTY IT");
+const niftyBank = snapEq.sectors.find((s) => s.name === "NIFTY Bank");
+const brent = snapMc.commodities?.crude_oil;
+const gold = snapMc.commodities?.gold;
 
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -135,10 +162,11 @@ export default function LandingPage() {
                     Reliance Ind.
                   </div>
                   <div className="text-2xl font-semibold text-[#18181b] font-mono tabular-nums break-words">
-                    ₹1,278.80
+                    ₹{(rel?.price ?? 1221).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
-                  <div className="text-sm font-medium text-[#b91c1c] font-mono tabular-nums mt-0.5">
-                    -3.48%
+                  <div className={`text-sm font-medium font-mono tabular-nums mt-0.5 ${(rel?.change_pct ?? 0) >= 0 ? "text-[#15803d]" : "text-[#b91c1c]"}`}>
+                    {(rel?.change_pct ?? 0) >= 0 ? "+" : ""}
+                    {(rel?.change_pct ?? 0).toFixed(2)}%
                   </div>
                 </Link>
 
@@ -150,10 +178,10 @@ export default function LandingPage() {
                     TCS
                   </div>
                   <div className="text-2xl font-semibold text-[#18181b] font-mono tabular-nums break-words">
-                    ₹2,670.10
+                    ₹{(tcs?.price ?? 2470.7).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
                   <div className="text-sm font-medium text-[#5e5d58] font-mono tabular-nums mt-0.5">
-                    NSE Close · Dec 10
+                    NSE Close · {snapEq.meta?.display_date || "Latest"}
                   </div>
                 </Link>
               </div>
@@ -166,10 +194,12 @@ export default function LandingPage() {
                       Nifty 50 Index
                     </div>
                     <div className="text-2xl sm:text-3xl font-semibold text-[#18181b] font-mono tabular-nums">
-                      25,719.45
+                      {(nifty?.price ?? 25274.85).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </div>
-                    <div className="text-sm font-medium text-[#b91c1c] font-mono tabular-nums mt-0.5">
-                      -243.90 (-0.94%)
+                    <div className={`text-sm font-medium font-mono tabular-nums mt-0.5 ${(nifty?.change ?? 0) >= 0 ? "text-[#15803d]" : "text-[#b91c1c]"}`}>
+                      {(nifty?.change ?? 0) >= 0 ? "+" : ""}
+                      {(nifty?.change ?? 0).toFixed(2)} ({(nifty?.changePct ?? 0) >= 0 ? "+" : ""}
+                      {(nifty?.changePct ?? 0).toFixed(2)}%)
                     </div>
                   </div>
                   <div className="flex gap-1.5">
@@ -237,32 +267,32 @@ export default function LandingPage() {
                   <span className="font-semibold text-[#18181b]">
                     RBI &amp; MACRO
                   </span>
-                  <span>DEC 2026</span>
+                  <span>{(snapEq.meta?.display_date || "LATEST").toUpperCase()}</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="bg-white p-2.5 rounded-lg border border-[#e4e1da] min-w-0">
                     <div className="text-xs text-[#5e5d58]">RBI Repo</div>
                     <div className="text-base font-semibold font-mono text-[#18181b] tabular-nums">
-                      6.00%
+                      {snapMc.indicators?.rbi_repo?.value || "6.00%"}
                     </div>
                   </div>
                   <div className="bg-white p-2.5 rounded-lg border border-[#e4e1da] min-w-0">
                     <div className="text-xs text-[#5e5d58]">CPI Inflation</div>
                     <div className="text-base font-semibold font-mono text-[#b91c1c] tabular-nums">
-                      6.09%
+                      {snapMc.indicators?.inflation?.value || "6.17%"}
                     </div>
                   </div>
                   <div className="bg-white p-2.5 rounded-lg border border-[#e4e1da] min-w-0">
                     <div className="text-xs text-[#5e5d58]">FX Reserves</div>
                     <div className="text-base font-semibold font-mono text-[#18181b] tabular-nums">
-                      $699.4B
+                      {snapMc.indicators?.forex?.value || "$700.87B"}
                     </div>
                   </div>
                   <div className="bg-white p-2.5 rounded-lg border border-[#e4e1da] min-w-0">
                     <div className="text-xs text-[#5e5d58]">Mfg PMI</div>
                     <div className="text-base font-semibold font-mono text-[#15803d] tabular-nums">
-                      55.7
+                      {snapMc.indicators?.pmi?.value || "56.5"}
                     </div>
                   </div>
                 </div>
@@ -297,18 +327,18 @@ export default function LandingPage() {
                 <div className="space-y-2 text-xs font-mono">
                   <div className="flex flex-wrap items-center justify-between gap-2 py-2 px-2.5 rounded-lg bg-white border border-[#e4e1da]">
                     <span className="font-semibold text-[#18181b]">RELIANCE</span>
-                    <span className="text-[#44444a]">P/E 24.2x</span>
-                    <span className="text-[#15803d]">ROE 9.4%</span>
+                    <span className="text-[#44444a]">P/E {rel?.pe_ratio?.toFixed(1) || "20.1"}x</span>
+                    <span className="text-[#15803d]">ROE {rel?.roe?.toFixed(1) || "8.9"}%</span>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 py-2 px-2.5 rounded-lg bg-white border border-[#e4e1da]">
                     <span className="font-semibold text-[#18181b]">TCS</span>
-                    <span className="text-[#44444a]">P/E 29.8x</span>
-                    <span className="text-[#15803d]">ROE 51.2%</span>
+                    <span className="text-[#44444a]">P/E {tcs?.pe_ratio?.toFixed(1) || "16.4"}x</span>
+                    <span className="text-[#15803d]">ROE {tcs?.roe?.toFixed(1) || "51.8"}%</span>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 py-2 px-2.5 rounded-lg bg-white border border-[#e4e1da]">
                     <span className="font-semibold text-[#18181b]">HDFCBANK</span>
-                    <span className="text-[#44444a]">P/E 19.5x</span>
-                    <span className="text-[#15803d]">ROE 16.8%</span>
+                    <span className="text-[#44444a]">P/E {hdfc?.pe_ratio?.toFixed(1) || "17.2"}x</span>
+                    <span className="text-[#15803d]">ROE {hdfc?.roe?.toFixed(1) || "14.0"}%</span>
                   </div>
                 </div>
               </div>
@@ -343,9 +373,12 @@ export default function LandingPage() {
                   <div className="p-2.5 rounded-lg bg-white border border-[#e4e1da]">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-0.5">
                       <span className="text-[#18181b] font-semibold">
-                        Brent Crude ($90.18)
+                        Brent Crude (${(brent?.price ?? 87.5).toFixed(2)})
                       </span>
-                      <span className="text-[#b91c1c] font-medium">+0.54%</span>
+                      <span className={`font-medium ${Number(brent?.change_pct ?? 0) >= 0 ? "text-[#b91c1c]" : "text-[#15803d]"}`}>
+                        {Number(brent?.change_pct ?? 0) >= 0 ? "+" : "-"}
+                        {String(brent?.change_pct ?? "0").replace(/^[+-]/, "")}%
+                      </span>
                     </div>
                     <div className="font-sans text-xs text-[#5e5d58]">
                       Adds import inflation &amp; margin watch for paints and aviation
@@ -354,9 +387,12 @@ export default function LandingPage() {
                   <div className="p-2.5 rounded-lg bg-white border border-[#e4e1da]">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-0.5">
                       <span className="text-[#18181b] font-semibold">
-                        MCX Gold (₹1,29,600)
+                        Gold Parity (₹{Math.round(gold?.price ?? 117007).toLocaleString("en-IN")})
                       </span>
-                      <span className="text-[#b91c1c] font-medium">-0.40%</span>
+                      <span className="text-[#5e5d58] font-medium">
+                        {Number(gold?.change_pct ?? 0) >= 0 ? "+" : "-"}
+                        {String(gold?.change_pct ?? "0").replace(/^[+-]/, "")}%
+                      </span>
                     </div>
                     <div className="font-sans text-xs text-[#5e5d58]">
                       Affects jewellery demand and trade bill
@@ -444,19 +480,25 @@ export default function LandingPage() {
                   <span className="font-semibold text-[#18181b]">
                     SECTORS &amp; STATEMENTS
                   </span>
-                  <span>12 INDICES</span>
+                  <span>{snapEq.sectors.length} INDICES</span>
                 </div>
 
                 <div className="space-y-2 text-xs font-mono">
                   <div className="p-2.5 rounded-lg bg-white border border-[#e4e1da] flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[#18181b] font-semibold">NIFTY IT</span>
-                    <span className="text-[#15803d] font-medium">+1.84%</span>
+                    <span className={`font-medium ${(niftyIt?.changePct ?? 0) >= 0 ? "text-[#15803d]" : "text-[#b91c1c]"}`}>
+                      {(niftyIt?.changePct ?? 0) >= 0 ? "+" : ""}
+                      {(niftyIt?.changePct ?? 0).toFixed(2)}%
+                    </span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-white border border-[#e4e1da] flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[#18181b] font-semibold">
                       BANK NIFTY
                     </span>
-                    <span className="text-[#15803d] font-medium">+0.27%</span>
+                    <span className={`font-medium ${(niftyBank?.changePct ?? 0) >= 0 ? "text-[#15803d]" : "text-[#b91c1c]"}`}>
+                      {(niftyBank?.changePct ?? 0) >= 0 ? "+" : ""}
+                      {(niftyBank?.changePct ?? 0).toFixed(2)}%
+                    </span>
                   </div>
                 </div>
               </div>

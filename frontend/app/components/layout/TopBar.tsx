@@ -6,6 +6,7 @@ import Link from 'next/link';
 import LivePulse from '../ui/LivePulse';
 import Icon from '../ui/Icon';
 import { INSTITUTIONAL_COMPANIES } from '../../lib/company-database';
+import { getApiBase } from '../../lib/api-client';
 
 interface SearchResult {
   symbol: string;
@@ -42,7 +43,7 @@ export default function TopBar() {
     const delayDebounceFn = setTimeout(async () => {
       setIsSearching(true);
       try {
-        const API = process.env.NEXT_PUBLIC_API_URL || '';
+        const API = getApiBase();
         const res = await fetch(`${API}/api/company/search?q=${encodeURIComponent(searchQuery)}`);
         if (res.ok) {
           const data = await res.json();

@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "source": "RBI, MoSPI, DPIIT, CGA, NSE, TradingEconomics, Yahoo Finance",
+    "fetched_at": "Dec 30, 2026 · 2:02 AM IST",
+    "updated_iso": "2026-12-30T02:02:48.055304+05:30"
+  },
+  "indicators": {
+    "gdp": {
+      "name": "GDP Growth",
+      "value": "7.9%",
+      "trend": "Up",
+      "date": "Q2 FY27"
+    },
+    "rbi_repo": {
+      "name": "RBI Repo Rate",
+      "value": "6.00%",
+      "trend": "Up",
+      "date": "Dec 4, 2026"
+    },
+    "sdf": {
+      "name": "Standing Deposit Facility",
+      "value": "5.75%",
+      "trend": "Up",
+      "date": "Dec 4, 2026"
+    },
+    "msf": {
+      "name": "MSF & Bank Rate",
+      "value": "6.25%",
+      "trend": "Up",
+      "date": "Dec 4, 2026"
+    },
+    "reverse_repo": {
+      "name": "Fixed Reverse Repo",
+      "value": "3.35%",
+      "trend": "Stable",
+      "date": "Dec 2026"
+    },
+    "crr": {
+      "name": "Cash Reserve Ratio (CRR)",
+      "value": "3.00%",
+      "trend": "Stable",
+      "date": "Dec 2026"
+    },
+    "slr": {
+      "name": "Statutory Liquidity Ratio (SLR)",
+      "value": "18.00%",
+      "trend": "Stable",
+      "date": "Dec 2026"
+    },
+    "inflation": {
+      "name": "CPI Inflation",
+      "value": "6.17%",
+      "trend": "Up",
+      "date": "Nov 2026"
+    },
+    "wpi": {
+      "name": "WPI Inflation",
+      "value": "11.92%",
+      "trend": "Down",
+      "date": "Nov 2026"
+    },
+    "pmi": {
+      "name": "Manufacturing PMI",
+      "value": "56.5",
+      "trend": "Up",
+      "date": "Dec 2026"
+    },
+    "iip": {
+      "name": "IIP Growth",
+      "value": "2.8%",
+      "trend": "Down",
+      "date": "Dec 29, 2026"
+    },
+    "fiscal_deficit": {
+      "name": "Fiscal Deficit",
+      "value": "₹9.54L Cr",
+      "trend": "Up",
+      "date": "Apr-Oct FY27"
+    },
+    "forex": {
+      "name": "Forex Reserves",
+      "value": "$700.87B",
+      "trend": "Down",
+      "date": "Dec 18, 2026"
+    },
+    "gsec_10y": {
+      "name": "10Y G-Sec Yield",
+      "value": "7.25%",
+      "trend": "Stable",
+      "date": "Dec 29, 2026"
+    },
+    "fii_flows": {
+      "name": "FII Flows (Cash)",
+      "value": "+₹4,731 Cr",
+      "trend": "Up",
+      "date": "29-Dec-2026"
+    },
+    "dii_flows": {
+      "name": "DII Flows (Cash)",
+      "value": "-₹2,094 Cr",
+      "trend": "Down",
+      "date": "29-Dec-2026"
+    },
+    "borrowing_cal": {
+      "name": "Govt Borrowing",
+      "value": "₹7.86L Cr",
+      "trend": "Stable",
+      "date": "H2 FY27"
+    },
+    "current_account": {
+      "name": "Current Account",
+      "value": "-$19.2B",
+      "trend": "Down",
+      "date": "Q2 FY27"
+    },
+    "econ_cal": {
+      "name": "Next RBI MPC",
+      "value": "Feb 3-5",
+      "trend": "Stable",
+      "date": "Scheduled 2027"
+    }
+  },
+  "macro_notes": {
+    "cpi_food": "9.04%",
+    "wpi_fuel": "31.22%",
+    "wpi_mfg": "9.05%"
+  },
+  "commodities": {
+    "usd_inr": {
+      "key": "usd_inr",
+      "slug": "usd-inr",
+      "name": "USD / INR",
+      "category": "Currency",
+      "price": 93.57,
+      "change": 0.09,
+      "change_pct": "+0.10",
+      "exchange": "FOREX",
+      "prefix": "₹",
+      "unit": "1 USD",
+      "weekendHighlight": "Rupee closed near ₹93.57/USD backed by $700.87B RBI forex reserves.",
+      "dailyHighlight": "Session close (Dec 30, 2026): USD/INR settled around ₹93.57.",
+      "watchEquity": "TCS, Infosys, Sun Pharma"
+    },
+    "crude_oil": {
+      "key": "crude_oil",
+      "slug": "crude-oil",
+      "name": "Brent Crude Oil",
+      "category": "Energy",
+      "price": 87.02,
+      "change": -1.98,
+      "change_pct": "-2.22",
+      "exchange": "ICE",
+      "prefix": "$",
+      "unit": "barrel",
+      "weekendHighlight": "Brent settled around $87.02/bbl, a key watch for India's import bill and paint/aviation margins.",
+      "dailyHighlight": "Latest ICE close (Dec 30, 2026): Brent settled at $87.02/bbl (-1.98).",
+      "watchEquity": "Asian Paints, IndiGo, ONGC"
+    },
+    "gold": {
+      "key": "gold",
+      "slug": "gold",
+      "name": "Gold (INR Landed Parity)",
+      "category": "Precious Metals",
+      "price": 116816.47,
+      "change": -1922.55,
+      "change_pct": "-1.62",
+      "exchange": "COMEX/INR",
+      "prefix": "₹",
+      "unit": "10 grams",
+      "weekendHighlight": "Gold hovered near ₹116,816/10g parity (COMEX $3,556.7/oz), shaping CAD outflows and jewellery demand.",
+      "dailyHighlight": "Latest session (Dec 30, 2026): COMEX $3,556.7/oz (~₹116,816/10g landed parity).",
+      "watchEquity": "Titan, Kalyan Jewellers, Muthoot"
+    },
+    "silver": {
+      "key": "silver",
+      "slug": "silver",
+      "name": "Silver (INR Landed Parity)",
+      "category": "Precious Metals",
+      "price": 135760.93,
+      "change": -4303.6,
+      "change_pct": "-3.07",
+      "exchange": "COMEX/INR",
+      "prefix": "₹",
+      "unit": "kilogram",
+      "weekendHighlight": "Silver traded near ₹135,761/kg parity (COMEX $41.33/oz) amid industrial and solar demand.",
+      "dailyHighlight": "Latest session (Dec 30, 2026): COMEX $41.33/oz (~₹135,761/kg landed parity).",
+      "watchEquity": "Hindustan Zinc, Solar EPC"
+    },
+    "natural_gas": {
+      "key": "natural_gas",
+      "slug": "natural-gas",
+      "name": "Natural Gas",
+      "category": "Energy",
+      "price": 259.65,
+      "change": 3.33,
+      "change_pct": "+1.30",
+      "exchange": "NYMEX/INR",
+      "prefix": "₹",
+      "unit": "MMBtu",
+      "weekendHighlight": "Gas settled near ₹259.65/MMBtu ($2.78/MMBtu), feeding city gas and fertilizer feedstock economics.",
+      "dailyHighlight": "Latest close (Dec 30, 2026): Henry Hub $2.78/MMBtu (~₹259.65/MMBtu).",
+      "watchEquity": "IGL, MGL, GAIL"
+    },
+    "copper": {
+      "key": "copper",
+      "slug": "copper",
+      "name": "Copper",
+      "category": "Industrial Metals",
+      "price": 1121.23,
+      "change": -10.71,
+      "change_pct": "-0.95",
+      "exchange": "COMEX/INR",
+      "prefix": "₹",
+      "unit": "kilogram",
+      "weekendHighlight": "Copper hovered around ₹1,121/kg ($5.44/lb), a bellwether for power cables and EV capex.",
+      "dailyHighlight": "Latest close (Dec 30, 2026): $5.44/lb (~₹1,121/kg).",
+      "watchEquity": "Polycab, Hindalco, Havells"
+    },
+    "10y_gsec": {
+      "key": "10y_gsec",
+      "slug": "10y-g-sec-yield",
+      "name": "10Y G-Sec Yield",
+      "category": "Bond Yield",
+      "price": 7.25,
+      "change": 0.0,
+      "change_pct": "0.00",
+      "exchange": "NSE",
+      "prefix": "",
+      "unit": "% yield",
+      "weekendHighlight": "10Y sovereign yield sits near 7.25% with RBI Repo at 6.00%.",
+      "dailyHighlight": "Benchmark 10-year Government of India bond yield at 7.25%.",
+      "watchEquity": "HDFC Bank, SBI, DLF"
+    }
+  }
+}

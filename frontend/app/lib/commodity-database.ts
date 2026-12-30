@@ -1,5 +1,6 @@
 // Piedmont Commodity Database & Cross-Asset Impact Guide
 // Cross-asset sensitivity, daily trading session updates, and weekend market wraps
+import macroSnapshot from '../data/macro_snapshot.json';
 
 export interface TransmissionChannel {
   macroFactor: string;
@@ -557,6 +558,67 @@ export const COMMODITIES_DATABASE: Record<string, CommodityDefinition> = {
     }
   }
 };
+
+type MacroCommodityEntry = {
+  key: string;
+  price: number;
+  change: number;
+  change_pct: string;
+  prefix: string;
+  unit: string;
+  dailyHighlight?: string;
+  weekendHighlight?: string;
+};
+
+type MacroSnapshotShape = {
+  meta?: { fetched_at?: string };
+  commodities?: Record<string, MacroCommodityEntry>;
+};
+
+const snapMacro = macroSnapshot as unknown as MacroSnapshotShape;
+const fetchedAtDate = snapMacro.meta?.fetched_at?.split('·')?.[0]?.trim() || 'Latest Close';
+
+// Hydrate headline prices, daily/weekly snapshots, and directional signs from nightly macro_snapshot.json
+for (const key of Object.keys(COMMODITIES_DATABASE)) {
+  const live = snapMacro.commodities?.[key];
+  const target = COMMODITIES_DATABASE[key];
+  if (!live || !target) continue;
+
+  const isPos = Number(live.change_pct) >= 0;
+  const cleanPct = String(live.change_pct).replace(/^[+-]/, '');
+  const formattedPrice =
+    live.prefix === '₹'
+      ? live.key === 'usd_inr'
+        ? `₹${live.price.toFixed(2)}`
+        : `₹${Math.round(live.price).toLocaleString('en-IN')}`
+      : `${live.prefix}${live.price.toFixed(2)}`;
+  const absChg = Math.abs(live.change);
+  const formattedChg =
+    live.prefix === '₹'
+      ? live.key === 'usd_inr'
+        ? `${isPos ? '+' : '-'}₹${absChg.toFixed(2)}`
+        : `${isPos ? '+' : '-'}₹${Math.round(absChg).toLocaleString('en-IN')}`
+      : `${isPos ? '+' : '-'}${live.prefix}${absChg.toFixed(2)}`;
+
+  target.livePriceDisplay = formattedPrice;
+  target.liveChangeDisplay = `${formattedChg} (${isPos ? '+' : '-'}${cleanPct}%)`;
+  target.isPositive = isPos;
+  if (live.dailyHighlight) {
+    target.dailyUpdate = {
+      ...target.dailyUpdate,
+      tradingDate: `Latest session (${fetchedAtDate})`,
+      sessionVerdict: live.dailyHighlight,
+    };
+  }
+  if (live.weekendHighlight) {
+    target.weekendWrap = {
+      ...target.weekendWrap,
+      weekEnding: `Updated ${fetchedAtDate}`,
+      weeklyPerformance: `${formattedPrice} / ${live.unit} (${isPos ? '+' : '-'}${cleanPct}%)`,
+      weeklyNarrative: live.weekendHighlight,
+    };
+  }
+}
 
 // Helper function to resolve slug variants
 export function getCommodityBySlug(slug: string): CommodityDefinition | null {

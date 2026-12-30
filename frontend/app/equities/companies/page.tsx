@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Search, ChevronRight, SlidersHorizontal } from 'lucide-react';
+import { INSTITUTIONAL_UNIVERSE } from '../../lib/institutional-universe';
+import { getApiBase } from '../../lib/api-client';
 
 interface Company {
   symbol: string;
@@ -12,54 +14,13 @@ interface Company {
   change_pct?: number;
 }
 
-const NIFTY_50_FALLBACK: Company[] = [
-  { symbol: 'RELIANCE', name: 'Reliance Industries', sector: 'Energy' },
-  { symbol: 'TCS', name: 'Tata Consultancy Services', sector: 'Technology' },
-  { symbol: 'HDFCBANK', name: 'HDFC Bank', sector: 'Financials' },
-  { symbol: 'INFY', name: 'Infosys', sector: 'Technology' },
-  { symbol: 'ICICIBANK', name: 'ICICI Bank', sector: 'Financials' },
-  { symbol: 'BHARTIARTL', name: 'Bharti Airtel', sector: 'Telecom' },
-  { symbol: 'SBIN', name: 'State Bank of India', sector: 'Financials' },
-  { symbol: 'ITC', name: 'ITC', sector: 'Consumer Goods' },
-  { symbol: 'LT', name: 'Larsen & Toubro', sector: 'Infrastructure' },
-  { symbol: 'BAJFINANCE', name: 'Bajaj Finance', sector: 'Financials' },
-  { symbol: 'HINDUNILVR', name: 'Hindustan Unilever', sector: 'Consumer Goods' },
-  { symbol: 'MARUTI', name: 'Maruti Suzuki', sector: 'Automobile' },
-  { symbol: 'HCLTECH', name: 'HCL Technologies', sector: 'Technology' },
-  { symbol: 'SUNPHARMA', name: 'Sun Pharmaceutical', sector: 'Healthcare' },
-  { symbol: 'AXISBANK', name: 'Axis Bank', sector: 'Financials' },
-  { symbol: 'TITAN', name: 'Titan Company', sector: 'Consumer Goods' },
-  { symbol: 'ULTRACEMCO', name: 'UltraTech Cement', sector: 'Materials' },
-  { symbol: 'KOTAKBANK', name: 'Kotak Mahindra Bank', sector: 'Financials' },
-  { symbol: 'NTPC', name: 'NTPC', sector: 'Energy' },
-  { symbol: 'ONGC', name: 'Oil & Natural Gas Corp', sector: 'Energy' },
-  { symbol: 'TATASTEEL', name: 'Tata Steel', sector: 'Materials' },
-  { symbol: 'POWERGRID', name: 'Power Grid Corp', sector: 'Utilities' },
-  { symbol: 'M&M', name: 'Mahindra & Mahindra', sector: 'Automobile' },
-  { symbol: 'ADANIENT', name: 'Adani Enterprises', sector: 'Conglomerate' },
-  { symbol: 'BAJAJ-AUTO', name: 'Bajaj Auto', sector: 'Automobile' },
-  { symbol: 'COALINDIA', name: 'Coal India', sector: 'Materials' },
-  { symbol: 'BAJAJFINSV', name: 'Bajaj Finserv', sector: 'Financials' },
-  { symbol: 'ADANIPORTS', name: 'Adani Ports', sector: 'Infrastructure' },
-  { symbol: 'JSWSTEEL', name: 'JSW Steel', sector: 'Materials' },
-  { symbol: 'CIPLA', name: 'Cipla', sector: 'Healthcare' },
-  { symbol: 'EICHERMOT', name: 'Eicher Motors', sector: 'Automobile' },
-  { symbol: 'BPCL', name: 'Bharat Petroleum', sector: 'Energy' },
-  { symbol: 'DRREDDY', name: "Dr. Reddy's Laboratories", sector: 'Healthcare' },
-  { symbol: 'GRASIM', name: 'Grasim Industries', sector: 'Materials' },
-  { symbol: 'BRITANNIA', name: 'Britannia Industries', sector: 'Consumer Goods' },
-  { symbol: 'TATACONSUM', name: 'Tata Consumer Products', sector: 'Consumer Goods' },
-  { symbol: 'TECHM', name: 'Tech Mahindra', sector: 'Technology' },
-  { symbol: 'HEROMOTOCO', name: 'Hero MotoCorp', sector: 'Automobile' },
-  { symbol: 'APOLLOHOSP', name: 'Apollo Hospitals', sector: 'Healthcare' },
-  { symbol: 'DIVISLAB', name: "Divi's Laboratories", sector: 'Healthcare' },
-  { symbol: 'HINDALCO', name: 'Hindalco Industries', sector: 'Materials' },
-  { symbol: 'SHRIRAMFIN', name: 'Shriram Finance', sector: 'Financials' },
-  { symbol: 'SBILIFE', name: 'SBI Life Insurance', sector: 'Financials' },
-  { symbol: 'HDFCLIFE', name: 'HDFC Life Insurance', sector: 'Financials' },
-  { symbol: 'WIPRO', name: 'Wipro', sector: 'Technology' },
-  { symbol: 'NESTLEIND', name: 'Nestle India', sector: 'Consumer Goods' },
-];
+const NIFTY_50_FALLBACK: Company[] = INSTITUTIONAL_UNIVERSE.map((c) => ({
+  symbol: c.symbol,
+  name: c.name,
+  sector: c.sector,
+  price: c.price,
+  change_pct: c.change_pct,
+}));
 
 export default function CompaniesPage() {
   const [companies, setCompanies] = useState<Company[]>(NIFTY_50_FALLBACK);
@@ -69,12 +30,24 @@ export default function CompaniesPage() {
   useEffect(() => {
     async function fetchCompanies() {
       try {
-        const API = process.env.NEXT_PUBLIC_API_URL || '';
+        const API = getApiBase();
         const res = await fetch(`${API}/api/company/list`);
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {
-            setCompanies(data);
+            const liveMap = new Map<string, { price?: number; change_pct?: number }>();
+            data.forEach((d: { id?: string; symbol?: string; price?: number; change_pct?: number }) => {
+              const sym = (d.id || d.symbol || '').replace(/\.NS$/i, '').toUpperCase();
+              if (sym) liveMap.set(sym, d);
+            });
+            setCompanies((prev) =>
+              prev.map((comp) => {
+                const live = liveMap.get(comp.symbol);
+                return live && live.price
+                  ? { ...comp, price: live.price, change_pct: live.change_pct ?? comp.change_pct }
+                  : comp;
+              })
+            );
           }
         }
       } catch {

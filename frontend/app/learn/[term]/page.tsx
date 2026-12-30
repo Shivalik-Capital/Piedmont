@@ -5,6 +5,12 @@ import Link from 'next/link';
 import { ArrowLeft, BookOpen, TrendingUp, TrendingDown, AlertTriangle, CheckCircle, BarChart3, Landmark, Banknote, PiggyBank, Scale, Coins, Receipt, Wallet, Building2, Factory, ShieldCheck, Info, Lightbulb, Target, Zap, Calendar, Clock, Flame, Layers, ArrowRight } from 'lucide-react';
 import { Suspense, useState, useEffect } from 'react';
 import { getCommodityBySlug, isWeekendNow, CommodityDefinition } from '../../lib/commodity-database';
+import { getInstitutionalCompany } from '../../lib/company-database';
+import { getApiBase } from '../../lib/api-client';
+
+function isBankLike(sector: string, name: string): boolean {
+  return /bank|financ|nbfc/i.test(sector) || /bank|bajaj finance|shriram|jio financial/i.test(name);
+}
 
 // ─── Company context map ─────────────────────────────────────────────
 const COMPANIES: Record<string, { name: string; sector: string; desc: string }> = {
@@ -29,7 +35,7 @@ const COMPANIES: Record<string, { name: string; sector: string; desc: string }> 
   ULTRACEMCO: { name: 'UltraTech Cement', sector: 'Cement', desc: 'India\'s largest cement manufacturer (an Aditya Birla Group company). Cement demand is directly tied to India\'s infrastructure and housing boom.' },
   NTPC: { name: 'NTPC', sector: 'Power Generation', desc: 'India\'s largest power utility company, generating electricity from coal, gas, solar, and hydro plants across the country.' },
   WIPRO: { name: 'Wipro', sector: 'IT Services', desc: 'One of India\'s top 5 IT companies, providing technology consulting and business process services globally.' },
-  TATAMOTORS: { name: 'Tata Motors', sector: 'Automobile', desc: 'Owner of Jaguar Land Rover (JLR) and India\'s fastest-growing EV maker with Nexon EV and Punch EV.' },
+  TMPV: { name: 'Tata Motors Passenger Vehicles', sector: 'Automobile', desc: 'India\'s leading passenger vehicle and electric SUV manufacturer with Nexon EV, Punch EV, and Harrier.' },
   TATASTEEL: { name: 'Tata Steel', sector: 'Metals & Mining', desc: 'One of the world\'s largest steel producers with operations in India, UK, and Europe. Steel is the backbone of infrastructure.' },
   COALINDIA: { name: 'Coal India', sector: 'Mining', desc: 'The world\'s largest coal mining company, a government enterprise. India still relies heavily on coal for 70%+ of its electricity.' },
   APOLLOHOSP: { name: 'Apollo Hospitals', sector: 'Healthcare', desc: 'India\'s largest private hospital chain with 70+ hospitals. Revenue comes from patient care, pharmacy retail, and health insurance.' },
@@ -183,7 +189,7 @@ const METRICS: Record<string, MetricContent> = {
     financialStatementLink: 'ROE connects the Profit & Loss Statement (Net Income on top) with the Balance Sheet (Shareholders\' Equity on the bottom). It literally measures how well the P&L converts Balance Sheet equity into profit. This is why reading both statements together gives you the full picture.',
     companySpecific: (name, sector, desc) => [
       `${name}'s ROE reveals how efficiently its management converts your invested capital into profits. ${desc}`,
-      `In the ${sector} industry, ROE benchmarks differ. ${sector.includes('IT') ? 'IT services companies are asset-light and capital-efficient, so ROEs above 25-30% are expected. If ' + name + '\'s ROE drops below 20%, something is wrong.' : sector.includes('Bank') ? 'For banks, ROE of 14-18% is considered excellent because banks are inherently leveraged businesses. ' + name + '\'s ROE is closely tied to its Net Interest Margin and asset quality.' : 'For capital-intensive ' + sector + ' businesses, an ROE of 12-18% is considered healthy. ' + name + ' must reinvest heavily in fixed assets, which naturally limits ROE.'}`,
+      `In the ${sector} industry, ROE benchmarks differ. ${sector.includes('IT') || sector.includes('Tech') ? 'IT services companies are asset-light and capital-efficient, so ROEs above 25-30% are expected. If ' + name + '\'s ROE drops below 20%, something is wrong.' : isBankLike(sector, name) ? 'For banks and lenders, ROE of 14-18% is considered strong because lending is inherently leveraged via deposits. Track ' + name + '\'s RoA (>1.5%), NIM, and asset quality alongside RoE.' : 'For capital-intensive ' + sector + ' businesses, an ROE of 12-18% is considered healthy. ' + name + ' must reinvest heavily in fixed assets, which naturally limits ROE.'}`,
       `Track ${name}'s ROE trend over 5 years. Is it stable, rising, or falling? A steadily rising ROE with low debt is the dream scenario — it means the company is becoming more efficient at generating profits without taking on additional risk.`
     ]
   },
@@ -236,7 +242,7 @@ const METRICS: Record<string, MetricContent> = {
     financialStatementLink: 'Revenue is literally the first line of the Profit & Loss Statement. Every subsequent line item subtracts expenses from this number until you arrive at Net Profit. The Cash Flow Statement\'s "Cash from Operations" section reveals whether this revenue has actually been converted into real cash (as opposed to just accrued on paper).',
     companySpecific: (name, sector, desc) => [
       `${name}'s revenue trajectory tells you whether its core ${sector} business is expanding. ${desc}`,
-      `For ${name}, pay attention to ${sector.includes('IT') ? 'revenue growth in Constant Currency (CC) terms to strip out forex effects. A 12% revenue growth in INR might only be 5% in USD if the rupee depreciated.' : sector.includes('Bank') ? 'Net Interest Income (NII) rather than just total interest income. NII is the bank\'s true "revenue" — the spread between what it earns on loans and what it pays on deposits.' : 'segment-wise revenue breakdown. Which product lines or geographies are driving growth? Is the growth broad-based or concentrated in one area?'}`,
+      `For ${name}, pay attention to ${sector.includes('IT') || sector.includes('Tech') ? 'revenue growth in Constant Currency (CC) terms to strip out forex effects. A 12% revenue growth in INR might only be 5% in USD if the rupee depreciated.' : isBankLike(sector, name) ? 'Net Interest Income (NII) rather than just total interest income. NII is the lender\'s true top-line spread — Interest Earned minus Interest Expended.' : 'segment-wise revenue breakdown. Which product lines or geographies are driving growth? Is the growth broad-based or concentrated in one area?'}`,
       `A key question for ${name}: Is revenue growth sustainable, or is it a one-time spike? Look at the order book, contract wins, and management guidance for forward visibility.`
     ]
   },
@@ -262,7 +268,7 @@ const METRICS: Record<string, MetricContent> = {
     financialStatementLink: 'Net Profit is the last line of the Profit & Loss Statement. But never look at Net Profit in isolation — trace the entire P&L from Revenue through Gross Profit, Operating Profit (EBITDA), EBIT, Profit Before Tax (PBT), and finally Net Profit. Each step tells you WHERE the money is being lost. Then cross-check with Cash Flow Statement to verify the profit is real.',
     companySpecific: (name, sector, desc) => [
       `${name}'s net profit tells you whether all that revenue is actually converting into shareholder wealth. ${desc}`,
-      `For ${name}, track the Net Profit Margin trend. ${sector.includes('IT') ? 'IT companies should maintain 18-22% margins. If ' + name + '\'s margin drops below 15%, it suggests pricing pressure from clients or rising employee costs.' : sector.includes('Bank') ? 'For ' + name + ', net profit is driven by the Net Interest Margin (NIM) and provisioning for bad loans. A quarter with high provisioning can slash net profit even if the bank is operationally strong.' : 'In ' + sector + ', raw material costs can swing margins dramatically. Track ' + name + '\'s gross margin to see if it has pricing power to pass on cost increases.'}`,
+      `For ${name}, track the Net Profit Margin trend. ${sector.includes('IT') || sector.includes('Tech') ? 'IT companies should maintain 18-22% margins. If ' + name + '\'s margin drops below 15%, it suggests pricing pressure from clients or rising employee costs.' : isBankLike(sector, name) ? 'For ' + name + ', net profit is driven by Net Interest Margin (NIM), Cost-to-Income efficiency (PPOP), and loan-loss provisions. A quarter with elevated credit provisioning can compress PAT even when core spreads hold firm.' : 'In ' + sector + ', raw material costs can swing margins dramatically. Track ' + name + '\'s gross margin to see if it has pricing power to pass on cost increases.'}`,
       `The ultimate test: Is ${name}'s net profit growing at or above its revenue growth rate? If yes, the business is becoming more profitable as it scales — a hallmark of a great company.`
     ]
   },
@@ -290,8 +296,8 @@ const METRICS: Record<string, MetricContent> = {
     financialStatementLink: 'The P&L connects to the Balance Sheet through "Retained Earnings" — whatever profit isn\'t paid out as dividends gets added to the equity section of the Balance Sheet. It connects to the Cash Flow Statement because net profit is the starting point for calculating Cash from Operations.',
     companySpecific: (name, sector, desc) => [
       `Reading ${name}'s P&L statement tells the complete story of its profitability in the ${sector} industry. ${desc}`,
-      `For ${name}, focus on ${sector.includes('IT') ? 'Revenue growth in constant currency, employee costs (largest expense for IT companies), and EBIT margins.' : sector.includes('Bank') ? 'Net Interest Income (NII), fee income, provisions for NPAs, and Pre-Provision Operating Profit (PPOP).' : sector.includes('FMCG') || sector.includes('Consumer') ? 'volume growth vs. price growth (which drives revenue), advertising spend, and gross margin stability.' : 'raw material costs as a percentage of revenue, operating leverage, and whether EBITDA margins are expanding or contracting.'}`,
-      `Compare ${name}'s P&L year-over-year. Are costs growing slower than revenue? That's operating leverage creating value. Are costs growing faster? That's margin compression destroying value.`
+      `For ${name}, focus on ${sector.includes('IT') || sector.includes('Tech') ? 'Revenue growth in constant currency, employee costs (largest expense for IT companies), and EBIT margins.' : isBankLike(sector, name) ? 'Net Interest Income (NII), fee income, operating expenses (Cost-to-Income), Pre-Provision Operating Profit (PPOP), and loan provisions. Banks do not report EBITDA.' : sector.includes('FMCG') || sector.includes('Consumer') ? 'volume growth vs. price growth (which drives revenue), advertising spend, and gross margin stability.' : 'raw material costs as a percentage of revenue, operating leverage, and whether EBITDA margins are expanding or contracting.'}`,
+      `Compare ${name}'s P&L year-over-year. Are costs growing slower than net income or revenue? That operating discipline is what compounds earnings.`
     ]
   },
 
@@ -317,8 +323,8 @@ const METRICS: Record<string, MetricContent> = {
     financialStatementLink: 'The Balance Sheet connects to the P&L through Retained Earnings (net profit that isn\'t distributed as dividends accumulates here). It connects to the Cash Flow Statement because changes in Balance Sheet items (like inventory, receivables, payables) explain the gap between Net Profit and actual Cash Flow.',
     companySpecific: (name, sector, desc) => [
       `${name}'s Balance Sheet reveals the financial strength underlying its ${sector} operations. ${desc}`,
-      `For ${name}, key Balance Sheet metrics to watch: ${sector.includes('Bank') ? 'Capital Adequacy Ratio (CAR), Gross NPA ratio, Net NPA ratio, and Provision Coverage Ratio. These tell you if the bank\'s loan book is healthy.' : sector.includes('IT') ? 'Cash and investments (IT companies should be sitting on large cash piles), receivables (is cash collection efficient?), and minimal debt.' : 'Fixed assets (factories, equipment), inventory levels, debt maturity profile, and whether the company is investing in capacity expansion.'}`,
-      `Track ${name}'s equity growth over 5 years. If equity is consistently growing through retained profits (not through issuing new shares), the company is creating genuine wealth for shareholders.`
+      `For ${name}, key Balance Sheet metrics to watch: ${isBankLike(sector, name) ? 'Deposits, Advances (Loan Book), Capital Adequacy Ratio (CRAR), Gross NPA ratio, and Net NPA ratio. Unlike corporates, customer deposits appear on the liability side and loans sit on the asset side.' : sector.includes('IT') || sector.includes('Tech') ? 'Cash and investments (IT companies should be sitting on large cash piles), receivables (is cash collection efficient?), and minimal debt.' : 'Fixed assets (factories, equipment), inventory levels, debt maturity profile, and whether the company is investing in capacity expansion.'}`,
+      `Track ${name}'s equity growth over 5 years. If equity is consistently growing through retained profits (not only share dilution), the company is building durable book value.`
     ]
   },
 
@@ -342,10 +348,203 @@ const METRICS: Record<string, MetricContent> = {
     },
     indianContext: 'Indian IT companies like TCS generate massive free cash flow (₹30,000-40,000 Crore annually) because they have minimal capex needs. Capital-intensive companies like Tata Steel or Reliance often have negative FCF during expansion phases. Telecom companies (Jio, Airtel) burned cash for years to build networks before turning FCF-positive.',
     financialStatementLink: 'The Cash Flow Statement starts with Net Profit from the P&L and then adjusts for non-cash items (depreciation, provisions) and working capital changes (from the Balance Sheet) to arrive at Cash from Operations. It\'s the bridge between the P&L and the Balance Sheet, explaining why cash on the Balance Sheet changed.',
-    companySpecific: (name, sector, desc) => [
+    companySpecific: (name, sector, desc) => isBankLike(sector, name) ? [
+      `${name} operates as a financial intermediary, so standard Cash Flow metrics like Free Cash Flow (CFO minus Capex) do not apply here. ${desc}`,
+      `Why Free Cash Flow fails for ${name}: In corporate accounting, customer money flowing in is revenue. In banking, customer deposits and loan disbursements swing Operating Cash Flow wildly up and down based on balance-sheet growth, making CFO-minus-Capex noisy and misleading.`,
+      `What to check instead for ${name}: Track Net Interest Income (NII), Pre-Provision Operating Profit (PPOP), Return on Assets (RoA > 1.5% is strong), and Gross/Net NPA ratios.`
+    ] : [
       `${name}'s Cash Flow Statement reveals whether its reported profits are backed by actual cash — the ultimate truth test. ${desc}`,
-      `For ${name} in ${sector}: ${sector.includes('IT') ? 'IT companies should have a Cash Conversion Ratio above 1.0 (they do, typically 1.1-1.3x). ' + name + '\'s low capex needs mean most operating cash flow becomes free cash flow — available for dividends and buybacks.' : sector.includes('Bank') ? 'Banks\' cash flow statements are structured differently. Focus on the gap between reported profit and actual cash. Large loan write-offs or NPA provisioning can cause significant divergence.' : 'As a capital-intensive ' + sector + ' business, ' + name + ' will naturally have higher capex, reducing Free Cash Flow. The key question: Is ' + name + '\'s capex GROWTH capex (building new capacity) or MAINTENANCE capex (just keeping existing operations running)?'}`,
-      `Warren Buffett\'s favorite check: Does ${name}'s cumulative Free Cash Flow over 5 years exceed its cumulative Net Profit? If yes, the business generates more cash than it reports as profit — that's an A+ cash flow profile.`
+      `For ${name} in ${sector}: ${sector.includes('IT') || sector.includes('Tech') ? 'IT companies should have a Cash Conversion Ratio above 1.0 (typically 1.1-1.3x). ' + name + '\'s low capex needs mean most operating cash flow becomes free cash flow available for dividends and buybacks.' : 'In capital-intensive ' + sector + ' businesses, ' + name + ' will naturally have higher capex, reducing Free Cash Flow. The key question: Is ' + name + '\'s capex expansion capex (building new capacity) or maintenance capex (keeping existing operations running)?'}`,
+      `Standard cash conversion test: Does ${name}'s cumulative Free Cash Flow over 5 years stay positive and track cumulative Net Profit? If yes, the business converts accounting profit into usable cash.`
+    ]
+  },
+
+  // ─── Banking & Lender Specific Accounting Metrics ─────────────────────
+  nii: {
+    title: 'Net Interest Income (NII) — Why Banks Do Not Use EBITDA',
+    icon: Landmark,
+    intro: 'Net Interest Income (NII) is the core banking equivalent of top-line gross profit. It measures the rupee difference between the interest a bank earns on loans and government bonds minus the interest it pays out on customer deposits and borrowings.',
+    analogy: 'Think of a bank like a dairy cooperative, not a software firm. A software firm buys laptops once (EBITDA treats debt interest as a side financing cost). A bank buys money every single day from depositors at ~5% interest and sells that same money as home and business loans at ~9% interest. Money is the raw material, so interest expense must be deducted at the very first step to find NII.',
+    deepDive: [
+      'In RBI Schedule 13 and 14 reporting, banks show Interest Earned (from advances, RBI balances, and G-Sec investments) and Interest Expended (paid on CASA deposits, term deposits, and RBI/interbank borrowings). Subtracting Interest Expended from Interest Earned gives Net Interest Income (NII).',
+      'EBITDA (Earnings Before Interest, Taxes, Depreciation, and Amortization) is meaningless for banks because stripping out "Interest" would erase both their main revenue and their main cost of raw material.',
+      'Beyond NII, banks earn non-interest "Other Income" from UPI/card interchange fees, wealth management commissions, forex spreads, and treasury bond gains.',
+      'Dividing NII by average interest-earning assets produces the Net Interest Margin (NIM) percentage, showing spread efficiency independent of balance-sheet size.'
+    ],
+    formula: 'Net Interest Income (NII) = Interest Earned (Schedule 13) − Interest Expended (Schedule 14)\nTotal Banking Net Income = NII + Other Income (Fees & Treasury)',
+    goodBad: {
+      good: 'NII growing in line with or faster than loan book growth, backed by sticky low-cost CASA deposits.',
+      bad: 'NII stagnating while deposits reprice higher during tight liquidity, squeezing lending spreads.'
+    },
+    indianContext: 'Large Indian private banks like HDFC Bank and ICICI Bank generate ₹65,000 Cr to ₹1.3+ Lakh Crore in annual NII, while SBI leads PSU banking scale. Track RBI repo rate cycles closely: floating-rate loans reprice faster than term deposits, temporarily expanding or compressing NII.',
+    financialStatementLink: 'Open any bank\'s Interest & Operating P&L statement. NII appears directly below Interest Earned and Interest Expended, followed by Other Income and Operating Expenses.',
+    companySpecific: (name, sector, desc) => [
+      `${name} reports under RBI banking/lending rules where spread income drives everything. ${desc}`,
+      `For ${name}, check whether NII grows faster than Total Balance Sheet Assets — that signals improving pricing power or cheaper CASA deposit funding in ${sector}.`,
+      `Pair ${name}'s NII with its Gross NPA ratio: aggressive high-yield lending can inflate NII temporarily before credit losses arrive two years later.`
+    ]
+  },
+
+  ppop: {
+    title: 'Pre-Provision Operating Profit (PPOP)',
+    icon: Receipt,
+    intro: 'PPOP is a bank\'s operating profit after paying employee salaries, branch rent, and technology expenses, but BEFORE setting aside money (provisions) for expected loan defaults. It replaces EBITDA for banks and NBFCs.',
+    analogy: 'Imagine running a lending club at school. You earn ₹1,000 in interest profit (NII + fees) and spend ₹350 printing forms and managing accounts. The remaining ₹650 is your PPOP — it shows how profitable the underlying lending operation is before subtracting the ₹100 you reserve in case a borrower fails to pay back.',
+    deepDive: [
+      'Banking P&L flows cleanly in four steps: NII + Other Income = Total Net Income. Subtracting Operating Expenses (staff salaries, branches, IT) leaves Pre-Provision Operating Profit (PPOP).',
+      'Next, the bank deducts Provisions & Contingencies — conservative reserves required by RBI rules for stressed or overdue loans — to arrive at Profit Before Tax (PBT).',
+      'Why investors separate PPOP from PBT: A strong bank has a thick PPOP cushion that can easily absorb a sudden spike in bad-loan provisions without wiping out Net Profit or shareholder capital.',
+      'Cost-to-Income Ratio equals Operating Expenses divided by (NII + Other Income). Keeping Cost-to-Income near 35–42% boosts PPOP margins directly.'
+    ],
+    formula: 'PPOP = (Net Interest Income + Other Income) − Operating Expenses\nNet Profit (PAT) = PPOP − Provisions & Contingencies − Tax',
+    goodBad: {
+      good: 'Steady PPOP growth outpacing asset growth with Provisions consuming under 20% of PPOP.',
+      bad: 'Shrinking PPOP combined with rising credit provisions, leaving minimal core earnings buffer.'
+    },
+    indianContext: 'During India\'s 2016–2019 corporate NPA cleanup cycle, PSU banks generated healthy PPOP on operations yet posted net losses because elevated provisions consumed more than 100% of PPOP. Comparing PPOP growth against credit cost quickly separates operating health from legacy write-offs.',
+    financialStatementLink: 'In RBI banking schedules, Schedule 16 covers Operating Expenses while Provisions sit immediately below PPOP before Profit Before Tax.',
+    companySpecific: (name, sector, desc) => [
+      `For ${name}, PPOP shows true branch and digital operating profitability before credit cycle provisions hit the bottom line. ${desc}`,
+      `Compare ${name}'s PBT against NII + Other Income to see how efficiently ${name} controls staff, branch expansion, and credit costs.`,
+      `High and stable PPOP over total assets acts as the primary defense buffer whenever an economic slowdown lifts borrower defaults.`
+    ]
+  },
+
+  nim: {
+    title: 'Net Interest Margin (NIM)',
+    icon: Target,
+    intro: 'NIM expresses Net Interest Income as a percentage of average interest-earning assets. Think of it as the gross margin percentage of a bank\'s lending engine.',
+    analogy: 'If a bank lends ₹100 at 9.2% and funds it at 5.7% deposit cost, it keeps a ₹3.50 spread per ₹100 of loan assets — a 3.50% NIM.',
+    deepDive: [
+      'A higher NIM usually reflects either low-cost CASA deposits (savings accounts paying ~3%) or higher-yielding retail/MSME loan books.',
+      'Rising RBI repo rates temporarily lift NIMs when external-benchmark floating loans reprice upwards faster than fixed-term deposits.',
+      'Conversely, intense deposit competition across Indian banks forces banks to raise FD rates, compressing NIM by 15–30 bps.'
+    ],
+    formula: 'Net Interest Margin (NIM %) = Net Interest Income ÷ Average Interest-Earning Assets × 100',
+    goodBad: {
+      good: 'NIM stably between 3.3% and 4.3% backed by low-cost retail CASA deposits.',
+      bad: 'Rapidly compressing NIM caused by expensive bulk term deposits or high-yield slippages.'
+    },
+    indianContext: 'Large Indian private banks typically sustain 3.3%–4.3% NIMs, while PSU banks hover near 2.8%–3.2% and unsecured NBFCs like Bajaj Finance earn higher gross spreads above 8% before higher credit costs.',
+    financialStatementLink: 'Computed by dividing P&L Net Interest Income (NII) by average Advances plus Investments on the Balance Sheet.',
+    companySpecific: (name, _sector, desc) => [
+      `${name}'s NIM reveals how much net spread remains after paying depositors and wholesale lenders. ${desc}`,
+      `Track ${name}'s NIM alongside repo rate shifts to see whether loan yields reprice faster than term deposit costs.`
+    ]
+  },
+
+  casa: {
+    title: 'CASA Ratio (Current & Savings Account Share)',
+    icon: PiggyBank,
+    intro: 'CASA measures what percentage of a bank\'s total deposits sit in Current Accounts (0% interest) and Savings Accounts (~2.7–3.5% interest), rather than expensive Term/Fixed Deposits (~7%).',
+    analogy: 'Current and savings accounts are sticky salary and business checking money that stays with the bank cheaply every month, unlike fixed-deposit money that chases the highest interest rate around.',
+    deepDive: [
+      'Current accounts belong to businesses handling daily payroll and vendor payments and carry zero interest.',
+      'Savings accounts represent retail household balances anchored to UPI, debit cards, and salary accounts.',
+      'Every 5% increase in CASA share lowers total funding cost directly, expanding NIM without taking riskier loans.'
+    ],
+    formula: 'CASA Ratio (%) = (Current Account Deposits + Savings Account Deposits) ÷ Total Deposits × 100',
+    goodBad: {
+      good: 'CASA above 38–42% anchored by sticky salary and retail accounts.',
+      bad: 'Sharp drop in CASA forcing reliance on expensive wholesale Certificates of Deposit (CDs).'
+    },
+    indianContext: 'With retail savers moving surplus cash toward mutual funds and higher-yielding FDs after RBI rate hikes, maintaining CASA above 35–42% has become the sharpest competitive battleground among HDFC Bank, ICICI Bank, SBI, and Kotak.',
+    financialStatementLink: 'Schedule 3 (Deposits) on the Bank Balance Sheet splits Demand (Current), Savings, and Term Deposits.',
+    companySpecific: (name, _sector, desc) => [
+      `${name}'s CASA share sets its structural cost of raw material (money). ${desc}`,
+      `Watch quarterly deposit growth vs CASA growth to see if ${name} is funding new loans with cheap savings balances or pricey term deposits.`
+    ]
+  },
+
+  gnpa: {
+    title: 'Gross NPA & Net NPA Ratio',
+    icon: AlertTriangle,
+    intro: 'Non-Performing Assets (NPAs) are loans where borrowers have missed interest or principal payments for more than 90 days. Gross NPA measures total bad loans before reserves; Net NPA shows remaining bad loans after subtracting bank provisions.',
+    analogy: 'Suppose you lend ₹100 across 10 friends and ₹2 worth of loans go overdue by 90+ days: Gross NPA is 2%. If you already set aside ₹1.40 from past profits as a safety reserve, your uncovered Net NPA risk is only 0.6%.',
+    deepDive: [
+      'Under RBI Income Recognition and Asset Classification (IRAC) norms, any loan overdue >90 days becomes an NPA and stops accruing interest on the bank\'s P&L.',
+      'The gap between Gross NPA and Net NPA depends on the Provision Coverage Ratio (PCR) — conservative banks keep >70–75% of Gross NPAs covered via provisions.',
+      'Low Net NPA (<0.5%) means past credit mistakes are already expensed and will not ambush future book value.'
+    ],
+    formula: 'Gross NPA (%) = Gross NPAs ÷ Gross Advances × 100\nNet NPA (%) = (Gross NPAs − Provisions Held) ÷ Net Advances × 100',
+    goodBad: {
+      good: 'Gross NPA below 2.0% and Net NPA below 0.5% with Provision Coverage above 75%.',
+      bad: 'Rising Gross NPA coupled with low provision coverage, signaling future profit hits.'
+    },
+    indianContext: 'Indian banking asset quality is near multi-decade lows: large banks carry Net NPAs of ~0.25%–0.55% compared with 5%+ peak stress in FY18.',
+    financialStatementLink: 'Reported quarterly under RBI disclosures and displayed in Piedmont\'s NPA & Capital Adequacy tab.',
+    companySpecific: (name, _sector, desc) => [
+      `${name}'s GNPA and NNPA ratios show whether its loan underwriting holds up across economic cycles. ${desc}`,
+      `Check ${name}'s multi-year Gross NPA and Net NPA trend in the NPA & Capital Adequacy tab — steady decline or stability below 0.5% Net NPA indicates healthy credit discipline.`
+    ]
+  },
+
+  crar: {
+    title: 'Capital Adequacy Ratio (CRAR / CAR)',
+    icon: ShieldCheck,
+    intro: 'CRAR measures a bank\'s equity and loss-absorbing buffer relative to its Risk-Weighted Assets (RWAs). It shows whether a bank can absorb unexpected loan defaults without wiping out depositors or needing emergency share dilution.',
+    analogy: 'Cash in a bank vault or Indian government bonds carry zero risk weight (0% risk), while unsecured credit card loans carry >100% risk weight. CRAR verifies the bank holds enough equity cushion compared to the true riskiness of its loan book.',
+    deepDive: [
+      'RBI mandates a minimum total CRAR including the Capital Conservation Buffer (around 11.5% for major scheduled commercial banks, slightly higher for systemically important banks SBI, HDFC Bank, ICICI Bank).',
+      'Tier-1 capital (common equity + retained earnings) is the highest-quality buffer; Tier-2 covers subordinated debt bonds.',
+      'High CRAR (>16%) lets a bank grow loans smoothly for years without issuing dilutive equity.'
+    ],
+    formula: 'CRAR (%) = (Tier 1 Capital + Tier 2 Capital) ÷ Risk-Weighted Assets × 100',
+    goodBad: {
+      good: 'CRAR comfortably above 15–16% (well clear of RBI regulatory minimums).',
+      bad: 'CRAR slipping toward 12%, limiting loan growth and forcing discounted QIP/rights share dilution.'
+    },
+    indianContext: 'Top Indian private banks maintain 16%–19%+ CRAR post-COVID capital raises and strong retained earnings.',
+    financialStatementLink: 'Disclosed quarterly under Basel III capital adequacy notes.',
+    companySpecific: (name, _sector, desc) => [
+      `CRAR determines how safely ${name} can compound its loan book without diluting shareholders. ${desc}`,
+      `Compare ${name}'s CRAR against RBI's ~11.5% floor — a generous headroom above 15% supports self-funded growth.`
+    ]
+  },
+
+  'cost-to-income': {
+    title: 'Cost-to-Income Ratio (Banks)',
+    icon: Scale,
+    intro: 'Cost-to-Income measures operating efficiency for a bank: how many rupees of operating expenses (staff, branch rent, tech) the bank spends to earn ₹100 of total banking net income (NII + fees).',
+    analogy: 'If your lemonade stand earns ₹100 gross profit after buying lemons and sugar (NII) and you pay ₹40 to rent the table and pay helpers, your Cost-to-Income is 40%. You keep ₹60 as pre-provision operating profit (PPOP).',
+    deepDive: [
+      'Formula denominator uses Net Interest Income + Other Income, NOT gross interest earned.',
+      'Rapid physical branch expansion or tech platform upgrades raise Cost-to-Income temporarily before new branches ramp up deposits.',
+      'Mature large Indian banks with dense digital adoption operate around 36%–43% Cost-to-Income.'
+    ],
+    formula: 'Cost-to-Income (%) = Operating Expenses (Schedule 16) ÷ (Net Interest Income + Other Income) × 100',
+    goodBad: {
+      good: 'Low or steadily declining ratio below 42%, leaving high PPOP conversion.',
+      bad: 'Structurally rising above 52% without proportionate deposit or fee growth.'
+    },
+    indianContext: 'Digital UPI/mobile onboarding helps top Indian private banks keep Cost-to-Income near 38–42%, whereas branch-heavy PSU expansion or fintech investments push higher temporarily.',
+    financialStatementLink: 'Compare Total Net Income and Operating Expenses inside the bank\'s Interest & Operating P&L statement.',
+    companySpecific: (name, _sector, desc) => [
+      `${name}'s Cost-to-Income reflects how cleanly branches and technology scale against net spreads. ${desc}`,
+      `Watch if digital throughput lowers ${name}'s Cost-to-Income over time, expanding PPOP margins without requiring riskier loans.`
+    ]
+  },
+
+  roa: {
+    title: 'Return on Assets (RoA) — Banking Benchmark',
+    icon: TrendingUp,
+    intro: 'Return on Assets measures how much annual Net Profit a bank generates per ₹100 of total assets (mostly loans and investments). For banks, RoA is more honest than RoE because a bank can always juice RoE simply by taking extreme deposit leverage.',
+    analogy: 'Two banks both earn 15% RoE. Bank A earns 2.0% RoA with 7.5× leverage; Bank B earns 0.7% RoA with risky 21× leverage. One mild loan downturn can break Bank B while Bank A stays rock solid.',
+    deepDive: [
+      'A commercial bank routinely operates at 8×–12× assets-to-equity leverage because customer deposits fund loans.',
+      'In Indian banking, 1.0% RoA is considered average, 1.5%+ solid, and ~1.8%–2.2% elite capital efficiency.',
+      'Improving NIM, low Cost-to-Income, and stable credit costs all feed directly into higher RoA.'
+    ],
+    formula: 'RoA (%) = Net Profit (PAT) ÷ Average Total Assets × 100',
+    goodBad: {
+      good: 'Consistent RoA above 1.5% across interest-rate and credit cycles.',
+      bad: 'Sub-0.8% RoA, leaving narrow buffer against unexpected loan write-offs.'
+    },
+    indianContext: 'ICICI Bank and HDFC Bank benchmark near 1.8%–2.3% RoA, while SBI has climbed above 1.0%–1.1% following corporate balance-sheet repair.',
+    financialStatementLink: 'Connect Net Profit (PAT) on the Interest & Operating P&L with Total Balance Sheet Assets.',
+    companySpecific: (name, _sector, desc) => [
+      `For ${name}, RoA is the cleanest sanity check on asset quality and spread strength combined. ${desc}`,
+      `Check whether ${name}'s RoE is backed by strong RoA (>1.5%) rather than excessive leverage.`
     ]
   }
 };
@@ -1296,12 +1495,21 @@ function LearnPageInner() {
   const searchParams = useSearchParams();
   const term = params.term as string;
   const symbol = (searchParams.get('symbol') || searchParams.get('company'))?.toUpperCase() || null;
+  const hydratedInfo = symbol ? getInstitutionalCompany(symbol)?.info : null;
   const company = symbol
-    ? COMPANIES[symbol] || {
-        name: symbol,
-        sector: 'Equity',
-        desc: `${symbol} is a publicly traded constituent of the Indian equity market.`,
-      }
+    ? hydratedInfo && hydratedInfo.name && hydratedInfo.name !== symbol
+      ? {
+          name: hydratedInfo.name,
+          sector: hydratedInfo.sector,
+          desc: hydratedInfo.description,
+        }
+      : COMPANIES[symbol] || {
+          name: symbol,
+          sector: hydratedInfo?.sector || 'Equity',
+          desc:
+            hydratedInfo?.description ||
+            `${symbol} is a publicly traded constituent of the Indian equity market.`,
+        }
     : null;
 
   const commodity = getCommodityBySlug(term);
@@ -1312,6 +1520,7 @@ function LearnPageInner() {
   const paramVal = searchParams.get('val');
   const paramDate = searchParams.get('date');
   const paramTrend = searchParams.get('trend');
+  const paramMetricLabel = searchParams.get('metricLabel');
 
   const [snapshotData, setSnapshotData] = useState<{
     value: string;
@@ -1327,7 +1536,7 @@ function LearnPageInner() {
   useEffect(() => {
     async function fetchMacroSnapshot() {
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || ''}/api/market/macro`);
+        const res = await fetch(`${getApiBase()}/api/market/macro`);
         if (res.ok) {
           const json = await res.json();
           const macroKey = SLUG_TO_MACRO_KEY[term];
@@ -1421,7 +1630,11 @@ function LearnPageInner() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
                 <span className="text-xs uppercase tracking-wider text-[#1d4ed8] font-bold">
-                  {company ? `Reported for ${company.name}` : 'Latest Snapshot'}
+                  {company
+                    ? paramMetricLabel
+                      ? `Reported ${paramMetricLabel} for ${company.name}`
+                      : `Reported for ${company.name}`
+                    : 'Latest Snapshot'}
                 </span>
                 {snapshotData.date && (
                   <span className="text-xs text-[#52525b] bg-[#faf9f6] border border-[#e5e7eb] px-2.5 py-0.5 rounded-full font-mono">

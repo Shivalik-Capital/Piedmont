@@ -5,6 +5,8 @@ import Link from 'next/link';
 import Icon from '../components/ui/Icon';
 import PriceChart from '../components/PriceChart';
 import { isWeekendNow } from '../lib/commodity-database';
+import macroSnapshot from '../data/macro_snapshot.json';
+import { getApiBase } from '../lib/api-client';
 
 interface CommodityInstrument {
   key: string;
@@ -27,127 +29,9 @@ interface CommodityInstrument {
   watchEquity: string;
 }
 
-const COMMODITY_INSTRUMENTS: Record<string, CommodityInstrument> = {
-  gold: {
-    key: 'gold',
-    slug: 'gold',
-    name: 'Gold',
-    category: 'Precious Metals',
-    price: 129600.0,
-    change: -520.0,
-    change_pct: '-0.40',
-    exchange: 'MCX',
-    prefix: '₹',
-    unit: '10 grams',
-    weekendHighlight:
-      'Weekly pressure as US Fed rate signals pushed bullion off recent highs.',
-    dailyHighlight:
-      'Dec 10 session: Feb futures softened to ₹1,29,440–1,29,848/10g after Fed rate action.',
-    watchEquity: 'Titan, Kalyan, Muthoot',
-  },
-  crude_oil: {
-    key: 'crude_oil',
-    slug: 'crude-oil',
-    name: 'Brent Crude Oil',
-    category: 'Energy',
-    price: 90.18,
-    change: 0.48,
-    change_pct: '+0.54',
-    exchange: 'ICE',
-    prefix: '$',
-    unit: 'barrel',
-    weekendHighlight:
-      'Elevated oil above $89–90/bbl adds imported inflation and CAD pressure.',
-    dailyHighlight:
-      'Dec 10 close: Brent settled at $90.18/bbl (+$0.48); fuel WPI at +32.84% YoY.',
-    watchEquity: 'Asian Paints, IndiGo, ONGC',
-  },
-  silver: {
-    key: 'silver',
-    slug: 'silver',
-    name: 'Silver',
-    category: 'Precious Metals',
-    price: 159300.0,
-    change: -1680.0,
-    change_pct: '-1.04',
-    exchange: 'MCX',
-    prefix: '₹',
-    unit: 'kilogram',
-    weekendHighlight:
-      'Volatile consolidation as higher global rates cooled precious metal momentum.',
-    dailyHighlight:
-      'Dec 10 session: Mar futures eased near ₹1,58,679–1,59,947/kg on dollar strength.',
-    watchEquity: 'Hindustan Zinc, Sterling & Wilson',
-  },
-  natural_gas: {
-    key: 'natural_gas',
-    slug: 'natural-gas',
-    name: 'Natural Gas',
-    category: 'Energy',
-    price: 338.25,
-    change: 4.1,
-    change_pct: '+1.23',
-    exchange: 'MCX',
-    prefix: '₹',
-    unit: 'MMBtu',
-    weekendHighlight:
-      'Trading in a firmer ₹325–₹348/mmBtu band on winter heating demand.',
-    dailyHighlight:
-      'Dec 10 close: Dec MCX contracts settled around ₹337.50–₹339.00/mmBtu.',
-    watchEquity: 'IGL, MGL, GAIL',
-  },
-  copper: {
-    key: 'copper',
-    slug: 'copper',
-    name: 'Copper',
-    category: 'Industrial Metals',
-    price: 1168.0,
-    change: -6.4,
-    change_pct: '-0.54',
-    exchange: 'MCX',
-    prefix: '₹',
-    unit: 'kilogram',
-    weekendHighlight:
-      'Sideways consolidation as stronger dollar weighed on base metals.',
-    dailyHighlight:
-      'Dec 10 session: Dec MCX copper settled near ₹1,166–1,170.65/kg.',
-    watchEquity: 'Polycab, Hindalco, Havells',
-  },
-  usd_inr: {
-    key: 'usd_inr',
-    slug: 'usd-inr',
-    name: 'USD / INR',
-    category: 'Currency',
-    price: 92.71,
-    change: 0.08,
-    change_pct: '+0.09',
-    exchange: 'FOREX',
-    prefix: '₹',
-    unit: '1 USD',
-    weekendHighlight:
-      'Rupee holding near ₹92.71 per USD backed by $699.4B RBI forex reserves.',
-    dailyHighlight:
-      'Dec 10 RBI reference rate published at ₹92.7148 per US Dollar.',
-    watchEquity: 'TCS, Infosys, Sun Pharma',
-  },
-  '10y_gsec': {
-    key: '10y_gsec',
-    slug: '10y-g-sec-yield',
-    name: '10Y G-Sec Yield',
-    category: 'Bond Yield',
-    price: 7.25,
-    change: 0.03,
-    change_pct: '+0.42',
-    exchange: 'NSE',
-    prefix: '',
-    unit: '% yield',
-    weekendHighlight:
-      'Yield hovered near 7.25% following Dec 4 RBI +50 bps rate hike and H2 debt supply.',
-    dailyHighlight:
-      'Dec 10 close: benchmark 10Y bond settled ~7.25% ahead of ₹34,000 Cr auction.',
-    watchEquity: 'HDFC Bank, SBI, DLF',
-  },
-};
+const COMMODITY_INSTRUMENTS = (macroSnapshot as unknown as {
+  commodities: Record<string, CommodityInstrument>;
+}).commodities;
 
 export default function CommoditiesPage() {
   const [instruments, setInstruments] =
@@ -158,7 +42,7 @@ export default function CommoditiesPage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const baseUrl = process.env.NEXT_PUBLIC_API_URL || '';
+        const baseUrl = getApiBase();
         const res = await fetch(`${baseUrl}/api/market/commodities`);
         if (res.ok) {
           const json = await res.json();
@@ -233,7 +117,9 @@ export default function CommoditiesPage() {
                   maximumFractionDigits: 2,
                 })}
               </span>
-              <span className="text-xs font-mono text-[#5e5d58]">/ {item.unit}</span>
+              <span className="text-xs font-mono text-[#5e5d58]">
+                {item.unit === '% yield' ? '% yield' : `/ ${item.unit}`}
+              </span>
             </div>
 
             <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -245,8 +131,8 @@ export default function CommoditiesPage() {
                 <Icon name={isUp ? 'trending_up' : 'trending_down'} size={13} />
                 <span>
                   {isUp ? '+' : ''}
-                  {item.change.toFixed(2)} ({isUp ? '+' : ''}
-                  {item.change_pct}%)
+                  {item.change.toFixed(2)} ({isUp ? '+' : '-'}
+                  {String(item.change_pct).replace(/^[+-]/, '')}%)
                 </span>
               </span>
               <span className="text-xs text-[#5e5d58] font-mono">

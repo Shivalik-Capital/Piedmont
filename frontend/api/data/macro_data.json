@@ -46,27 +46,27 @@
     },
     "cpi": {
       "name": "CPI Inflation",
-      "value": "6.09%",
-      "trend": "Up",
-      "date": "Oct 2026"
-    },
-    "wpi": {
-      "name": "WPI Inflation",
-      "value": "12.29%",
-      "trend": "Up",
-      "date": "Oct 2026"
-    },
-    "pmi": {
-      "name": "Manufacturing PMI",
-      "value": "55.7",
+      "value": "6.17%",
       "trend": "Up",
       "date": "Nov 2026"
     },
+    "wpi": {
+      "name": "WPI Inflation",
+      "value": "11.92%",
+      "trend": "Down",
+      "date": "Nov 2026"
+    },
+    "pmi": {
+      "name": "Manufacturing PMI",
+      "value": "56.5",
+      "trend": "Up",
+      "date": "Dec 2026"
+    },
     "iip": {
       "name": "IIP Growth",
-      "value": "13.2%",
-      "trend": "Up",
-      "date": "Oct 2026"
+      "value": "2.8%",
+      "trend": "Down",
+      "date": "Dec 29, 2026"
     },
     "fiscal_deficit": {
       "name": "Fiscal Deficit",
@@ -78,29 +78,29 @@
   "external_sector": {
     "forex_reserves": {
       "name": "Forex Reserves",
-      "value": "$699.39B",
+      "value": "$700.87B",
       "trend": "Down",
-      "date": "Nov 27, 2026"
+      "date": "Dec 18, 2026"
     },
     "gsec_10y": {
       "name": "10Y G-Sec Yield",
       "value": "7.25%",
-      "trend": "Up",
-      "date": "Dec 10, 2026"
+      "trend": "Stable",
+      "date": "Dec 29, 2026"
     }
   },
   "market_liquidity": {
     "fii_flows": {
-      "name": "FII Flows (MTD)",
-      "value": "+₹791 Cr",
+      "name": "FII Flows (Cash)",
+      "value": "+₹4,731 Cr",
       "trend": "Up",
-      "date": "Dec 1-10, 2026"
+      "date": "29-Dec-2026"
     },
     "dii_flows": {
-      "name": "DII Flows (MTD)",
-      "value": "+₹24,423 Cr",
-      "trend": "Up",
-      "date": "Dec 1-10, 2026"
+      "name": "DII Flows (Cash)",
+      "value": "-₹2,094 Cr",
+      "trend": "Down",
+      "date": "29-Dec-2026"
     },
     "borrowing_cal": {
       "name": "Govt Borrowing",

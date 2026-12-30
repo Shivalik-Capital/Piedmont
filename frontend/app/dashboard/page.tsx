@@ -14,6 +14,9 @@ import {
   Activity,
 } from 'lucide-react';
 import PriceChart from '../components/PriceChart';
+import equitiesSnapshot from '../data/equities_snapshot.json';
+import macroSnapshot from '../data/macro_snapshot.json';
+import type { Company } from '../lib/institutional-universe';
 
 interface BenchmarkCard {
   id: string;
@@ -28,132 +31,153 @@ interface BenchmarkCard {
   pe: string;
 }
 
+type SnapshotIdx = {
+  id: string;
+  symbol: string;
+  name: string;
+  price: number;
+  change: number;
+  changePct: number;
+  dayHigh: number;
+  dayLow: number;
+  pe: string;
+};
+
+type SnapshotSector = {
+  name: string;
+  changePct: number;
+  constituents?: { symbol: string }[];
+};
+
+const snapEq = equitiesSnapshot as unknown as {
+  meta?: { display_date?: string };
+  indices: Record<string, SnapshotIdx>;
+  sectors: SnapshotSector[];
+  universe: Company[];
+};
+
+const snapMc = macroSnapshot as unknown as {
+  meta?: { fetched_at?: string };
+  indicators: Record<string, { name: string; value: string; trend: string; date: string }>;
+  macro_notes?: { cpi_food?: string; wpi_fuel?: string; wpi_mfg?: string };
+  commodities: Record<string, { name: string; price: number; change_pct: string; prefix: string; unit: string }>;
+};
+
+const formatIdx = (idx: SnapshotIdx, decimals = 2): BenchmarkCard => {
+  const isPos = idx.change >= 0;
+  return {
+    id: idx.id,
+    symbol: idx.symbol,
+    name: idx.name,
+    price: idx.price.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }),
+    change: `${isPos ? '+' : ''}${idx.change.toFixed(2)}`,
+    pct: `${isPos ? '+' : ''}${idx.changePct.toFixed(2)}%`,
+    isPos,
+    high: idx.dayHigh.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }),
+    low: idx.dayLow.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }),
+    pe: idx.pe,
+  };
+};
+
 const PRIMARY_BENCHMARKS: BenchmarkCard[] = [
-  {
-    id: 'nifty50',
-    symbol: 'nifty50',
-    name: 'NIFTY 50',
-    price: '25,719.45',
-    change: '-243.90',
-    pct: '-0.94%',
-    isPos: false,
-    high: '25,940.00',
-    low: '25,685.20',
-    pe: '22.8x',
-  },
-  {
-    id: 'sensex',
-    symbol: 'sensex',
-    name: 'SENSEX',
-    price: '83,839.77',
-    change: '-672.68',
-    pct: '-0.80%',
-    isPos: false,
-    high: '84,480.00',
-    low: '83,710.30',
-    pe: '23.4x',
-  },
-  {
-    id: 'banknifty',
-    symbol: 'banknifty',
-    name: 'BANK NIFTY',
-    price: '63,869.55',
-    change: '-426.40',
-    pct: '-0.66%',
-    isPos: false,
-    high: '64,280.10',
-    low: '63,750.40',
-    pe: '16.5x',
-  },
-  {
-    id: 'vix',
-    symbol: 'vix',
-    name: 'INDIA VIX',
-    price: '14.52',
-    change: '+0.07',
-    pct: '+0.48%',
-    isPos: true,
-    high: '14.95',
-    low: '14.20',
-    pe: 'Moderate vol',
-  },
+  formatIdx(snapEq.indices.nifty50),
+  formatIdx(snapEq.indices.sensex),
+  formatIdx(snapEq.indices.banknifty),
+  formatIdx(snapEq.indices.vix),
 ];
 
-const SECTORS = [
-  { name: 'Nifty IT', change: '+1.25%', isPos: true, leader: 'TCS, INFY' },
-  { name: 'Nifty Realty', change: '+1.10%', isPos: true, leader: 'DLF, Godrej' },
-  { name: 'Nifty Auto', change: '+0.72%', isPos: true, leader: 'M&M, Maruti' },
-  { name: 'Nifty Pharma', change: '+0.65%', isPos: true, leader: 'Sun Pharma, Cipla' },
-  { name: 'Nifty Bank', change: '+0.27%', isPos: true, leader: 'ICICI, SBI' },
-  { name: 'Nifty Energy', change: '+0.15%', isPos: true, leader: 'Reliance, NTPC' },
-  { name: 'Nifty FMCG', change: '-0.35%', isPos: false, leader: 'HUL, Nestle' },
-  { name: 'Nifty Metal', change: '-0.65%', isPos: false, leader: 'Tata Steel, JSW' },
-];
+const SECTORS = snapEq.sectors.slice(0, 8).map((s) => ({
+  name: s.name.replace('NIFTY 50 Benchmark', 'Nifty 50').replace('NIFTY ', 'Nifty '),
+  change: `${s.changePct >= 0 ? '+' : ''}${s.changePct.toFixed(2)}%`,
+  isPos: s.changePct >= 0,
+  leader: (s.constituents || []).slice(0, 2).map((c) => c.symbol).join(', ') || 'Top weighted constituents',
+}));
+
+const ind = snapMc.indicators;
+const com = snapMc.commodities;
 
 const MACRO_HIGHLIGHTS = [
   {
-    label: 'RBI Repo Rate (Dec 4)',
-    value: '6.00%',
-    subtext: 'Hiked +50 bps · Calibrated tightening',
-    href: '/learn/rbi-repo-rate?val=6.00%25&date=Dec%204%2C%202026&trend=Up',
+    label: `RBI Repo Rate (${ind.rbi_repo?.date || 'MPC'})`,
+    value: ind.rbi_repo?.value || '6.00%',
+    subtext: `SDF ${ind.sdf?.value || '5.75%'} · MSF ${ind.msf?.value || '6.25%'}`,
+    href: `/learn/rbi-repo-rate?val=${encodeURIComponent(ind.rbi_repo?.value || '6.00%')}&date=${encodeURIComponent(ind.rbi_repo?.date || '')}&trend=${ind.rbi_repo?.trend || 'Stable'}`,
   },
   {
-    label: 'CPI Inflation (Oct)',
-    value: '6.09%',
-    subtext: 'Food 8.94% · Breached 6% band',
-    href: '/learn/cpi-inflation?val=6.09%25&date=Oct%202026&trend=Up',
+    label: `CPI Inflation (${ind.inflation?.date || 'Latest'})`,
+    value: ind.inflation?.value || '6.17%',
+    subtext: `Food CPI ${snapMc.macro_notes?.cpi_food || '9.04%'} · RBI tolerance 4% ±2%`,
+    href: `/learn/cpi-inflation?val=${encodeURIComponent(ind.inflation?.value || '')}&date=${encodeURIComponent(ind.inflation?.date || '')}&trend=${ind.inflation?.trend || 'Up'}`,
   },
   {
-    label: 'WPI Inflation (Oct)',
-    value: '12.29%',
-    subtext: 'Fuel +32.8% · Mfg +9.5%',
-    href: '/learn/wpi-inflation?val=12.29%25&date=Oct%202026&trend=Up',
+    label: `WPI Inflation (${ind.wpi?.date || 'Latest'})`,
+    value: ind.wpi?.value || '11.92%',
+    subtext: `Fuel ${snapMc.macro_notes?.wpi_fuel || '31.22%'} · Mfg ${snapMc.macro_notes?.wpi_mfg || '9.05%'}`,
+    href: `/learn/wpi-inflation?val=${encodeURIComponent(ind.wpi?.value || '')}&date=${encodeURIComponent(ind.wpi?.date || '')}&trend=${ind.wpi?.trend || 'Down'}`,
   },
   {
-    label: 'Forex Reserves (Nov 27)',
-    value: '$699.39B',
-    subtext: '~10 months import cover',
-    href: '/learn/forex-reserves?val=%24699.39B&date=Nov%2027%2C%202026&trend=Down',
+    label: `Forex Reserves (${ind.forex?.date || 'RBI'})`,
+    value: ind.forex?.value || '$700.87B',
+    subtext: '~10+ months import cover',
+    href: `/learn/forex-reserves?val=${encodeURIComponent(ind.forex?.value || '')}&date=${encodeURIComponent(ind.forex?.date || '')}&trend=${ind.forex?.trend || 'Down'}`,
   },
   {
-    label: '10Y G-Sec Yield (Dec 10)',
-    value: '7.25%',
+    label: `10Y G-Sec Yield (${ind.gsec_10y?.date || 'Latest'})`,
+    value: ind.gsec_10y?.value || '7.25%',
     subtext: 'Benchmark sovereign bond yield',
-    href: '/learn/10y-g-sec-yield?val=7.25%25&date=Dec%2010%2C%202026&trend=Up',
+    href: `/learn/10y-g-sec-yield?val=${encodeURIComponent(ind.gsec_10y?.value || '')}&date=${encodeURIComponent(ind.gsec_10y?.date || '')}&trend=${ind.gsec_10y?.trend || 'Stable'}`,
   },
   {
-    label: 'USD / INR (Dec 10)',
-    value: '₹92.71',
-    subtext: 'RBI reference rate',
+    label: 'USD / INR',
+    value: `₹${(com.usd_inr?.price ?? 93.57).toFixed(2)}`,
+    subtext: 'Spot currency reference',
     href: '/learn/usd-inr',
   },
   {
-    label: 'Brent Crude Oil (Dec 10)',
-    value: '$90.18',
-    subtext: '/bbl · Energy & paint watch',
+    label: 'Brent Crude Oil',
+    value: `$${(com.crude_oil?.price ?? 87.5).toFixed(2)}`,
+    subtext: `/bbl · Energy & paint watch`,
     href: '/learn/crude-oil',
   },
   {
-    label: 'MCX Gold (10g)',
-    value: '₹1,29,600',
-    subtext: 'Feb 2027 futures close',
+    label: 'Gold (INR Parity / 10g)',
+    value: `₹${Math.round(com.gold?.price ?? 117007).toLocaleString('en-IN')}`,
+    subtext: 'COMEX landed equivalent',
     href: '/learn/gold',
   },
 ];
 
-const TOP_GAINERS = [
-  { symbol: 'TRENT', name: 'Trent Ltd', price: '₹6,800.00', change: '+2.80%' },
-  { symbol: 'TCS', name: 'TCS', price: '₹3,950.00', change: '+2.40%' },
-  { symbol: 'M&M', name: 'Mahindra & Mahindra', price: '₹2,820.00', change: '+2.10%' },
-  { symbol: 'BEL', name: 'Bharat Electronics', price: '₹295.00', change: '+1.90%' },
-];
+const sortedUniverseDesc = [...snapEq.universe].sort((a, b) => b.change_pct - a.change_pct);
+const sortedUniverseAsc = [...snapEq.universe].sort((a, b) => a.change_pct - b.change_pct);
 
-const TOP_DRAGGERS = [
-  { symbol: 'INDUSINDBK', name: 'IndusInd Bank', price: '₹1,480.00', change: '-1.40%' },
-  { symbol: 'BAJFINANCE', name: 'Bajaj Finance', price: '₹7,120.00', change: '-1.10%' },
-  { symbol: 'ADANIENT', name: 'Adani Enterprises', price: '₹2,850.00', change: '-0.90%' },
-  { symbol: 'BPCL', name: 'Bharat Petroleum', price: '₹325.00', change: '-0.80%' },
-];
+const TOP_GAINERS = sortedUniverseDesc.slice(0, 4).map((c) => ({
+  symbol: c.symbol,
+  name: c.name,
+  price: `₹${c.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+  change: `${c.change_pct >= 0 ? '+' : ''}${c.change_pct.toFixed(2)}%`,
+}));
+
+const TOP_DRAGGERS = sortedUniverseAsc.slice(0, 4).map((c) => ({
+  symbol: c.symbol,
+  name: c.name,
+  price: `₹${c.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+  change: `${c.change_pct >= 0 ? '+' : ''}${c.change_pct.toFixed(2)}%`,
+}));
+
+const advCount = snapEq.universe.filter((c) => c.change_pct > 0).length;
+const decCount = snapEq.universe.filter((c) => c.change_pct < 0).length;
+const advRatio = decCount > 0 ? (advCount / decCount).toFixed(2) : String(advCount);
+const advPctWidth = Math.round((advCount / Math.max(1, snapEq.universe.length)) * 100);
+
+const parseCrFlow = (val?: string) => {
+  if (!val) return 0;
+  const num = Number(val.replace(/[^\d.-]/g, ''));
+  return Number.isFinite(num) ? num : 0;
+};
+const fiiVal = parseCrFlow(ind.fii_flows?.value);
+const diiVal = parseCrFlow(ind.dii_flows?.value);
+const combinedFlow = fiiVal + diiVal;
+const flowDate = ind.fii_flows?.date || snapEq.meta?.display_date || 'Latest Session';
 
 export default function DashboardOverviewPage() {
   const [activeBenchmark, setActiveBenchmark] = useState<'nifty50' | 'sensex' | 'banknifty'>('nifty50');
@@ -244,7 +268,9 @@ export default function DashboardOverviewPage() {
                   <span>
                     {b.low} – {b.high}
                   </span>
-                  <span className="font-semibold text-[#18181b]">P/E: {b.pe}</span>
+                  <span className="font-semibold text-[#18181b]">
+                    {b.id === 'vix' ? `Volatility: ${b.pe}` : `P/E: ${b.pe}`}
+                  </span>
                 </div>
               </div>
             );
@@ -317,8 +343,15 @@ export default function DashboardOverviewPage() {
                 Foreign portfolio flows alongside domestic mutual fund cash buying
               </p>
             </div>
-            <span className="self-start sm:self-center font-mono text-xs text-[#15803d] font-semibold bg-[#dcfce7] px-3 py-1 rounded-md">
-              Dec 10 Combined: +₹8,930 Cr
+            <span
+              className={`self-start sm:self-center font-mono text-xs font-semibold px-3 py-1 rounded-md ${
+                combinedFlow >= 0
+                  ? 'text-[#15803d] bg-[#dcfce7]'
+                  : 'text-[#b91c1c] bg-[#fee2e2]'
+              }`}
+            >
+              {flowDate} Combined: {combinedFlow >= 0 ? '+' : '-'}₹
+              {Math.abs(Math.round(combinedFlow)).toLocaleString('en-IN')} Cr
             </span>
           </div>
 
@@ -326,17 +359,27 @@ export default function DashboardOverviewPage() {
             <div className="bg-[#faf9f6] p-4 rounded-xl border border-[#e4e1da] space-y-2 min-w-0">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-mono font-semibold text-[#5e5d58]">
-                  DII Mutual Funds
+                  DII Cash Flows
                 </span>
-                <span className="text-xs font-mono text-[#15803d] font-medium bg-[#dcfce7] px-2 py-0.5 rounded shrink-0">
-                  Net Buyer
+                <span
+                  className={`text-xs font-mono font-medium px-2 py-0.5 rounded shrink-0 ${
+                    diiVal >= 0
+                      ? 'text-[#15803d] bg-[#dcfce7]'
+                      : 'text-[#b91c1c] bg-[#fee2e2]'
+                  }`}
+                >
+                  {diiVal >= 0 ? 'Net Buyer' : 'Net Seller'}
                 </span>
               </div>
-              <div className="text-2xl font-semibold font-mono text-[#15803d] tabular-nums">
-                +₹3,944 Cr
+              <div
+                className={`text-2xl font-semibold font-mono tabular-nums ${
+                  diiVal >= 0 ? 'text-[#15803d]' : 'text-[#b91c1c]'
+                }`}
+              >
+                {ind.dii_flows?.value || '-'}
               </div>
               <p className="text-sm text-[#44444a] leading-relaxed">
-                Dec 1–10 MTD cumulative DII buying stands at +₹24,423 Cr.
+                Latest NSE cash-market session ({flowDate}).
               </p>
             </div>
 
@@ -345,15 +388,25 @@ export default function DashboardOverviewPage() {
                 <span className="text-xs font-mono font-semibold text-[#5e5d58]">
                   FII / FPI Cash
                 </span>
-                <span className="text-xs font-mono text-[#15803d] font-medium bg-[#dcfce7] px-2 py-0.5 rounded shrink-0">
-                  Net Buyer
+                <span
+                  className={`text-xs font-mono font-medium px-2 py-0.5 rounded shrink-0 ${
+                    fiiVal >= 0
+                      ? 'text-[#15803d] bg-[#dcfce7]'
+                      : 'text-[#b91c1c] bg-[#fee2e2]'
+                  }`}
+                >
+                  {fiiVal >= 0 ? 'Net Buyer' : 'Net Seller'}
                 </span>
               </div>
-              <div className="text-2xl font-semibold font-mono text-[#15803d] tabular-nums">
-                +₹4,986 Cr
+              <div
+                className={`text-2xl font-semibold font-mono tabular-nums ${
+                  fiiVal >= 0 ? 'text-[#15803d]' : 'text-[#b91c1c]'
+                }`}
+              >
+                {ind.fii_flows?.value || '-'}
               </div>
               <p className="text-sm text-[#44444a] leading-relaxed">
-                Dec 1–10 MTD cumulative FII cash flow stands at +₹791 Cr after Nov record inflows.
+                Foreign institutional cash activity on {flowDate}.
               </p>
             </div>
 
@@ -363,16 +416,16 @@ export default function DashboardOverviewPage() {
                   Nifty 50 Breadth
                 </span>
                 <span className="text-xs font-mono text-[#1d4ed8] font-semibold">
-                  1.78x Adv/Dec
+                  {advRatio}x Adv/Dec
                 </span>
               </div>
               <div className="text-2xl font-semibold font-mono tabular-nums flex items-baseline gap-2">
-                <span className="text-[#15803d]">32 Adv</span>
+                <span className="text-[#15803d]">{advCount} Adv</span>
                 <span className="text-[#c9c5bc]">/</span>
-                <span className="text-[#b91c1c]">18 Dec</span>
+                <span className="text-[#b91c1c]">{decCount} Dec</span>
               </div>
               <div className="w-full bg-[#fee2e2] h-2.5 rounded-full overflow-hidden flex">
-                <div className="bg-[#15803d] h-full rounded-full w-[64%]" />
+                <div className="bg-[#15803d] h-full rounded-full" style={{ width: `${advPctWidth}%` }} />
               </div>
             </div>
           </div>

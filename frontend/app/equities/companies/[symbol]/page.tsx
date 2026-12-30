@@ -19,8 +19,11 @@ import {
   getInstitutionalCompany,
   CompanyData,
   StatementRow,
-  FINANCIAL_INSTITUTION_SYMBOLS,
+  BANK_SYMBOLS,
+  NBFC_SYMBOLS,
+  INSURANCE_SYMBOLS,
 } from '../../../lib/company-database';
+import { getApiBase } from '../../../lib/api-client';
 
 function FinancialTable({ data }: { data: StatementRow[] }) {
   if (!data || data.length === 0) {
@@ -72,13 +75,16 @@ function FinancialTable({ data }: { data: StatementRow[] }) {
               </td>
               {columns.map((col) => {
                 const val = rows[item]?.[col];
+                const isPct = item.includes('%');
                 return (
                   <td
                     key={col}
                     className="py-3.5 px-4 text-right text-[#18181b] tabular-nums whitespace-nowrap"
                   >
                     {val != null
-                      ? val < 0
+                      ? isPct
+                        ? `${val}%`
+                        : val < 0
                         ? `(₹${Math.abs(val).toLocaleString('en-IN')})`
                         : `₹${val.toLocaleString('en-IN')}`
                       : '-'}
@@ -152,16 +158,41 @@ function CompanyDetailWorkspace() {
     let isMounted = true;
     async function fetchLive() {
       try {
-        const API = process.env.NEXT_PUBLIC_API_URL || '';
+        const API = getApiBase();
         const res = await fetch(`${API}/api/company/${symbol}`);
         if (res.ok) {
           const json = await res.json();
           if (isMounted && json && json.info && json.info.name) {
-            setData((prev) => ({
-              ...prev,
-              info: { ...prev.info, ...json.info },
-              metrics: { ...prev.metrics, ...(json.metrics || {}) },
-            }));
+            setData((prev) => {
+              const hasSyncedSnapshot = prev.info.marketCap > 0;
+              return {
+                ...prev,
+                info: hasSyncedSnapshot
+                  ? {
+                      ...prev.info,
+                      price: json.info.price || prev.info.price,
+                      change: json.info.change ?? prev.info.change,
+                      changePct: json.info.changePct ?? prev.info.changePct,
+                      marketCap: json.info.marketCap || prev.info.marketCap,
+                      marketCapFormatted:
+                        json.info.marketCapFormatted && json.info.marketCapFormatted !== 'N/A'
+                          ? json.info.marketCapFormatted
+                          : prev.info.marketCapFormatted,
+                      fiftyTwoWeekHigh:
+                        json.info.fiftyTwoWeekHigh || prev.info.fiftyTwoWeekHigh,
+                      fiftyTwoWeekLow:
+                        json.info.fiftyTwoWeekLow || prev.info.fiftyTwoWeekLow,
+                    }
+                  : {
+                      ...prev.info,
+                      ...json.info,
+                      companyType: prev.info.companyType || json.info.companyType,
+                    },
+                metrics: hasSyncedSnapshot
+                  ? prev.metrics
+                  : { ...prev.metrics, ...(json.metrics || {}) },
+              };
+            });
           }
         }
 
@@ -169,11 +200,22 @@ function CompanyDetailWorkspace() {
         if (finRes.ok) {
           const finJson = await finRes.json();
           if (isMounted && Array.isArray(finJson) && finJson.length > 0) {
-            setData((prev) => ({ ...prev, financials: finJson }));
+            const isFinancialEntity =
+              fallbackProfile.info.companyType === 'bank' ||
+              fallbackProfile.info.companyType === 'nbfc' ||
+              BANK_SYMBOLS.has(symbol) ||
+              NBFC_SYMBOLS.has(symbol);
+            const hasBankingLines = finJson.some((r: StatementRow) =>
+              String(r.line_item || '').includes('Net Interest Income')
+            );
+            // Never let generic yfinance corporate statements overwrite audited bank/NBFC NII & NPA tables
+            if (!isFinancialEntity || hasBankingLines) {
+              setData((prev) => ({ ...prev, financials: finJson }));
+            }
           }
         }
       } catch {
-        // Fallback profile stays active
+        // Fallback snapshot stays active
       }
     }
 
@@ -183,15 +225,16 @@ function CompanyDetailWorkspace() {
     return () => {
       isMounted = false;
     };
-  }, [symbol]);
+  }, [symbol, fallbackProfile.info.companyType]);
 
   const info = data.info;
   const metrics = data.metrics || {};
   const isPositive = (info.change || 0) >= 0;
-  const isBank =
-    info.companyType === 'bank' ||
-    info.companyType === 'nbfc' ||
-    FINANCIAL_INSTITUTION_SYMBOLS.has(symbol);
+  const isBank = info.companyType === 'bank' || BANK_SYMBOLS.has(symbol);
+  const isNbfc = !isBank && (info.companyType === 'nbfc' || NBFC_SYMBOLS.has(symbol));
+  const isInsurance =
+    !isBank && !isNbfc && (info.companyType === 'insurance' || INSURANCE_SYMBOLS.has(symbol));
+  const isLender = isBank || isNbfc;
 
   const bankMetricKeys = [
     { key: 'pe', label: 'P/E Ratio', term: 'pe' },
@@ -199,13 +242,36 @@ function CompanyDetailWorkspace() {
     { key: 'eps', label: 'Earnings Per Share', term: 'eps' },
     { key: 'dividendYield', label: 'Dividend Yield', term: 'dividendYield' },
     { key: 'roe', label: 'Return on Equity (RoE)', term: 'roe' },
-    { key: 'roa', label: 'Return on Assets (RoA)', term: 'roe' },
-    { key: 'nim', label: 'Net Interest Margin (NIM)', term: 'profit-loss' },
-    { key: 'casa', label: 'CASA Deposit Ratio', term: 'balance-sheet' },
-    { key: 'gnpa', label: 'Gross NPA Ratio', term: 'balance-sheet' },
-    { key: 'nnpa', label: 'Net NPA Ratio', term: 'balance-sheet' },
-    { key: 'crar', label: 'Capital Adequacy (CRAR)', term: 'balance-sheet' },
-    { key: 'costToIncome', label: 'Cost-to-Income', term: 'profit-loss' },
+    { key: 'nii', label: 'Net Interest Income (NII)', term: 'nii' },
+    { key: 'roa', label: 'Return on Assets (RoA)', term: 'roa' },
+    { key: 'nim', label: 'Net Interest Margin (NIM)', term: 'nim' },
+    { key: 'casa', label: 'CASA Deposit Ratio', term: 'casa' },
+    { key: 'gnpa', label: 'Gross NPA Ratio', term: 'gnpa' },
+    { key: 'nnpa', label: 'Net NPA Ratio', term: 'gnpa' },
+    { key: 'crar', label: 'Capital Adequacy (CRAR)', term: 'crar' },
+    { key: 'costToIncome', label: 'Cost-to-Income', term: 'cost-to-income' },
+  ];
+
+  const nbfcMetricKeys = [
+    { key: 'pe', label: 'P/E Ratio', term: 'pe' },
+    { key: 'pb', label: 'P/B Ratio', term: 'pb' },
+    { key: 'eps', label: 'Earnings Per Share', term: 'eps' },
+    { key: 'dividendYield', label: 'Dividend Yield', term: 'dividendYield' },
+    { key: 'roe', label: 'Return on Equity (RoE)', term: 'roe' },
+    { key: 'nii', label: 'Net Interest Income (NII)', term: 'nii' },
+    { key: 'debtToEquity', label: 'Borrowing Leverage (D/E)', term: 'debtToEquity' },
+    { key: 'netProfit', label: 'Net Profit (PAT)', term: 'netProfit' },
+  ];
+
+  const insuranceMetricKeys = [
+    { key: 'pe', label: 'P/E Ratio', term: 'pe' },
+    { key: 'pb', label: 'P/B Ratio', term: 'pb' },
+    { key: 'eps', label: 'Earnings Per Share', term: 'eps' },
+    { key: 'dividendYield', label: 'Dividend Yield', term: 'dividendYield' },
+    { key: 'roe', label: 'Return on Equity (RoE)', term: 'roe' },
+    { key: 'revenue', label: 'Premium & Operating Income', term: 'revenue' },
+    { key: 'operatingMargin', label: 'Operating Margin', term: 'profit-loss' },
+    { key: 'netProfitMargin', label: 'Net Profit Margin', term: 'netProfit' },
   ];
 
   const corporateMetricKeys = [
@@ -223,7 +289,13 @@ function CompanyDetailWorkspace() {
     { key: 'freeCashFlow', label: 'Free Cash Flow', term: 'cash-flow' },
   ];
 
-  const metricKeys = isBank ? bankMetricKeys : corporateMetricKeys;
+  const metricKeys = isBank
+    ? bankMetricKeys
+    : isNbfc
+    ? nbfcMetricKeys
+    : isInsurance
+    ? insuranceMetricKeys
+    : corporateMetricKeys;
 
   const pct52W = Math.min(
     100,
@@ -448,9 +520,38 @@ function CompanyDetailWorkspace() {
                 Key Ratios &amp; Accounting Metrics
               </h2>
               <span className="text-xs text-[#5e5d58]">
-                {isBank ? 'Banking / NBFC rules applied (NII, NIM, NPA)' : 'Corporate P&L & Cash Flow metrics'}
+                {isBank
+                  ? 'Banking rules applied (NII, PPOP, NIM, CASA, NPA)'
+                  : isNbfc
+                  ? 'NBFC lending rules applied (NII, Borrowing Leverage, NPA)'
+                  : isInsurance
+                  ? 'Insurance policyholder & shareholder rules applied'
+                  : 'Corporate P&L & Cash Flow metrics'}
               </span>
             </div>
+
+            {isLender && (
+              <div className="mb-5 bg-[#faf9f6] border border-[#e4e1da] rounded-xl p-4 sm:p-5 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-sm font-semibold text-[#18181b]">
+                    Why {info.name} uses NII &amp; PPOP instead of EBITDA or Free Cash Flow
+                  </h3>
+                  <div className="flex flex-wrap gap-3 text-xs font-medium">
+                    <Link href={`/learn/nii?company=${symbol}`} className="text-[#1d4ed8] hover:underline">
+                      Read NII guide →
+                    </Link>
+                    <Link href={`/learn/ppop?company=${symbol}`} className="text-[#1d4ed8] hover:underline">
+                      Read PPOP guide →
+                    </Link>
+                  </div>
+                </div>
+                <p className="text-xs sm:text-sm text-[#44444a] leading-relaxed">
+                  For a manufacturer or IT firm, interest is a financing cost subtracted after EBITDA. For a {isBank ? 'commercial bank' : 'lender'}, money is the raw material: {info.name} pays interest on {isBank ? 'customer deposits' : 'wholesale borrowings'} and earns interest on loans, so core top-line revenue is{' '}
+                  <strong className="text-[#18181b]">Net Interest Income (NII)</strong> = Interest Earned minus Interest Expended. Core operating profit before credit losses is{' '}
+                  <strong className="text-[#18181b]">PPOP (Pre-Provision Operating Profit)</strong> = (NII + Fee Income) minus Operating Expenses. Standard Free Cash Flow (CFO minus Capex) does not apply either because customer deposits and new loan disbursals dominate operating cash flows.
+                </p>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {metricKeys.map((item) => {
@@ -486,7 +587,7 @@ function CompanyDetailWorkspace() {
                     key={item.key}
                     href={`/learn/${item.term}?company=${symbol}&val=${encodeURIComponent(
                       String(displayValue)
-                    )}`}
+                    )}&metricLabel=${encodeURIComponent(item.label)}`}
                     className="group bg-white p-5 rounded-xl border border-[#e4e1da] hover:border-[#1d4ed8] shadow-sm transition-colors flex flex-col justify-between min-w-0"
                   >
                     <div className="min-w-0">
@@ -562,7 +663,7 @@ function CompanyDetailWorkspace() {
               >
                 {isBank ? 'Deposits & Advances' : 'Balance Sheet'}
               </button>
-              {isBank ? (
+              {isLender ? (
                 <button
                   type="button"
                   onClick={() => setStatementSubTab('asset_quality')}
@@ -572,7 +673,7 @@ function CompanyDetailWorkspace() {
                       : 'text-[#44444a] hover:bg-[#f3f1ec]'
                   }`}
                 >
-                  NPA &amp; Capital Adequacy
+                  {isBank ? 'NPA & Capital Adequacy' : 'Asset Quality & Ratios'}
                 </button>
               ) : (
                 <button
@@ -589,17 +690,38 @@ function CompanyDetailWorkspace() {
               )}
             </div>
 
-            <span className="text-xs text-[#5e5d58] font-mono">₹ Crores</span>
+            <span className="text-xs text-[#5e5d58] font-mono">
+              {statementSubTab === 'asset_quality' ? 'Ratios (%)' : '₹ Crores'}
+            </span>
           </div>
+
+          {isLender && (
+            <div className="bg-[#faf9f6] border border-[#e4e1da] rounded-xl p-4 text-xs sm:text-sm text-[#44444a] leading-relaxed">
+              <strong className="text-[#18181b]">Accounting note for {info.name}:</strong> Reported on a{' '}
+              {isBank ? 'Standalone' : 'Consolidated'} RBI lending schedule basis. Top-line spreads are measured via{' '}
+              <Link href={`/learn/nii?company=${symbol}`} className="text-[#1d4ed8] hover:underline font-medium">
+                Net Interest Income (NII)
+              </Link>{' '}
+              and operating profitability before loan-loss provisions via{' '}
+              <Link href={`/learn/ppop?company=${symbol}`} className="text-[#1d4ed8] hover:underline font-medium">
+                PPOP
+              </Link>
+              , instead of EBITDA or Free Cash Flow.
+            </div>
+          )}
 
           <div className="bg-white rounded-2xl border border-[#e4e1da] shadow-sm p-4 sm:p-6">
             <h3 className="text-base font-semibold text-[#18181b] flex items-center gap-2 mb-4">
               <FileText size={16} className="text-[#1d4ed8]" />
               <span>
                 {statementSubTab === 'income' &&
-                  (isBank ? 'Interest & Operating P&L' : 'Profit & Loss Statement')}
+                  (isLender ? 'Interest & Operating P&L' : 'Profit & Loss Statement')}
                 {statementSubTab === 'balance' &&
-                  (isBank ? 'Balance Sheet (Deposits & Advances)' : 'Balance Sheet')}
+                  (isBank
+                    ? 'Balance Sheet (Deposits & Advances)'
+                    : isNbfc
+                    ? 'Balance Sheet (Borrowings & Loan Book)'
+                    : 'Balance Sheet')}
                 {statementSubTab === 'asset_quality' &&
                   'Asset Quality & Capital Adequacy'}
                 {statementSubTab === 'cash' && 'Cash Flow Statement'}

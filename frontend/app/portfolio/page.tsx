@@ -27,12 +27,12 @@ export interface UserHolding {
 }
 
 const DEFAULT_PORTFOLIO: UserHolding[] = [
-  { id: 'pos-1', symbol: 'RELIANCE', shares: 50, buyPrice: 2680.0 },
-  { id: 'pos-2', symbol: 'HDFCBANK', shares: 120, buyPrice: 1540.0 },
-  { id: 'pos-3', symbol: 'TCS', shares: 30, buyPrice: 3720.0 },
-  { id: 'pos-4', symbol: 'INFY', shares: 70, buyPrice: 1710.0 },
-  { id: 'pos-5', symbol: 'ICICIBANK', shares: 90, buyPrice: 1190.0 },
-  { id: 'pos-6', symbol: 'TITAN', shares: 25, buyPrice: 3180.0 },
+  { id: 'pos-1', symbol: 'RELIANCE', shares: 100, buyPrice: 1180.0 },
+  { id: 'pos-2', symbol: 'HDFCBANK', shares: 150, buyPrice: 825.0 },
+  { id: 'pos-3', symbol: 'TCS', shares: 50, buyPrice: 2420.0 },
+  { id: 'pos-4', symbol: 'INFY', shares: 110, buyPrice: 1050.0 },
+  { id: 'pos-5', symbol: 'ICICIBANK', shares: 80, buyPrice: 1580.0 },
+  { id: 'pos-6', symbol: 'TITAN', shares: 25, buyPrice: 4620.0 },
 ];
 
 const STORAGE_KEY = 'piedmont_user_portfolio';
@@ -44,7 +44,9 @@ export default function PortfolioPage() {
 
   const [selectedSymbol, setSelectedSymbol] = useState<string>('RELIANCE');
   const [sharesInput, setSharesInput] = useState<string>('10');
-  const [priceInput, setPriceInput] = useState<string>('2840.50');
+  const [priceInput, setPriceInput] = useState<string>(
+    String(getInstitutionalCompany('RELIANCE').info.price || 1221.0)
+  );
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {

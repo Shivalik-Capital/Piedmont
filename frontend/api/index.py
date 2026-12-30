@@ -59,10 +59,12 @@ SECTOR_SYMBOLS = {
 }
 
 COMMODITY_SYMBOLS = {
-    "usd_inr": {"symbol": "INR=X", "name": "USD/INR", "exchange": "FOREX", "prefix": "₹"},
-    "gold": {"symbol": "GC=F", "name": "Gold", "exchange": "COMEX", "prefix": "$"},
-    "crude_oil": {"symbol": "CL=F", "name": "Crude Oil", "exchange": "NYMEX", "prefix": "$"},
-    "10y_gsec": {"symbol": "NIFTYGS10YR.NS", "name": "10Y G-Sec Index", "exchange": "NSE", "prefix": ""},
+    "usd_inr": {"symbol": "INR=X", "name": "USD / INR", "exchange": "FOREX", "prefix": "₹"},
+    "gold": {"symbol": "GC=F", "name": "Gold (INR Landed Parity)", "exchange": "COMEX/INR", "prefix": "₹"},
+    "crude_oil": {"symbol": "BZ=F", "name": "Brent Crude Oil", "exchange": "ICE", "prefix": "$"},
+    "silver": {"symbol": "SI=F", "name": "Silver (INR Landed Parity)", "exchange": "COMEX/INR", "prefix": "₹"},
+    "natural_gas": {"symbol": "NG=F", "name": "Natural Gas", "exchange": "NYMEX/INR", "prefix": "₹"},
+    "copper": {"symbol": "HG=F", "name": "Copper", "exchange": "COMEX/INR", "prefix": "₹"},
 }
 
 def fetch_quote(symbol: str) -> dict:
@@ -123,16 +125,60 @@ def get_sectors(request: Request):
 @limiter.limit("60/minute")
 def get_commodities(request: Request):
     result = {"commodities": {}, "meta": {
-        "source": "Yahoo Finance via yfinance",
+        "source": "Yahoo Finance via yfinance (INR Parity)",
         "fetched_at": datetime.now(IST).strftime("%-d %b at %I:%M:%S %p IST"),
         "timezone": "IST"
     }}
+    usdinr = 93.57
+    try:
+        fx = fetch_quote("INR=X")
+        usdinr = fx["price"]
+        result["commodities"]["usd_inr"] = {**COMMODITY_SYMBOLS["usd_inr"], **fx}
+    except Exception:
+        pass
+
     for key, config in COMMODITY_SYMBOLS.items():
+        if key == "usd_inr":
+            continue
         try:
             quote = fetch_quote(config["symbol"])
+            if key == "gold":
+                # COMEX $/oz -> INR / 10g parity (+9% customs & GST approximation matching snapshot parity)
+                factor = (usdinr / 31.1035) * 10 * 1.09
+                quote["price"] = round(quote["price"] * factor, 2)
+                quote["change"] = round(quote["change"] * factor, 2)
+            elif key == "silver":
+                s_factor = (usdinr / 31.1035) * 1000 * 1.09
+                quote["price"] = round(quote["price"] * s_factor, 2)
+                quote["change"] = round(quote["change"] * s_factor, 2)
+            elif key == "natural_gas":
+                quote["price"] = round(quote["price"] * usdinr, 2)
+                quote["change"] = round(quote["change"] * usdinr, 2)
+            elif key == "copper":
+                c_factor = 2.20462 * usdinr
+                quote["price"] = round(quote["price"] * c_factor, 2)
+                quote["change"] = round(quote["change"] * c_factor, 2)
             result["commodities"][key] = {**config, **quote}
         except Exception:
-            result["commodities"][key] = {**config, "price": None, "change": None, "change_pct": None, "previous_close": None}
+            pass
+
+    try:
+        file_path = os.path.join(os.path.dirname(__file__), "data", "macro_data.json")
+        with open(file_path, "r") as f:
+            macro_data = json.load(f)
+        gsec = macro_data.get("external_sector", {}).get("gsec_10y")
+        if gsec and isinstance(gsec.get("value"), str):
+            val_num = float(gsec["value"].replace("%", "").strip())
+            result["commodities"]["10y_gsec"] = {
+                "name": "10Y G-Sec Yield",
+                "exchange": "NSE",
+                "prefix": "",
+                "price": val_num,
+                "change": 0.0,
+                "change_pct": 0.0,
+            }
+    except Exception:
+        pass
     return result
 
 fii_dii_cache = {
@@ -352,55 +398,56 @@ def get_history(symbol: str, request: Request, period: str = "1mo"):
     return {"symbol": symbol, "period": period, "data": data}
 
 NIFTY_50 = {
-    "RELIANCE": {"name": "Reliance Industries", "sector": "Oil & Gas"},
-    "TCS": {"name": "Tata Consultancy Services", "sector": "IT"},
-    "HDFCBANK": {"name": "HDFC Bank", "sector": "Financial Services"},
-    "INFY": {"name": "Infosys", "sector": "IT"},
-    "ICICIBANK": {"name": "ICICI Bank", "sector": "Financial Services"},
-    "HINDUNILVR": {"name": "Hindustan Unilever", "sector": "Consumer Goods"},
-    "BHARTIARTL": {"name": "Bharti Airtel", "sector": "Telecommunication"},
-    "ITC": {"name": "ITC", "sector": "Consumer Goods"},
-    "KOTAKBANK": {"name": "Kotak Mahindra Bank", "sector": "Financial Services"},
-    "LT": {"name": "Larsen & Toubro", "sector": "Construction"},
-    "SBIN": {"name": "State Bank of India", "sector": "Financial Services"},
-    "AXISBANK": {"name": "Axis Bank", "sector": "Financial Services"},
-    "BAJFINANCE": {"name": "Bajaj Finance", "sector": "Financial Services"},
-    "MARUTI": {"name": "Maruti Suzuki", "sector": "Automobile"},
-    "HCLTECH": {"name": "HCL Technologies", "sector": "IT"},
-    "ASIANPAINT": {"name": "Asian Paints", "sector": "Consumer Goods"},
-    "TITAN": {"name": "Titan Company", "sector": "Consumer Durables"},
-    "SUNPHARMA": {"name": "Sun Pharmaceutical", "sector": "Pharma"},
-    "ULTRACEMCO": {"name": "UltraTech Cement", "sector": "Cement"},
-    "NTPC": {"name": "NTPC", "sector": "Power"},
-    "WIPRO": {"name": "Wipro", "sector": "IT"},
-    "POWERGRID": {"name": "Power Grid Corporation", "sector": "Power"},
-    "M_M": {"name": "Mahindra & Mahindra", "sector": "Automobile", "symbol": "M&M.NS"},
-    "TATAMOTORS": {"name": "Tata Motors", "sector": "Automobile"},
-    "TATASTEEL": {"name": "Tata Steel", "sector": "Metals"},
-    "NESTLEIND": {"name": "Nestle India", "sector": "Consumer Goods"},
-    "JSWSTEEL": {"name": "JSW Steel", "sector": "Metals"},
-    "ADANIENT": {"name": "Adani Enterprises", "sector": "Services"},
-    "ADANIPORTS": {"name": "Adani Ports", "sector": "Services"},
-    "TECHM": {"name": "Tech Mahindra", "sector": "IT"},
-    "INDUSINDBK": {"name": "IndusInd Bank", "sector": "Financial Services"},
-    "CIPLA": {"name": "Cipla", "sector": "Pharma"},
-    "DRREDDY": {"name": "Dr. Reddy's Laboratories", "sector": "Pharma"},
-    "BAJAJ_AUTO": {"name": "Bajaj Auto", "sector": "Automobile", "symbol": "BAJAJ-AUTO.NS"},
-    "BAJAJFINSV": {"name": "Bajaj Finserv", "sector": "Financial Services"},
-    "COALINDIA": {"name": "Coal India", "sector": "Mining"},
-    "BPCL": {"name": "Bharat Petroleum", "sector": "Oil & Gas"},
-    "EICHERMOT": {"name": "Eicher Motors", "sector": "Automobile"},
-    "HEROMOTOCO": {"name": "Hero MotoCorp", "sector": "Automobile"},
-    "GRASIM": {"name": "Grasim Industries", "sector": "Cement"},
-    "DIVISLAB": {"name": "Divi's Laboratories", "sector": "Pharma"},
-    "APOLLOHOSP": {"name": "Apollo Hospitals", "sector": "Healthcare"},
-    "BRITANNIA": {"name": "Britannia Industries", "sector": "Consumer Goods"},
-    "TATACONSUM": {"name": "Tata Consumer Products", "sector": "Consumer Goods"},
-    "ONGC": {"name": "Oil & Natural Gas Corp", "sector": "Oil & Gas"},
-    "HINDALCO": {"name": "Hindalco Industries", "sector": "Metals"},
-    "SBILIFE": {"name": "SBI Life Insurance", "sector": "Financial Services"},
-    "HDFCLIFE": {"name": "HDFC Life Insurance", "sector": "Financial Services"},
-    "SHRIRAMFIN": {"name": "Shriram Finance", "sector": "Financial Services"},
+    "RELIANCE": {"name": "Reliance Industries", "sector": "Energy", "symbol": "RELIANCE.NS"},
+    "HDFCBANK": {"name": "HDFC Bank", "sector": "Financials", "symbol": "HDFCBANK.NS"},
+    "BHARTIARTL": {"name": "Bharti Airtel", "sector": "Telecom", "symbol": "BHARTIARTL.NS"},
+    "ICICIBANK": {"name": "ICICI Bank", "sector": "Financials", "symbol": "ICICIBANK.NS"},
+    "SBIN": {"name": "State Bank of India", "sector": "Financials", "symbol": "SBIN.NS"},
+    "TCS": {"name": "Tata Consultancy Services", "sector": "Technology", "symbol": "TCS.NS"},
+    "BAJFINANCE": {"name": "Bajaj Finance", "sector": "Financials", "symbol": "BAJFINANCE.NS"},
+    "LT": {"name": "Larsen & Toubro", "sector": "Infrastructure", "symbol": "LT.NS"},
+    "SUNPHARMA": {"name": "Sun Pharmaceutical Industries", "sector": "Healthcare", "symbol": "SUNPHARMA.NS"},
+    "KOTAKBANK": {"name": "Kotak Mahindra Bank", "sector": "Financials", "symbol": "KOTAKBANK.NS"},
+    "HINDUNILVR": {"name": "Hindustan Unilever", "sector": "Consumer Goods", "symbol": "HINDUNILVR.NS"},
+    "INFY": {"name": "Infosys", "sector": "Technology", "symbol": "INFY.NS"},
+    "AXISBANK": {"name": "Axis Bank", "sector": "Financials", "symbol": "AXISBANK.NS"},
+    "TITAN": {"name": "Titan Company", "sector": "Consumer Goods", "symbol": "TITAN.NS"},
+    "ADANIPORTS": {"name": "Adani Ports and Special Economic Zone", "sector": "Services", "symbol": "ADANIPORTS.NS"},
+    "M&M": {"name": "Mahindra & Mahindra", "sector": "Automobile", "symbol": "M&M.NS"},
+    "MARUTI": {"name": "Maruti Suzuki India", "sector": "Automobile", "symbol": "MARUTI.NS"},
+    "ETERNAL": {"name": "Eternal", "sector": "Consumer Services", "symbol": "ETERNAL.NS"},
+    "HCLTECH": {"name": "HCL Technologies", "sector": "Technology", "symbol": "HCLTECH.NS"},
+    "ITC": {"name": "ITC", "sector": "Consumer Goods", "symbol": "ITC.NS"},
+    "ULTRACEMCO": {"name": "UltraTech Cement", "sector": "Materials", "symbol": "ULTRACEMCO.NS"},
+    "JSWSTEEL": {"name": "JSW Steel", "sector": "Materials", "symbol": "JSWSTEEL.NS"},
+    "NTPC": {"name": "NTPC", "sector": "Utilities", "symbol": "NTPC.NS"},
+    "ADANIENT": {"name": "Adani Enterprises", "sector": "Materials", "symbol": "ADANIENT.NS"},
+    "BEL": {"name": "Bharat Electronics", "sector": "Industrials", "symbol": "BEL.NS"},
+    "BAJAJFINSV": {"name": "Bajaj Finserv", "sector": "Financials", "symbol": "BAJAJFINSV.NS"},
+    "BAJAJ-AUTO": {"name": "Bajaj Auto", "sector": "Automobile", "symbol": "BAJAJ-AUTO.NS"},
+    "ONGC": {"name": "Oil & Natural Gas Corporation", "sector": "Energy", "symbol": "ONGC.NS"},
+    "NESTLEIND": {"name": "Nestle India", "sector": "Consumer Goods", "symbol": "NESTLEIND.NS"},
+    "POWERGRID": {"name": "Power Grid Corporation of India", "sector": "Utilities", "symbol": "POWERGRID.NS"},
+    "COALINDIA": {"name": "Coal India", "sector": "Energy", "symbol": "COALINDIA.NS"},
+    "ASIANPAINT": {"name": "Asian Paints", "sector": "Consumer Goods", "symbol": "ASIANPAINT.NS"},
+    "EICHERMOT": {"name": "Eicher Motors", "sector": "Automobile", "symbol": "EICHERMOT.NS"},
+    "GRASIM": {"name": "Grasim Industries", "sector": "Materials", "symbol": "GRASIM.NS"},
+    "INDIGO": {"name": "InterGlobe Aviation", "sector": "Services", "symbol": "INDIGO.NS"},
+    "SHRIRAMFIN": {"name": "Shriram Finance", "sector": "Financials", "symbol": "SHRIRAMFIN.NS"},
+    "HINDALCO": {"name": "Hindalco Industries", "sector": "Materials", "symbol": "HINDALCO.NS"},
+    "TATASTEEL": {"name": "Tata Steel", "sector": "Materials", "symbol": "TATASTEEL.NS"},
+    "TRENT": {"name": "Trent", "sector": "Consumer Services", "symbol": "TRENT.NS"},
+    "SBILIFE": {"name": "SBI Life Insurance Company", "sector": "Financials", "symbol": "SBILIFE.NS"},
+    "BSE": {"name": "BSE", "sector": "Financials", "symbol": "BSE.NS"},
+    "TECHM": {"name": "Tech Mahindra", "sector": "Technology", "symbol": "TECHM.NS"},
+    "JIOFIN": {"name": "Jio Financial Services", "sector": "Financials", "symbol": "JIOFIN.NS"},
+    "APOLLOHOSP": {"name": "Apollo Hospitals Enterprise", "sector": "Healthcare", "symbol": "APOLLOHOSP.NS"},
+    "HDFCLIFE": {"name": "HDFC Life Insurance Company", "sector": "Financials", "symbol": "HDFCLIFE.NS"},
+    "CIPLA": {"name": "Cipla", "sector": "Healthcare", "symbol": "CIPLA.NS"},
+    "DRREDDY": {"name": "Dr. Reddy's Laboratories", "sector": "Healthcare", "symbol": "DRREDDY.NS"},
+    "TATACONSUM": {"name": "Tata Consumer Products", "sector": "Consumer Goods", "symbol": "TATACONSUM.NS"},
+    "MAXHEALTH": {"name": "Max Healthcare Institute", "sector": "Healthcare", "symbol": "MAXHEALTH.NS"},
+    "TMPV": {"name": "Tata Motors Passenger Vehicles", "sector": "Automobile", "symbol": "TMPV.NS"},
 }
 
 def format_indian_number(n):
@@ -767,9 +814,18 @@ def get_company_history(symbol: str, request: Request, period: str = "1y"):
     
     return {"symbol": symbol, "period": period, "data": data}
 
+LENDER_SYMBOLS = {
+    "HDFCBANK", "ICICIBANK", "SBIN", "KOTAKBANK", "AXISBANK",
+    "INDUSINDBK", "BAJFINANCE", "BAJAJFINSV", "SHRIRAMFIN", "JIOFIN",
+}
+
 @app.get("/api/company/{symbol}/financials")
 @limiter.limit("60/minute")
 def get_company_financials(symbol: str, request: Request):
+    clean_sym = symbol.upper()[:-3] if symbol.upper().endswith(".NS") else symbol.upper()
+    if clean_sym in LENDER_SYMBOLS:
+        # Audited standalone banking/NBFC schedules (NII, PPOP, Deposits, GNPA) are served from the synced snapshot
+        return []
     # Try Supabase first
     if supabase:
         try:

@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Icon from '../components/ui/Icon';
+import macroSnapshot from '../data/macro_snapshot.json';
+import { getApiBase } from '../lib/api-client';
 
 interface Indicator {
   name: string;
@@ -96,33 +98,7 @@ const MetricCard = ({
   );
 };
 
-const DEFAULT_MACRO: MacroData = {
-  indicators: {
-    gdp: { name: 'GDP Growth', value: '7.9%', trend: 'Up', date: 'Q2 FY27' },
-    rbi_repo: { name: 'RBI Repo Rate', value: '6.00%', trend: 'Up', date: 'Dec 4, 2026' },
-    sdf: { name: 'Standing Deposit Facility', value: '5.75%', trend: 'Up', date: 'Dec 4, 2026' },
-    msf: { name: 'MSF & Bank Rate', value: '6.25%', trend: 'Up', date: 'Dec 4, 2026' },
-    reverse_repo: { name: 'Fixed Reverse Repo', value: '3.35%', trend: 'Stable', date: 'Dec 2026' },
-    crr: { name: 'Cash Reserve Ratio (CRR)', value: '3.00%', trend: 'Stable', date: 'Dec 2026' },
-    slr: { name: 'Statutory Liquidity Ratio (SLR)', value: '18.00%', trend: 'Stable', date: 'Dec 2026' },
-    inflation: { name: 'CPI Inflation', value: '6.09%', trend: 'Up', date: 'Oct 2026' },
-    wpi: { name: 'WPI Inflation', value: '12.29%', trend: 'Up', date: 'Oct 2026' },
-    pmi: { name: 'Manufacturing PMI', value: '55.7', trend: 'Up', date: 'Nov 2026' },
-    iip: { name: 'IIP Growth', value: '13.2%', trend: 'Up', date: 'Oct 2026' },
-    fiscal_deficit: { name: 'Fiscal Deficit', value: '₹9.54L Cr', trend: 'Up', date: 'Apr-Oct FY27' },
-    forex: { name: 'Forex Reserves', value: '$699.39B', trend: 'Down', date: 'Nov 27, 2026' },
-    gsec_10y: { name: '10Y G-Sec Yield', value: '7.25%', trend: 'Up', date: 'Dec 10, 2026' },
-    fii_flows: { name: 'FII Flows (MTD)', value: '+₹791 Cr', trend: 'Up', date: 'Dec 1-10, 2026' },
-    dii_flows: { name: 'DII Flows (MTD)', value: '+₹24,423 Cr', trend: 'Up', date: 'Dec 1-10, 2026' },
-    borrowing_cal: { name: 'Govt Borrowing', value: '₹7.86L Cr', trend: 'Stable', date: 'H2 FY27' },
-    current_account: { name: 'Current Account', value: '-$19.2B', trend: 'Down', date: 'Q2 FY27' },
-    econ_cal: { name: 'Next RBI MPC', value: 'Feb 3-5', trend: 'Stable', date: 'Scheduled 2027' },
-  },
-  meta: {
-    source: 'RBI (Dec 4 MPC), MoSPI, CGA, NSE',
-    fetched_at: 'Dec 11, 2026',
-  },
-};
+const DEFAULT_MACRO = macroSnapshot as unknown as MacroData;
 
 export default function MacroPage() {
   const [data, setData] = useState<MacroData>(DEFAULT_MACRO);
@@ -130,7 +106,7 @@ export default function MacroPage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || ''}/api/market/macro`);
+        const res = await fetch(`${getApiBase()}/api/market/macro`);
         if (res.ok) {
           const json = await res.json();
           if (json && json.indicators && Object.keys(json.indicators).length > 0) {

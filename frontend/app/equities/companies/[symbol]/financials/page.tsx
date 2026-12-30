@@ -8,8 +8,10 @@ import {
   getInstitutionalCompany,
   CompanyData,
   StatementRow,
-  FINANCIAL_INSTITUTION_SYMBOLS,
+  BANK_SYMBOLS,
+  NBFC_SYMBOLS,
 } from '../../../../lib/company-database';
+import { getApiBase } from '../../../../lib/api-client';
 
 function StatementTable({ data }: { data: StatementRow[] }) {
   if (!data || data.length === 0) {
@@ -60,13 +62,16 @@ function StatementTable({ data }: { data: StatementRow[] }) {
               </td>
               {columns.map((col) => {
                 const val = rows[item]?.[col];
+                const isPct = item.includes('%');
                 return (
                   <td
                     key={col}
                     className="py-3.5 px-4 text-right text-[#18181b] tabular-nums whitespace-nowrap"
                   >
                     {val != null
-                      ? val < 0
+                      ? isPct
+                        ? `${val}%`
+                        : val < 0
                         ? `(₹${Math.abs(val).toLocaleString('en-IN')})`
                         : `₹${val.toLocaleString('en-IN')}`
                       : '-'}
@@ -94,12 +99,22 @@ export default function CompanyFinancialsPage() {
   useEffect(() => {
     async function fetchLive() {
       try {
-        const API = process.env.NEXT_PUBLIC_API_URL || '';
+        const API = getApiBase();
         const res = await fetch(`${API}/api/company/${symbol}/financials`);
         if (res.ok) {
           const json = await res.json();
           if (Array.isArray(json) && json.length > 0) {
-            setData((prev) => ({ ...prev, financials: json }));
+            const isLenderEntity =
+              fallback.info.companyType === 'bank' ||
+              fallback.info.companyType === 'nbfc' ||
+              BANK_SYMBOLS.has(symbol) ||
+              NBFC_SYMBOLS.has(symbol);
+            const hasNii = json.some((r: StatementRow) =>
+              String(r.line_item || '').includes('Net Interest Income')
+            );
+            if (!isLenderEntity || hasNii) {
+              setData((prev) => ({ ...prev, financials: json }));
+            }
           }
         }
       } catch {
@@ -107,13 +122,12 @@ export default function CompanyFinancialsPage() {
       }
     }
     if (symbol) fetchLive();
-  }, [symbol]);
+  }, [symbol, fallback.info.companyType]);
 
   const info = data.info;
-  const isBank =
-    info.companyType === 'bank' ||
-    info.companyType === 'nbfc' ||
-    FINANCIAL_INSTITUTION_SYMBOLS.has(symbol);
+  const isBank = info.companyType === 'bank' || BANK_SYMBOLS.has(symbol);
+  const isNbfc = !isBank && (info.companyType === 'nbfc' || NBFC_SYMBOLS.has(symbol));
+  const isLender = isBank || isNbfc;
 
   const exportCSV = () => {
     const activeData = data.financials.filter((f) => {
@@ -208,7 +222,7 @@ export default function CompanyFinancialsPage() {
                 : 'text-[#44444a] hover:bg-[#f3f1ec]'
             }`}
           >
-            {isBank ? 'Interest & Operating P&L' : 'Income Statement'}
+            {isLender ? 'Interest & Operating P&L' : 'Income Statement'}
           </button>
           <button
             type="button"
@@ -219,9 +233,9 @@ export default function CompanyFinancialsPage() {
                 : 'text-[#44444a] hover:bg-[#f3f1ec]'
             }`}
           >
-            {isBank ? 'Deposits & Advances' : 'Balance Sheet'}
+            {isBank ? 'Deposits & Advances' : isNbfc ? 'Borrowings & Loan Book' : 'Balance Sheet'}
           </button>
-          {isBank ? (
+          {isLender ? (
             <button
               type="button"
               onClick={() => setStatementType('asset_quality')}
@@ -231,7 +245,7 @@ export default function CompanyFinancialsPage() {
                   : 'text-[#44444a] hover:bg-[#f3f1ec]'
               }`}
             >
-              NPA &amp; Capital Adequacy
+              {isBank ? 'NPA & Capital Adequacy' : 'Asset Quality & Ratios'}
             </button>
           ) : (
             <button
@@ -248,17 +262,29 @@ export default function CompanyFinancialsPage() {
           )}
         </div>
 
-        <div className="text-xs text-[#5e5d58] font-mono">₹ Crores (INR)</div>
+        <div className="text-xs text-[#5e5d58] font-mono">
+          {statementType === 'asset_quality' ? 'Ratios (%)' : '₹ Crores (INR)'}
+        </div>
       </div>
+
+      {isLender && (
+        <div className="bg-[#faf9f6] border border-[#e4e1da] rounded-xl p-4 text-xs sm:text-sm text-[#44444a] leading-relaxed">
+          <strong className="text-[#18181b]">Why banks &amp; lenders differ:</strong>{' '}
+          {info.name} earns Net Interest Income (NII) instead of product sales and tracks Pre-Provision Operating Profit (PPOP) rather than EBITDA or Free Cash Flow.{' '}
+          <Link href={`/learn/nii?company=${symbol}`} className="text-[#1d4ed8] hover:underline font-medium">
+            Read NII explainer →
+          </Link>
+        </div>
+      )}
 
       <div className="bg-white rounded-2xl border border-[#e4e1da] shadow-sm p-4 sm:p-6">
         <h2 className="text-base font-semibold text-[#18181b] flex items-center gap-2 mb-4">
           <FileText size={16} className="text-[#1d4ed8]" />
           <span>
             {statementType === 'income' &&
-              (isBank ? 'Interest & Operating Profit & Loss' : 'Profit & Loss Statement')}
+              (isLender ? 'Interest & Operating Profit & Loss' : 'Profit & Loss Statement')}
             {statementType === 'balance' &&
-              (isBank ? 'Balance Sheet (Deposits & Advances)' : 'Balance Sheet')}
+              (isBank ? 'Balance Sheet (Deposits & Advances)' : isNbfc ? 'Balance Sheet (Borrowings & Loan Book)' : 'Balance Sheet')}
             {statementType === 'asset_quality' &&
               'Asset Quality & Capital Adequacy (NPA & CRAR)'}
             {statementType === 'cash' && 'Cash Flow Statement'}

@@ -103,7 +103,7 @@ const MACRO_SCHEDULE: MacroEvent[] = [
     period: 'November 2026',
     importance: 'Critical',
     expected: 'Upcoming',
-    previous: '6.09% CPI / 12.29% WPI',
+    previous: '6.17% CPI / 11.92% WPI',
   },
   {
     id: '7',
@@ -119,15 +119,15 @@ const MACRO_SCHEDULE: MacroEvent[] = [
 ];
 
 const EARNINGS_SCHEDULE: EarningsEvent[] = [
-  { symbol: 'TCS', name: 'Tata Consultancy Services', sector: 'Technology', reportingDate: 'Oct 10, 2026', status: 'Confirmed', quarter: 'Q2 FY27', marketCapFormatted: '₹14.2L Cr' },
-  { symbol: 'INFY', name: 'Infosys Limited', sector: 'Technology', reportingDate: 'Oct 17, 2026', status: 'Confirmed', quarter: 'Q2 FY27', marketCapFormatted: '₹7.8L Cr' },
-  { symbol: 'HDFCBANK', name: 'HDFC Bank', sector: 'Financials', reportingDate: 'Oct 19, 2026', status: 'Confirmed', quarter: 'Q2 FY27', marketCapFormatted: '₹12.9L Cr' },
-  { symbol: 'RELIANCE', name: 'Reliance Industries', sector: 'Energy & Retail', reportingDate: 'Oct 21, 2026', status: 'Confirmed', quarter: 'Q2 FY27', marketCapFormatted: '₹19.8L Cr' },
-  { symbol: 'ICICIBANK', name: 'ICICI Bank', sector: 'Financials', reportingDate: 'Oct 24, 2026', status: 'Confirmed', quarter: 'Q2 FY27', marketCapFormatted: '₹8.9L Cr' },
-  { symbol: 'BHARTIARTL', name: 'Bharti Airtel', sector: 'Telecom', reportingDate: 'Oct 28, 2026', status: 'Confirmed', quarter: 'Q2 FY27', marketCapFormatted: '₹9.6L Cr' },
-  { symbol: 'LT', name: 'Larsen & Toubro', sector: 'Infrastructure', reportingDate: 'Oct 30, 2026', status: 'Confirmed', quarter: 'Q2 FY27', marketCapFormatted: '₹5.1L Cr' },
-  { symbol: 'TATAMOTORS', name: 'Tata Motors', sector: 'Automobile', reportingDate: 'Nov 04, 2026', status: 'Confirmed', quarter: 'Q2 FY27', marketCapFormatted: '₹3.4L Cr' },
-  { symbol: 'SBIN', name: 'State Bank of India', sector: 'Financials', reportingDate: 'Nov 08, 2026', status: 'Confirmed', quarter: 'Q2 FY27', marketCapFormatted: '₹7.2L Cr' },
+  { symbol: 'TCS', name: 'Tata Consultancy Services', sector: 'Technology', reportingDate: 'Jan 2027', status: 'Estimated', quarter: 'Q3 FY27', marketCapFormatted: '₹8.94L Cr' },
+  { symbol: 'INFY', name: 'Infosys Limited', sector: 'Technology', reportingDate: 'Jan 2027', status: 'Estimated', quarter: 'Q3 FY27', marketCapFormatted: '₹4.40L Cr' },
+  { symbol: 'HDFCBANK', name: 'HDFC Bank', sector: 'Financials', reportingDate: 'Jan 2027', status: 'Estimated', quarter: 'Q3 FY27', marketCapFormatted: '₹13.13L Cr' },
+  { symbol: 'RELIANCE', name: 'Reliance Industries', sector: 'Energy', reportingDate: 'Jan 2027', status: 'Estimated', quarter: 'Q3 FY27', marketCapFormatted: '₹16.52L Cr' },
+  { symbol: 'ICICIBANK', name: 'ICICI Bank', sector: 'Financials', reportingDate: 'Jan 2027', status: 'Estimated', quarter: 'Q3 FY27', marketCapFormatted: '₹11.79L Cr' },
+  { symbol: 'BHARTIARTL', name: 'Bharti Airtel', sector: 'Telecom', reportingDate: 'Feb 2027', status: 'Estimated', quarter: 'Q3 FY27', marketCapFormatted: '₹11.74L Cr' },
+  { symbol: 'LT', name: 'Larsen & Toubro', sector: 'Infrastructure', reportingDate: 'Jan 2027', status: 'Estimated', quarter: 'Q3 FY27', marketCapFormatted: '₹5.76L Cr' },
+  { symbol: 'TMPV', name: 'Tata Motors Passenger Vehicles', sector: 'Automobile', reportingDate: 'Feb 2027', status: 'Estimated', quarter: 'Q3 FY27', marketCapFormatted: '₹0.91L Cr' },
+  { symbol: 'SBIN', name: 'State Bank of India', sector: 'Financials', reportingDate: 'Feb 2027', status: 'Estimated', quarter: 'Q3 FY27', marketCapFormatted: '₹10.01L Cr' },
 ];
 
 const IPO_TRACKER: IPOEvent[] = [
