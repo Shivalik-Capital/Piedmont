@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_iso": "2027-01-01T01:47:30.301528+05:30",
+    "updated_iso": "2027-01-01T05:17:17.979058+05:30",
     "display_date": "Jan 1, 2027",
     "source": "NSE Nifty Indices, Yahoo Finance, Screener.in",
     "count": 50
@@ -1291,7 +1291,7 @@
       "sector": "Materials",
       "companyType": "corporate",
       "market_cap": 3277247497089,
-      "pe_ratio": 20.4,
+      "pe_ratio": 20.9,
       "pb_ratio": 2.82,
       "roe": 10.2,
       "dividend_yield": 0.54,
@@ -2669,9 +2669,9 @@
           "explanation": "Trades at 13.03x book value (₹738/share)."
         },
         "eps": {
-          "value": 156.78,
+          "value": 156.39,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹156.78."
+          "explanation": "Trailing 12-month EPS of ₹156.39."
         },
         "dividendYield": {
           "value": 0.21,
@@ -3141,9 +3141,9 @@
           "explanation": "Trades at 10.8x book value (₹227/share)."
         },
         "eps": {
-          "value": 50.46,
+          "value": 49.84,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹50.46."
+          "explanation": "Trailing 12-month EPS of ₹49.84."
         },
         "dividendYield": {
           "value": 1.12,
@@ -5435,9 +5435,9 @@
           "explanation": "Trades at 3.48x book value (₹524/share)."
         },
         "eps": {
-          "value": 63.67,
+          "value": 66.17,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹63.67."
+          "explanation": "Trailing 12-month EPS of ₹66.17."
         },
         "dividendYield": {
           "value": 0.08,
@@ -6824,9 +6824,9 @@
           "explanation": "Trades at 3.44x book value (₹438/share)."
         },
         "eps": {
-          "value": 35.85,
+          "value": 35.84,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹35.85."
+          "explanation": "Trailing 12-month EPS of ₹35.84."
         },
         "dividendYield": {
           "value": 0.86,
@@ -10603,9 +10603,9 @@
           "explanation": "Trades at 6.52x book value (₹89/share)."
         },
         "eps": {
-          "value": 9.36,
+          "value": 9.47,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹9.36."
+          "explanation": "Trailing 12-month EPS of ₹9.47."
         },
         "dividendYield": {
           "value": 0.36,
@@ -12482,9 +12482,9 @@
           "explanation": "Trades at 5.2x book value (₹57/share)."
         },
         "eps": {
-          "value": 15.1,
+          "value": 14.94,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹15.1."
+          "explanation": "Trailing 12-month EPS of ₹14.94."
         },
         "dividendYield": {
           "value": 4.89,
@@ -13883,9 +13883,9 @@
       },
       "metrics": {
         "pe": {
-          "value": 20.4,
+          "value": 20.9,
           "label": "P/E Ratio",
-          "explanation": "Trades at 20.4x trailing earnings."
+          "explanation": "Trades at 20.9x trailing earnings."
         },
         "pb": {
           "value": 2.82,
@@ -13893,9 +13893,9 @@
           "explanation": "Trades at 2.82x book value (₹463/share)."
         },
         "eps": {
-          "value": 116.85,
+          "value": 116.3,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹116.85."
+          "explanation": "Trailing 12-month EPS of ₹116.3."
         },
         "dividendYield": {
           "value": 0.54,
@@ -15751,9 +15751,9 @@
           "explanation": "Trades at 4.42x book value (₹787/share)."
         },
         "eps": {
-          "value": 172.65,
+          "value": 171.15,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹172.65."
+          "explanation": "Trailing 12-month EPS of ₹171.15."
         },
         "dividendYield": {
           "value": 0.95,
@@ -17167,9 +17167,9 @@
           "explanation": "Trades at 1.44x book value (₹220/share)."
         },
         "eps": {
-          "value": 29.8,
+          "value": 30.07,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹29.8."
+          "explanation": "Trailing 12-month EPS of ₹30.07."
         },
         "dividendYield": {
           "value": 2.85,
@@ -18917,9 +18917,9 @@
           "explanation": "Trades at 1.76x book value (₹698/share)."
         },
         "eps": {
-          "value": 60.68,
+          "value": 60.58,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹60.68."
+          "explanation": "Trailing 12-month EPS of ₹60.58."
         },
         "dividendYield": {
           "value": 0.49,
@@ -23039,9 +23039,9 @@
           "explanation": "Trades at 6.08x book value (₹151/share)."
         },
         "eps": {
-          "value": 31.11,
+          "value": 30.96,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹31.11."
+          "explanation": "Trailing 12-month EPS of ₹30.96."
         },
         "dividendYield": {
           "value": 2.78,
@@ -23983,9 +23983,9 @@
           "explanation": "Trades at 23.14x book value (₹146/share)."
         },
         "eps": {
-          "value": 35.55,
+          "value": 35.27,
           "label": "Earnings Per Share",
-          "explanation": "Trailing 12-month EPS of ₹35.55."
+          "explanation": "Trailing 12-month EPS of ₹35.27."
         },
         "dividendYield": {
           "value": 0.12,

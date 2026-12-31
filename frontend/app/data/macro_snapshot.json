@@ -1,8 +1,8 @@
 {
   "meta": {
     "source": "RBI, MoSPI, DPIIT, CGA, NSE, TradingEconomics, Yahoo Finance",
-    "fetched_at": "Jan 1, 2027 · 1:47 AM IST",
-    "updated_iso": "2027-01-01T01:47:30.307759+05:30"
+    "fetched_at": "Jan 1, 2027 · 5:17 AM IST",
+    "updated_iso": "2027-01-01T05:17:17.983540+05:30"
   },
   "indicators": {
     "gdp": {
