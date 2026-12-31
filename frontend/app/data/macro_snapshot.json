@@ -1,8 +1,8 @@
 {
   "meta": {
     "source": "RBI, MoSPI, DPIIT, CGA, NSE, TradingEconomics, Yahoo Finance",
-    "fetched_at": "Dec 31, 2026 · 5:20 AM IST",
-    "updated_iso": "2026-12-31T05:20:45.590967+05:30"
+    "fetched_at": "Dec 31, 2026 · 6:55 PM IST",
+    "updated_iso": "2026-12-31T18:55:12.684894+05:30"
   },
   "indicators": {
     "gdp": {
@@ -73,7 +73,7 @@
     },
     "fiscal_deficit": {
       "name": "Fiscal Deficit",
-      "value": "₹9.54L Cr",
+      "value": "₹10.71L Cr",
       "trend": "Up",
       "date": "Apr-Oct FY27"
     },
@@ -131,14 +131,14 @@
       "slug": "usd-inr",
       "name": "USD / INR",
       "category": "Currency",
-      "price": 93.68,
-      "change": 0.11,
-      "change_pct": "+0.12",
+      "price": 93.46,
+      "change": -0.22,
+      "change_pct": "-0.23",
       "exchange": "FOREX",
       "prefix": "₹",
       "unit": "1 USD",
-      "weekendHighlight": "Rupee closed near ₹93.68/USD backed by $700.87B RBI forex reserves.",
-      "dailyHighlight": "Session close (Dec 31, 2026): USD/INR settled around ₹93.68.",
+      "weekendHighlight": "Rupee closed near ₹93.46/USD backed by $700.87B RBI forex reserves.",
+      "dailyHighlight": "Session close (Dec 31, 2026): USD/INR settled around ₹93.46.",
       "watchEquity": "TCS, Infosys, Sun Pharma"
     },
     "crude_oil": {
