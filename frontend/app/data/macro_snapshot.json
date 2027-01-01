@@ -1,8 +1,8 @@
 {
   "meta": {
     "source": "RBI, MoSPI, DPIIT, CGA, NSE, TradingEconomics, Yahoo Finance",
-    "fetched_at": "Jan 1, 2027 · 5:17 AM IST",
-    "updated_iso": "2027-01-01T05:17:17.983540+05:30"
+    "fetched_at": "Jan 1, 2027 · 7:24 PM IST",
+    "updated_iso": "2027-01-01T19:24:38.495573+05:30"
   },
   "indicators": {
     "gdp": {
@@ -91,15 +91,15 @@
     },
     "fii_flows": {
       "name": "FII Flows (Cash)",
-      "value": "+₹1,493 Cr",
-      "trend": "Up",
-      "date": "31-Dec-2026"
+      "value": "-₹684 Cr",
+      "trend": "Down",
+      "date": "01-Jan-2027"
     },
     "dii_flows": {
       "name": "DII Flows (Cash)",
-      "value": "+₹1,282 Cr",
-      "trend": "Up",
-      "date": "31-Dec-2026"
+      "value": "-₹1,216 Cr",
+      "trend": "Down",
+      "date": "01-Jan-2027"
     },
     "borrowing_cal": {
       "name": "Govt Borrowing",
@@ -131,14 +131,14 @@
       "slug": "usd-inr",
       "name": "USD / INR",
       "category": "Currency",
-      "price": 93.58,
-      "change": -0.1,
-      "change_pct": "-0.11",
+      "price": 93.56,
+      "change": -0.03,
+      "change_pct": "-0.03",
       "exchange": "FOREX",
       "prefix": "₹",
       "unit": "1 USD",
-      "weekendHighlight": "Rupee closed near ₹93.58/USD backed by $700.87B RBI forex reserves.",
-      "dailyHighlight": "Session close (Jan 1, 2027): USD/INR settled around ₹93.58.",
+      "weekendHighlight": "Rupee closed near ₹93.56/USD backed by $700.87B RBI forex reserves.",
+      "dailyHighlight": "Session close (Jan 1, 2027): USD/INR settled around ₹93.56.",
       "watchEquity": "TCS, Infosys, Sun Pharma"
     },
     "crude_oil": {
