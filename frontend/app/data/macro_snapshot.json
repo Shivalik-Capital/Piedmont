@@ -1,8 +1,8 @@
 {
   "meta": {
     "source": "RBI, MoSPI, DPIIT, CGA, NSE, TradingEconomics, Yahoo Finance",
-    "fetched_at": "Jan 1, 2027 · 7:24 PM IST",
-    "updated_iso": "2027-01-01T19:24:38.495573+05:30"
+    "fetched_at": "Jan 2, 2027 · 2:06 AM IST",
+    "updated_iso": "2027-01-02T02:06:27.204492+05:30"
   },
   "indicators": {
     "gdp": {
@@ -138,7 +138,7 @@
       "prefix": "₹",
       "unit": "1 USD",
       "weekendHighlight": "Rupee closed near ₹93.56/USD backed by $700.87B RBI forex reserves.",
-      "dailyHighlight": "Session close (Jan 1, 2027): USD/INR settled around ₹93.56.",
+      "dailyHighlight": "Session close (Jan 2, 2027): USD/INR settled around ₹93.56.",
       "watchEquity": "TCS, Infosys, Sun Pharma"
     },
     "crude_oil": {
